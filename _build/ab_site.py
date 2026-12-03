@@ -126,9 +126,13 @@ def guide_menu():
     return [(g["url"], g["label"]) for g in guides]
 
 
-def header(current=None):
+def header(current=None, tools_href=None, buttons=""):
+    """tools_href: where 'Tools' points (default: the homepage toolkit). buttons: extra header controls,
+    e.g. the theme toggle on pages that support dark mode; they sit beside the mobile Menu button."""
     links = []
     for href, label, key in NAV:
+        if label == "Tools" and tools_href:
+            href, key = tools_href, "tools"
         cur = ' aria-current="page" class="is-current"' if key and key == current else ""
         link = f'<a href="{esc(url(href) if not href.startswith("#") else B + href)}"{cur}>{esc(label)}</a>'
         if key == "guides":
@@ -136,14 +140,16 @@ def header(current=None):
             link = (f'<div class="ab-drop">{link}<ul class="ab-drop-menu" aria-label="Body guides">{items}'
                     f'<li class="ab-drop-all"><a href="{B}body-guides/">All body guides</a></li></ul></div>')
         links.append(link)
+    menu = '<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>\n'
+    nav = '<nav class="ab-nav" id="ab-nav" aria-label="Main">\n' + "\n".join(links) + '\n</nav>\n'
+    logo = f'<a class="ab-logo" href="{B}" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>\n'
+    inner = (logo + nav + f'<div class="ab-hbtns">{buttons}{menu}</div>\n') if buttons else (logo + menu + nav)
     return ('<a class="ab-skip" href="#main">Skip to content</a>\n'
-            '<header class="ab-header ab-dark">\n<div class="ab-wrap">\n'
-            f'<a class="ab-logo" href="{B}" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>\n'
-            '<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>\n'
-            '<nav class="ab-nav" id="ab-nav" aria-label="Main">\n' + "\n".join(links) + '\n</nav>\n</div>\n</header>')
+            '<header class="ab-header ab-dark">\n<div class="ab-wrap">\n' + inner + '</div>\n</header>')
 
 
-def footer():
+def footer(tools_href=None):
+    tools = tools_href or B + "#tools"
     return f'''<footer class="ab-footer ab-dark">
 <div class="ab-wrap">
 <div class="ab-fcols">
@@ -161,7 +167,7 @@ def footer():
 </nav>
 <nav class="ab-fcol" aria-label="achedbody">
 <p class="ab-fcol-title">achedbody</p>
-<a href="{B}#tools">Tools</a>
+<a href="{tools}">Tools</a>
 <a href="{B}blog/">Blog</a>
 <a href="{B}products-and-services/">Work with me</a>
 <a href="{B}about/">About</a>

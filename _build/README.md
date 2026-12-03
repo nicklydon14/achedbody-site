@@ -50,3 +50,31 @@ Shared header, footer and body figure live in `ab_site.py`, so the homepage and 
 - **`/body-guides/`** is built by `build_guides.py` too, from the `index` block in `body-guides.json` plus the homepage's area grid (same order as `home.json` → `areaOrder`).
 - **Article share images:** after `render_images.py`, run `python3 _build/apply_article_images.py` to point each article's `og:image` at its card image.
 - `old-pages/` holds the previous guide pages and `/body-guides/` for a quick restore.
+
+## Tools pages (`/tools/`)
+`/tools/`, `/tools/pace-calculator/` and `/tools/treadmill-incline-calculator/` are generated. Edit the files here and rebuild:
+
+```bash
+python3 _build/build_tools.py            # rebuild /tools/ and every live tool page
+python3 _build/build_tools.py --images   # also re-render the share images in assets/tools/og/ (needs Node + Playwright)
+```
+
+| File | What it controls |
+|---|---|
+| `tools-reference/*.html` | The tested tool files from the handoff. Each page's `<main>` and tool script are copied from here unchanged |
+| `tools-reference/TOOLS_HANDOFF.md`, `BRAND_GUIDE.md` | The spec and brand guide v1.1 |
+| `tools.json` | Index cards (name, text, icon, categories, keywords), which tools are live, page titles/descriptions, `gaId` |
+| `ab-tools-shell.css` | Header/footer/toggle styles for the tools pages (merged into `assets/css/ab-tools.css`) |
+| `../assets/js/ab-tools-index.js` | Search and category filter on `/tools/` (cards are in the HTML, so it works without JS) |
+| `qa/test-tools.js` | Playwright acceptance tests from the handoff (5.4) plus widths, themes, console and no-JS checks |
+| `qa/brand-check.js` | Checks the rendered pages against the brand guide: palette, fonts, contrast, Ember use |
+
+- **Dark mode** exists only on the tools pages for now (toggle in the header, saved as `ab-theme`). Other pages ignore it until they're rebuilt.
+- **Links to tools that aren't live** are written as plain text automatically, so nothing 404s.
+- **Ship a phase 2 tool:** set `"live": true` in `tools.json` and add `title`, `desc` and `ogLabel` to its `page`, run the build with `--images`, add its URL to `sitemap.xml`, flip the homepage toolkit card, then run the tests:
+  ```bash
+  npx wrangler dev --port 8787          # serve the site like Cloudflare does
+  node _build/qa/test-tools.js http://127.0.0.1:8787
+  node _build/qa/brand-check.js http://127.0.0.1:8787
+  ```
+- **Analytics:** set `gaId` in `tools.json` to the GA4 measurement ID and rebuild. The pages already send `tool_use`, `tool_copy`, `tools_search` and `tools_filter` events through `window.abTrack` (GA4, Zaraz or Plausible, whichever is installed).
