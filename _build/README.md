@@ -91,3 +91,8 @@ python3 _build/build_redirects.py    # rewrite _redirects (301s for trailing sla
 - **`sitemap.xml`** is the list search engines read (linked from `robots.txt`). Add new pages there; `/sitemap/` and `_redirects` are built from it and from the page folders.
 - **Renamed a page?** Add the old → new URL to `MOVED` in `build_redirects.py` and rebuild `_redirects`.
 - **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `build_redirects.py`.
+
+## Deploys and previews
+
+- **Production:** Cloudflare Workers Builds deploys the `main` branch (`wrangler.jsonc`; `.assetsignore` keeps `_build/` and `.github/` off the site).
+- **Previews:** every push to another branch gets a preview build (`npx wrangler preview`). The link shows in the Worker's **Previews** tab in Cloudflare, and on the pull request when there is one. Check a preview before merging to `main`.
