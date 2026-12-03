@@ -172,9 +172,9 @@
       "seo": {
         "title": "Fix your calves: tight calves and Achilles ache | Ached Body",
         "description": "Release the trigger points in your gastrocnemius and soleus, then roll and stretch. A 3-step fix for tight calves, cramps and Achilles ache.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     },
     {
       "id": "feet",
@@ -338,9 +338,9 @@
       "seo": {
         "title": "Fix your feet: plantar fasciitis and arch pain | Ached Body",
         "description": "Release the trigger points behind arch pain, heel pain and plantar fasciitis. A 3-step fix, videos and guides for endurance athletes.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     },
     {
       "id": "shins",
@@ -473,9 +473,9 @@
       "seo": {
         "title": "Fix your anterior tibialis: shin splint relief | Ached Body",
         "description": "Shin splints and a tight front of the shin? Release your tibialis anterior with a 3-step fix, videos and guides for endurance athletes.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     },
     {
       "id": "hamstrings",
@@ -652,9 +652,9 @@
       "seo": {
         "title": "Fix your hamstrings: tight and sore hamstrings | Ached Body",
         "description": "Release, stretch and strengthen tight hamstrings from long rides, hard efforts and sitting. A 3-step fix, videos and guides.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     },
     {
       "id": "quads",
@@ -820,9 +820,9 @@
       "seo": {
         "title": "Fix your quads: trigger points and stretches | Ached Body",
         "description": "Release the quad trigger points behind tight thighs and knee pain, then stretch and roll them. A 3-step fix for endurance athletes.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     },
     {
       "id": "adductors",
@@ -977,9 +977,9 @@
       "seo": {
         "title": "Fix your adductors: groin and inner thigh pain | Ached Body",
         "description": "Tight inner thighs pull on the groin, hip and knee. Release your adductors with a 3-step fix, videos, stretches and foam rolling guides.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     },
     {
       "id": "glutes",
@@ -1200,9 +1200,9 @@
       "seo": {
         "title": "Fix your glutes: piriformis and glute pain | Ached Body",
         "description": "Release the glute trigger points behind hip pain, IT band trouble and sciatica-like pain. A 3-step fix, stretches and foam rolling.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     },
     {
       "id": "hips",
@@ -1357,9 +1357,9 @@
       "seo": {
         "title": "Fix your hip flexors: tight hips and hip pain | Ached Body",
         "description": "Release and stretch tight hip flexors from hours in the saddle, aero position and desk. A 3-step fix that eases the pull on your low back.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     },
     {
       "id": "abs",
@@ -1490,9 +1490,9 @@
       "seo": {
         "title": "Fix your abs: core tightness and side stitches | Ached Body",
         "description": "Release a tight, overworked core behind side stitches, low back pull and aero-position stiffness. A 3-step fix with videos and stretches.",
-        "_status": "draft: needs Nick's OK"
+        "_status": "approved by Nick 2026-12-03"
       },
-      "redFlagsStatus": "draft: needs Nick's OK"
+      "redFlagsStatus": "approved by Nick 2026-12-03"
     }
   ],
   "index": {
@@ -1501,7 +1501,7 @@
     "seo": {
       "title": "Body guides: fix aches from your feet up | Ached Body",
       "description": "Find the guide for the area that aches, from feet and calves to hips, glutes and abs. Trigger points, stretches and videos for endurance athletes.",
-      "_status": "draft: needs Nick's OK"
+      "_status": "approved by Nick 2026-12-03"
     },
     "eyebrow": "Body guides",
     "h1": "Fix it by body area",
