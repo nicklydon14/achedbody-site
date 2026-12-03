@@ -3,90 +3,420 @@
     "id": "i7pnX5KmbXw",
     "title": "I Got Rid Of My Shoulder Pain (SIMPLE Process)",
     "published": "2026-11-24",
+    "short": false,
     "maxres": true
   },
   {
     "id": "qlls1ujO5H0",
-    "title": "How To Use A Thera-Cane On Your Mid Back",
+    "title": "How To Fix Your Mid Back With A Thera-Cane",
     "published": "2026-11-21",
+    "short": false,
     "maxres": true
   },
   {
     "id": "HqGWaU68g6Y",
     "title": "I Bullet-Proofed My Hamstrings - Here's How You Can Too",
     "published": "2026-06-26",
+    "short": false,
     "maxres": true
   },
   {
     "id": "5E14a-YFUAc",
     "title": "I Got Rid Of My Lower Back Pain (How You Can Too)",
     "published": "2026-06-23",
+    "short": false,
     "maxres": true
   },
   {
     "id": "nmo1tilnd0M",
     "title": "Fix Your Hip Flexor Pain With a Theracane",
     "published": "2026-06-02",
+    "short": false,
     "maxres": true
   },
   {
     "id": "j9nd2Ep4SOo",
     "title": "I Got Rid Of My Quad Pain (SIMPLE Process)",
     "published": "2026-05-17",
+    "short": false,
     "maxres": true
   },
   {
     "id": "z7evt10kVpU",
     "title": "Fix Your Foot Pain With a Theracane",
     "published": "2026-05-10",
+    "short": false,
     "maxres": true
   },
   {
     "id": "11GA7Z8DAYA",
     "title": "Active release technique for your piriformis!",
     "published": "2026-03-12",
-    "maxres": true
+    "short": true,
+    "maxres": false
   },
   {
     "id": "u3IOB0HPyv0",
     "title": "Fix Your Lower Back With A Theracane",
     "published": "2026-03-12",
+    "short": false,
     "maxres": true
   },
   {
     "id": "iguuPEikpVY",
     "title": "Locate your Piriformis tightness!",
     "published": "2026-03-10",
-    "maxres": true
+    "short": true,
+    "maxres": false
   },
   {
     "id": "Btk0dLVx_Eo",
     "title": "Rotational Core Stretches",
     "published": "2026-03-01",
-    "maxres": true
+    "short": true,
+    "maxres": false
   },
   {
     "id": "w2FjpfYyjsE",
     "title": "Gentle Oblique Stretches",
     "published": "2026-02-27",
-    "maxres": true
+    "short": true,
+    "maxres": false
   },
   {
     "id": "iX_hepHkSaY",
     "title": "Great Oblique Stretches",
     "published": "2026-02-27",
-    "maxres": true
+    "short": true,
+    "maxres": false
   },
   {
     "id": "1SgJCHTq9I8",
     "title": "The core stretches you need!!!",
     "published": "2026-02-27",
-    "maxres": true
+    "short": true,
+    "maxres": false
   },
   {
     "id": "G1uo9uQQX8s",
     "title": "Top Hip Flexor Stretches",
     "published": "2026-02-19",
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "RRcoKj9ucps",
+    "title": "How To Use A Thera-Cane On Your Trapezius",
+    "published": null,
+    "short": false,
     "maxres": true
+  },
+  {
+    "id": "mO4lAtbPYXk",
+    "title": "Fixing My Knee Pain (Full Guide)",
+    "published": null,
+    "short": false,
+    "maxres": true
+  },
+  {
+    "id": "Qy95SJAIiy8",
+    "title": "I Got Rid Of My Shin Splints (SIMPLE 3 Step Process)",
+    "published": null,
+    "short": false,
+    "maxres": true
+  },
+  {
+    "id": "9KqMQmgmwuY",
+    "title": "What Got Rid Of My Foot Pain",
+    "published": null,
+    "short": false,
+    "maxres": true
+  },
+  {
+    "id": "HNhdOL7NbNc",
+    "title": "Stretch Your Glutes Lying down!",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "0Zz-hBp9dm8",
+    "title": "Deep Glute Lunge (with twist)",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "I5-e8o41crg",
+    "title": "Knee Hugs For Your Hips",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "JGV-0ejxiq0",
+    "title": "Pigeon Pose Progression!",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "dill7lcoeks",
+    "title": "How to trigger point your glutes!",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "PBtHLCwbBGs",
+    "title": "Top Glute Stretches",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "uNOkr1GMRGs",
+    "title": "You Didn’t Know You Have Tension Here",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "tLCZrEt0W5s",
+    "title": "Forearm Pain? Try This",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "SzKbzFSkMKI",
+    "title": "BEST SHOULDER OPENER",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "8E7gUXc17V8",
+    "title": "STRETCH YOUR WRISTS",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "tBBFm89drys",
+    "title": "Four Steps To Healthier Muscle",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "QWXzgZ0uY3Q",
+    "title": "Targeting The Gluteus Maximus",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "dnsU7RhTDiY",
+    "title": "How To Stretch Your Lats",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "RLpY8btBJJs",
+    "title": "Amazing Oblique Stretches",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "vRGecShP7LY",
+    "title": "Top Abdominal Stretches!",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "gCj1eaV9MGY",
+    "title": "Back Stretches",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "rfEzXmAX5uo",
+    "title": "TOP 5 ADDUCTOR STRETCHES",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "aLFZSWMzgDs",
+    "title": "HOW To Bullet Proof Your Adductors",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "lxMKHw_WKqg",
+    "title": "Adductor Trigger Points",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "ZoxLnJcIuWM",
+    "title": "Adductor Knee Pain",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "ZWkQ8qdtS6c",
+    "title": "Fix Adductors In 3 Steps",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "vE9CTeNRM4Q",
+    "title": "Massage Ball For Your Adductors?",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "k8jjOHatGuE",
+    "title": "Foam Rolling Adductors",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "3CBiNn7mKNY",
+    "title": "Common Lower Body Trigger Point Areas",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "yp3whMdvx8U",
+    "title": "Foam Rolling Should Never Hurt",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "aRrvtL1MUC0",
+    "title": "Releasing Quad Trigger Points",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "CXy7Uj38OUk",
+    "title": "Finding Quad Trigger Points",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "pClkVb4dlLI",
+    "title": "Targeting inner/outer quad Stretch",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "6G7SBikSbAk",
+    "title": "PNF Stretching For The Quad",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "Be_K2FBeC0Q",
+    "title": "Finding Quad Trigger Points",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "kCyNfT5gc78",
+    "title": "My 3 Favorite Quad Stretches",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "szAaGy83UXk",
+    "title": "Pair Your Trigger Point With A Stretch",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "ZSxDr_CM3gA",
+    "title": "Trigger Point Therapy Saved My Life",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "bjTmI75Mp24",
+    "title": "Why Your Quads Get Tight",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "iNYA2R7c4vQ",
+    "title": "How Long To Stretch?",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "ajZWLOa2Zq8",
+    "title": "Hamstring Stretch Variations",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "-aelHsHf_YU",
+    "title": "The Key To Shin Splints",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "K1ndF8dmzHI",
+    "title": "Back Pain From Hamstring Tightness!",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "I1pje1K1hIY",
+    "title": "Quick Hamstring Relief",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "2jBXRMve82o",
+    "title": "Get Rid Of Hamstring Tightness Now!",
+    "published": null,
+    "short": true,
+    "maxres": false
+  },
+  {
+    "id": "lIbgmG8W9wg",
+    "title": "How to stretch your hamstrings (best ways)",
+    "published": null,
+    "short": true,
+    "maxres": false
   }
 ]

@@ -1,10 +1,12 @@
-# Homepage build
+# Page builds
 
-`index.html` is generated. Don't edit it by hand; edit the files here and rebuild:
+`index.html` and the nine `fix-your-*/index.html` guide pages are generated. Don't edit it by hand; edit the files here and rebuild:
 
 ```bash
-python3 _build/build_home.py                   # rebuild
-python3 _build/build_home.py --refresh-videos  # rebuild with the latest YouTube uploads
+python3 _build/build_home.py                     # rebuild the homepage
+python3 _build/build_guides.py                   # rebuild the body guide pages
+python3 _build/build_home.py --refresh-videos    # pull the latest YouTube videos first (RSS + Videos + Shorts tabs)
+python3 _build/render_images.py                  # re-render guide share images and article card images
 ```
 
 Nothing in `_build/` is deployed (see `.assetsignore`).
@@ -35,3 +37,14 @@ Add an object to `body-areas.json` with an `id`, `label`, `x`/`y` (in the 360×4
 
 ## Analytics
 `ab-home.js` sends `pain_search {query, matched_area}` and `pain_spot {area}` to GA4, Plausible or Cloudflare Zaraz if one is installed. Nothing is installed yet.
+
+## Body guide pages
+All nine "Fix your…" pages come from one template (`guide.template.html` + `ab-guide.css`) and one data file, `body-guides.json`.
+Shared header, footer and body figure live in `ab_site.py`, so the homepage and guides always match.
+
+- **Edit copy:** change the guide's entry in `body-guides.json` (intro, tags, steps, articles, related, red flags, tool, bottom CTA, SEO title/description), then rebuild.
+- **Add an article to a guide:** add it to the right group (`trigger`, `stretch` or `understand`) with `title`, `url`, `type`, `excerpt`, `imageLabel` and `spot` (x/y on the body figure). Empty groups disappear along with their jump link.
+- **Add a new guide (e.g. ankles):** add an entry with a new `url` like `/fix-your-ankles/`. The page is generated there. Add the URL to `sitemap.xml` too.
+- **Videos** are matched automatically from each video's title (long-form first, then Shorts). If nothing matches, the video cards hide and the "All … videos on YouTube" button stays.
+- **Images:** `render_images.py` writes a 1200x630 share image per guide (`assets/guides/og/`) and a 1200x675 PNG + WebP card image per article (`assets/articles/`, with `manifest.json` giving alt text = article title).
+- `old-pages/` holds the previous guide pages and `/body-guides/` for a quick restore.

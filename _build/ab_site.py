@@ -1,0 +1,229 @@
+"""Shared pieces for every generated achedbody page: header, footer, body figure, helpers."""
+import datetime, html, json, os, re, sys, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+B = "https://achedbody.com/"
+CHANNEL = "https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g"
+CHANNEL_ID = "UCAaTIi283lS7VDLSYUd-a6g"
+SOCIAL = [CHANNEL, "https://www.instagram.com/theachedbody/", "https://www.facebook.com/people/The-Ached-Body/61567178751418/"]
+
+# Body figure paths from the approved design. Copy exactly; do not edit by hand.
+HALF = 'M90 14 C102 14 108 24 108 36 C108 46 104 54 98 58 L98 66 C104 70 112 72 120 74 C132 76 140 84 141 96 C143 112 144 124 145 136 C147 150 149 166 150 180 C151 192 152 200 150 208 C152 218 150 226 146 228 C141 229 139 222 140 212 C140 204 139 196 138 188 C135 172 133 156 132 142 C131 130 130 120 128 110 C127 104 126 102 125 104 C125 118 124 132 121 146 C119 158 120 170 124 182 C128 196 129 212 128 226 C127 246 124 266 121 282 C120 292 121 300 122 310 C124 326 122 344 118 360 C116 372 115 384 116 392 C120 398 126 404 124 408 C118 410 106 410 100 408 C99 400 100 392 100 386 C99 372 98 356 99 342 C100 326 100 312 100 300 C100 292 99 286 99 280 C98 262 97 244 96 228 C95 216 93 206 90 202'
+FRONTLINES = 'M90 92 C100 90 112 90 122 96 C120 106 110 112 96 112 C93 112 91 110 90 108 M90 130 C96 129 102 129 106 131 M90 146 C96 145 102 145 106 147 M90 162 C96 161 102 161 105 163 M106 114 C108 140 108 162 104 184 C100 192 95 198 90 202 M126 80 C132 92 134 104 132 114 M130 118 C138 126 139 140 135 150 M100 248 C104 262 108 272 106 282 M112 206 C113 230 113 252 110 274 M124 220 C122 244 120 262 116 278 M104 288 C104 282 116 282 116 288 C116 296 104 296 104 288 M112 302 C114 330 112 356 108 378 M100 300 C104 312 104 328 101 344'
+BACKLINES = 'M90 66 C100 72 112 74 122 78 M90 112 C100 96 108 86 120 78 M100 92 C110 90 118 96 118 106 C114 116 104 118 100 112 C98 104 98 96 100 92 M122 108 C118 132 108 150 92 160 M96 162 C100 170 100 178 96 186 M90 196 C96 184 112 182 122 190 C126 204 120 218 106 222 C98 222 92 216 90 212 M108 226 C109 246 108 266 106 280 M100 288 C106 292 114 292 120 288 M100 300 C104 316 108 326 110 340 M120 302 C122 318 118 332 112 342 M110 344 C110 360 110 374 108 390 M126 80 C132 92 134 104 132 114'
+
+STOP = {'the', 'and', 'pain', 'when', 'after', 'my', 'sore', 'tight', 'hurts', 'running', 'run', 'side', 'with', 'from', 'on'}
+PLAY = '<svg width="{s}" height="{s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="#1F3A33"/></svg>'
+RINGS = ('<svg width="{s}" height="{s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9" fill="#E2632B"/>'
+         '<circle cx="32" cy="32" r="18" fill="none" stroke="#1F3A33" stroke-width="3"/><circle cx="32" cy="32" r="26" fill="none" stroke="#A8BFA3" stroke-width="3"/></svg>')
+
+NAV = [
+    ("ultimate-stretch/", "How to stretch", None),
+    ("ultimate-guide-to-trigger-point-therapy/", "How to trigger point", None),
+    ("body-guides/", "Body guides", "guides"),
+    ("#tools", "Tools", None),
+    (CHANNEL + "/videos", "Videos", None),
+    ("products-and-services/", "Work with me", None),
+]
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def load(name):
+    with open(os.path.join(HERE, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def url(u):
+    """Site-relative paths ('/x/' or 'x/') become absolute achedbody.com URLs; full URLs pass through."""
+    if u.startswith("http"):
+        return u
+    return B + u.lstrip("/")
+
+
+def score(areas, text):
+    """Same scoring as the pain finder in ab-home.js."""
+    q = text.lower().strip()
+    words = [w for w in re.split(r"[^a-z']+", q) if len(w) > 2 and w not in STOP]
+    out = []
+    for a in areas:
+        s = 0
+        for k in a["kw"]:
+            if " " in k and k in q:
+                s += 3
+            for w in words:
+                if k == w:
+                    s += 2
+                elif k.startswith(w) and len(w) > 3:
+                    s += 1
+        if s > 0:
+            out.append((s, a))
+    out.sort(key=lambda x: -x[0])
+    return [a for _, a in out]
+
+
+def videos_for(area_id, areas, videos, n=2):
+    """The newest videos whose title best matches this area. Long-form first, then Shorts."""
+    hits = [v for v in videos if (lambda h: h and h[0]["id"] == area_id)(score(areas, v["title"]))]
+    return ([v for v in hits if not v.get("short")] + [v for v in hits if v.get("short")])[:n]
+
+
+def watch_url(v):
+    return "https://www.youtube.com/watch?v=" + v["id"]
+
+
+def refresh_videos():
+    sys.path.insert(0, HERE)
+    from youtube_list import list_videos
+    vids = list_videos(CHANNEL_ID)
+    for v in vids:
+        v["maxres"] = (not v.get("short")) and _thumb_ok(v["id"])
+    with open(os.path.join(HERE, "videos.json"), "w", encoding="utf-8") as f:
+        json.dump(vids, f, indent=2, ensure_ascii=False)
+    print(f"videos.json: {len(vids)} videos ({sum(1 for v in vids if v.get('short'))} Shorts)")
+
+
+def _thumb_ok(vid):
+    try:
+        req = urllib.request.Request(f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg", method="HEAD")
+        return urllib.request.urlopen(req, timeout=10).status == 200
+    except Exception:
+        return False
+
+
+def load_videos():
+    p = os.path.join(HERE, "videos.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+
+
+def css(*names):
+    out = ""
+    for n in names:
+        with open(os.path.join(HERE, n), encoding="utf-8") as f:
+            out += re.sub(r"\n\s*", "", re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S))
+    return out
+
+
+def head_common(prefix="/"):
+    """Favicons, theme colour and fonts. prefix is '' for the homepage (relative paths), '/' elsewhere."""
+    return (f'<meta name="theme-color" content="#1F3A33">\n'
+            f'<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{prefix}favicon-32.png" sizes="32x32" type="image/png">\n'
+            f'<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">\n'
+            '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+            '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">')
+
+
+def header(current=None):
+    links = []
+    for href, label, key in NAV:
+        cur = ' aria-current="page" class="is-current"' if key and key == current else ""
+        links.append(f'<a href="{esc(url(href) if not href.startswith("#") else B + href)}"{cur}>{esc(label)}</a>')
+    return ('<a class="ab-skip" href="#main">Skip to content</a>\n'
+            '<header class="ab-header ab-dark">\n<div class="ab-wrap">\n'
+            f'<a class="ab-logo" href="{B}" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>\n'
+            '<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>\n'
+            '<nav class="ab-nav" id="ab-nav" aria-label="Main">\n' + "\n".join(links) + '\n</nav>\n</div>\n</header>')
+
+
+def footer():
+    return f'''<footer class="ab-footer ab-dark">
+<div class="ab-wrap">
+<div class="ab-fcols">
+<div class="ab-fbrand">
+<a class="ab-logo" href="{B}" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>
+<p class="ab-sage-text" style="font-size:15px;max-width:300px">Find it. Fix it. Keep training.</p>
+</div>
+<nav class="ab-fcol" aria-label="Body guides">
+<p class="ab-fcol-title">Body guides</p>
+<a href="{B}fix-your-feet/">Feet</a>
+<a href="{B}fix-your-calves/">Calves</a>
+<a href="{B}fix-your-hamstrings/">Hamstrings</a>
+<a href="{B}fix-your-glutes/">Glutes</a>
+<a href="{B}body-guides/">All body guides</a>
+</nav>
+<nav class="ab-fcol" aria-label="achedbody">
+<p class="ab-fcol-title">achedbody</p>
+<a href="{B}#tools">Tools</a>
+<a href="{B}blog/">Blog</a>
+<a href="{B}products-and-services/">Work with me</a>
+<a href="{B}about/">About</a>
+</nav>
+<nav class="ab-fcol" aria-label="Follow">
+<p class="ab-fcol-title">Follow</p>
+<a href="{SOCIAL[0]}">YouTube</a>
+<a href="{SOCIAL[1]}">Instagram</a>
+<a href="{SOCIAL[2]}">Facebook</a>
+</nav>
+</div>
+<p class="ab-disclaimer">achedbody content is for education, not medical advice. See a doctor for sudden, severe or worsening pain, numbness, swelling, or pain after a fall.</p>
+</div>
+</footer>
+<script>(function(){{var b=document.querySelector('.ab-menu-btn'),n=document.getElementById('ab-nav');if(b&&n)b.addEventListener('click',function(){{var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')}})}})();</script>'''
+
+
+def body_sprite():
+    """The body figure, defined once per page and drawn with <use href="#ab-body">."""
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
+            '<g id="ab-body" stroke-linejoin="round" stroke-linecap="round">'
+            f'<g class="ab-body-outline"><path id="ab-half" d="{HALF}"/>'
+            '<use href="#ab-half" transform="translate(180,0) scale(-1,1)"/><use href="#ab-half" transform="translate(180,0)"/>'
+            '<use href="#ab-half" transform="translate(360,0) scale(-1,1)"/></g>'
+            f'<g class="ab-body-lines"><path id="ab-fl" d="{FRONTLINES}"/><use href="#ab-fl" transform="translate(180,0) scale(-1,1)"/>'
+            f'<path d="M90 114 L90 186"/><path d="{BACKLINES}" transform="translate(180,0)"/>'
+            f'<path d="{BACKLINES}" transform="translate(360,0) scale(-1,1)"/><path d="M270 66 L270 196"/></g>'
+            '</g></defs></svg>')
+
+
+def new_tabs(out, page_url):
+    """Every link opens in a new tab, except home links and jumps within this same page."""
+    def fix(m):
+        tag = m.group(0)
+        h = re.search(r'href="([^"]*)"', tag)
+        href = h.group(1) if h else ""
+        in_page = href.startswith("#") or (href.startswith(page_url + "#"))
+        if href == B or in_page or "target=" in tag:
+            return tag
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    return re.sub(r"<a\s[^>]*>", fix, out)
+
+
+def check(out, name):
+    left = re.findall(r"\{\{\w+\}\}", out)
+    if left:
+        sys.exit(f"{name}: unfilled placeholders {left}")
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", "", out, flags=re.S)
+    if re.search(r"\[[A-Z][A-Za-z ]+\]", body):
+        sys.exit(f"{name}: a bracketed placeholder like [YOUR PRICE] is still in the page")
+
+
+def write(rel_path, out):
+    p = os.path.join(ROOT, rel_path)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(out)
+
+
+def touch_sitemap(locs):
+    """Set lastmod to today for these absolute URLs."""
+    sm = os.path.join(ROOT, "sitemap.xml")
+    with open(sm, encoding="utf-8") as f:
+        xml = f.read()
+    today = datetime.date.today().isoformat()
+    for loc in locs:
+        xml = re.sub(r"(<loc>" + re.escape(loc) + r"</loc>\s*<lastmod>)[^<]*", r"\g<1>" + today, xml)
+    with open(sm, "w", encoding="utf-8") as f:
+        f.write(xml)
+
+
+def jsonld(graph):
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+ORG = {"@type": "Organization", "@id": B + "#org", "name": "Ached Body", "url": B,
+       "logo": {"@type": "ImageObject", "url": B + "assets/brand/logo-512.png", "width": 512, "height": 512},
+       "sameAs": SOCIAL}

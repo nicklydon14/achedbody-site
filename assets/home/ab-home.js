@@ -1,16 +1,6 @@
-/* achedbody homepage: pain finder + mobile menu. No dependencies. */
+/* achedbody homepage: pain finder. No dependencies. (The mobile menu script is in the shared footer.) */
 (function () {
   'use strict';
-
-  /* Mobile menu */
-  var menuBtn = document.querySelector('.ab-menu-btn');
-  var nav = document.getElementById('ab-nav');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  }
 
   var dataEl = document.getElementById('ab-data');
   if (!dataEl) return;

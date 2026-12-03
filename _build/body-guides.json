@@ -1,0 +1,1498 @@
+{
+  "_comment": "Source of truth for the nine body guide pages. Edit here, then run: python3 _build/build_guides.py",
+  "bodyFigure": {
+    "viewBox": "0 0 360 430",
+    "note": "half = right half outline. Draw 4 times: as-is; translate(180,0) scale(-1,1); translate(180,0); translate(360,0) scale(-1,1). frontLines: as-is and mirrored with translate(180,0) scale(-1,1). backLines: translate(180,0) and translate(360,0) scale(-1,1).",
+    "half": "M90 14 C102 14 108 24 108 36 C108 46 104 54 98 58 L98 66 C104 70 112 72 120 74 C132 76 140 84 141 96 C143 112 144 124 145 136 C147 150 149 166 150 180 C151 192 152 200 150 208 C152 218 150 226 146 228 C141 229 139 222 140 212 C140 204 139 196 138 188 C135 172 133 156 132 142 C131 130 130 120 128 110 C127 104 126 102 125 104 C125 118 124 132 121 146 C119 158 120 170 124 182 C128 196 129 212 128 226 C127 246 124 266 121 282 C120 292 121 300 122 310 C124 326 122 344 118 360 C116 372 115 384 116 392 C120 398 126 404 124 408 C118 410 106 410 100 408 C99 400 100 392 100 386 C99 372 98 356 99 342 C100 326 100 312 100 300 C100 292 99 286 99 280 C98 262 97 244 96 228 C95 216 93 206 90 202",
+    "frontLines": "M90 92 C100 90 112 90 122 96 C120 106 110 112 96 112 C93 112 91 110 90 108 M90 130 C96 129 102 129 106 131 M90 146 C96 145 102 145 106 147 M90 162 C96 161 102 161 105 163 M106 114 C108 140 108 162 104 184 C100 192 95 198 90 202 M126 80 C132 92 134 104 132 114 M130 118 C138 126 139 140 135 150 M100 248 C104 262 108 272 106 282 M112 206 C113 230 113 252 110 274 M124 220 C122 244 120 262 116 278 M104 288 C104 282 116 282 116 288 C116 296 104 296 104 288 M112 302 C114 330 112 356 108 378 M100 300 C104 312 104 328 101 344",
+    "backLines": "M90 66 C100 72 112 74 122 78 M90 112 C100 96 108 86 120 78 M100 92 C110 90 118 96 118 106 C114 116 104 118 100 112 C98 104 98 96 100 92 M122 108 C118 132 108 150 92 160 M96 162 C100 170 100 178 96 186 M90 196 C96 184 112 182 122 190 C126 204 120 218 106 222 C98 222 92 216 90 212 M108 226 C109 246 108 266 106 280 M100 288 C106 292 114 292 120 288 M100 300 C104 316 108 326 110 340 M120 302 C122 318 118 332 112 342 M110 344 C110 360 110 374 108 390 M126 80 C132 92 134 104 132 114"
+  },
+  "guides": [
+    {
+      "id": "calves",
+      "label": "Calves",
+      "url": "/fix-your-calves/",
+      "h1": "Fix your calves",
+      "eyebrow": "Body guide · Lower leg",
+      "intro": "Tight calves show up in every endurance sport, from long runs and hill climbs on the bike to the kick in the pool. Here's how to find the trigger points in your gastrocnemius and soleus, release them and keep them from coming back.",
+      "symptomTags": [
+        "Tight calves",
+        "Cramps",
+        "Achilles ache",
+        "Heel pain"
+      ],
+      "view": "back",
+      "heroDots": [
+        {
+          "x": 292,
+          "y": 322
+        },
+        {
+          "x": 248,
+          "y": 352
+        }
+      ],
+      "heroCaption": "Common trigger points: upper calf (gastrocnemius) and lower calf (soleus)",
+      "heroAlt": "Back of the legs with the calf muscles highlighted",
+      "heroHighlightPath": "M280 300 C284 316 288 326 290 340 L280 342 C278 326 277 312 278 302 Z M300 302 C302 318 298 332 292 342 L290 340 C294 326 296 314 296 302 Z",
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/how-to-release-tight-calves-3-steps-to-calf-relief/"
+      },
+      "steps": [
+        {
+          "title": "Release the trigger points",
+          "text": "Pin the knots in your upper and lower calf with a ball and hold until they ease.",
+          "button": "Release calf trigger points",
+          "url": "/how-to-release-trigger-points-in-the-calf/"
+        },
+        {
+          "title": "Roll it out",
+          "text": "Long, slow passes on a foam roller to calm the whole muscle down.",
+          "button": "Foam roll your calves",
+          "url": "/how-to-foam-roll-your-calf-muscles/"
+        },
+        {
+          "title": "Stretch and repeat",
+          "text": "Finish with the stretches that keep the calf long between sessions.",
+          "button": "Do the calf relief routine",
+          "url": "/how-to-release-tight-calves-3-steps-to-calf-relief/"
+        }
+      ],
+      "youtubeSearch": "calf",
+      "groups": {
+        "trigger": [
+          {
+            "title": "How to release trigger points in the calf",
+            "url": "/how-to-release-trigger-points-in-the-calf/",
+            "type": "Trigger points",
+            "excerpt": "Where calf knots hide and how to release them with a ball.",
+            "imageLabel": "Calf trigger points",
+            "spot": {
+              "x": 292,
+              "y": 322
+            }
+          },
+          {
+            "title": "How to trigger point your upper calf (gastrocnemius)",
+            "url": "/how-to-trigger-point-your-upper-calf-muscles-gastrocnemius-specific/",
+            "type": "Trigger points",
+            "excerpt": "Target the big upper calf muscle that tightens on climbs and fast efforts.",
+            "imageLabel": "Upper calf",
+            "spot": {
+              "x": 290,
+              "y": 316
+            }
+          },
+          {
+            "title": "How to trigger point your lower calf (soleus)",
+            "url": "/how-to-trigger-point-your-lower-calf-muscles-soleus-specific/",
+            "type": "Trigger points",
+            "excerpt": "The deeper lower calf muscle behind Achilles ache and stiff ankles.",
+            "imageLabel": "Lower calf (soleus)",
+            "spot": {
+              "x": 248,
+              "y": 352
+            }
+          }
+        ],
+        "stretch": [
+          {
+            "title": "How to release tight calves: 3 steps to calf relief",
+            "url": "/how-to-release-tight-calves-3-steps-to-calf-relief/",
+            "type": "Routine",
+            "excerpt": "Release, roll and stretch in one short routine.",
+            "imageLabel": "3-step calf relief",
+            "spot": {
+              "x": 292,
+              "y": 330
+            }
+          },
+          {
+            "title": "How to foam roll your calf muscles",
+            "url": "/how-to-foam-roll-your-calf-muscles/",
+            "type": "Foam rolling",
+            "excerpt": "How to roll the whole calf without just grinding on it.",
+            "imageLabel": "Foam roll calves",
+            "spot": {
+              "x": 252,
+              "y": 330
+            }
+          }
+        ],
+        "understand": [
+          {
+            "title": "Why are my calves so tight?",
+            "url": "/why-are-my-calves-so-tight/",
+            "type": "Explainer",
+            "excerpt": "The training, footwear and trigger point reasons calves stay tight.",
+            "imageLabel": "Why calves get tight",
+            "spot": {
+              "x": 270,
+              "y": 330
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Shins",
+          "url": "/fix-your-anterior-tibialis/",
+          "why": "Tight calves and shin pain often travel together."
+        },
+        {
+          "label": "Feet",
+          "url": "/fix-your-feet/",
+          "why": "Calf tightness pulls on the Achilles and plantar fascia."
+        },
+        {
+          "label": "Hamstrings",
+          "url": "/fix-your-hamstrings/",
+          "why": "Tight hamstrings shift load down to the calves."
+        }
+      ],
+      "relatedIntro": "Calf pain often shows up alongside these areas. If the fixes above only help for a day, check them next.",
+      "redFlags": [
+        "your calf is swollen, warm or red, especially after a long flight or drive",
+        "you felt a pop or sudden sharp pain in the calf or Achilles",
+        "the pain wakes you at night or gets worse week after week",
+        "you have numbness, tingling or weakness in the foot"
+      ],
+      "tool": {
+        "title": "Ramping up mileage?",
+        "text": "Tight calves often follow a jump in weekly training load. The mileage ramp checker flags it before it turns into an injury.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Calves still tight after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your calves: tight calves and Achilles ache | Ached Body",
+        "description": "Release the trigger points in your gastrocnemius and soleus, then roll and stretch. A 3-step fix for tight calves, cramps and Achilles ache.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    },
+    {
+      "id": "feet",
+      "label": "Feet",
+      "url": "/fix-your-feet/",
+      "h1": "Fix your feet",
+      "eyebrow": "Body guide · Foot and ankle",
+      "intro": "Your feet absorb every stride, pedal stroke and push-off. Here's how to find the trigger points behind arch pain, heel pain and plantar fasciitis, and release them.",
+      "symptomTags": [
+        "Plantar fasciitis",
+        "Arch pain",
+        "Heel pain",
+        "Sore feet"
+      ],
+      "view": "front",
+      "heroDots": [
+        {
+          "x": 112,
+          "y": 402
+        },
+        {
+          "x": 68,
+          "y": 400
+        }
+      ],
+      "heroCaption": "Common trigger points: the arch muscles and the base of the toes",
+      "heroAlt": "Front of the legs with trigger points marked on the feet",
+      "heroHighlightPath": null,
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/foot-pressure-and-trigger-points-guide/"
+      },
+      "steps": [
+        {
+          "title": "Find the trigger points",
+          "text": "Map the tender spots in your arch and around the heel before you start.",
+          "button": "Map foot trigger points",
+          "url": "/foot-pressure-and-trigger-points-guide/"
+        },
+        {
+          "title": "Release them",
+          "text": "Use a ball under the foot to press and hold each spot until it eases.",
+          "button": "Release foot trigger points",
+          "url": "/foot-trigger-points-and-how-to-fix-them/"
+        },
+        {
+          "title": "Look up the chain",
+          "text": "Foot pain often starts higher up. Check how your feet connect to the rest of you.",
+          "button": "See the whole-body link",
+          "url": "/how-foot-pressure-points-affect-the-whole-body-tools-for-relief/"
+        }
+      ],
+      "youtubeSearch": "foot",
+      "groups": {
+        "trigger": [
+          {
+            "title": "Foot trigger points and how to fix them",
+            "url": "/foot-trigger-points-and-how-to-fix-them/",
+            "type": "Trigger points",
+            "excerpt": "The knots behind most arch and heel pain, and how to release them.",
+            "imageLabel": "Foot trigger points",
+            "spot": {
+              "x": 112,
+              "y": 402
+            }
+          },
+          {
+            "title": "A practical guide to foot pressure points and trigger points",
+            "url": "/foot-pressure-and-trigger-points-guide/",
+            "type": "Trigger points",
+            "excerpt": "Where to press, how hard and for how long.",
+            "imageLabel": "Foot pressure points",
+            "spot": {
+              "x": 68,
+              "y": 402
+            }
+          }
+        ],
+        "understand": [
+          {
+            "title": "Understanding plantar fasciitis and its connection to trigger points",
+            "url": "/understanding-plantar-fasciitis-its-connection-to-trigger-points/",
+            "type": "Explainer",
+            "excerpt": "Why plantar fasciitis lingers and how trigger points feed it.",
+            "imageLabel": "Plantar fasciitis",
+            "spot": {
+              "x": 112,
+              "y": 404
+            }
+          },
+          {
+            "title": "Understanding foot pressure points vs. trigger points",
+            "url": "/understanding-foot-pressure-points-vs-trigger-points/",
+            "type": "Explainer",
+            "excerpt": "Two different ideas that get mixed up, and which one helps.",
+            "imageLabel": "Pressure vs trigger points",
+            "spot": {
+              "x": 68,
+              "y": 400
+            }
+          },
+          {
+            "title": "How foot pressure points affect the whole body",
+            "url": "/how-foot-pressure-points-affect-the-whole-body-tools-for-relief/",
+            "type": "Explainer",
+            "excerpt": "How your feet connect to pain further up, plus the tools that help.",
+            "imageLabel": "Feet and the whole body",
+            "spot": {
+              "x": 108,
+              "y": 396
+            }
+          },
+          {
+            "title": "Understanding the muscles of the foot",
+            "url": "/understanding-the-muscles-of-the-foot/",
+            "type": "Explainer",
+            "excerpt": "A simple map of the small muscles doing the work in every stride.",
+            "imageLabel": "Muscles of the foot",
+            "spot": {
+              "x": 72,
+              "y": 404
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Calves",
+          "url": "/fix-your-calves/",
+          "why": "Tight calves pull on the Achilles and plantar fascia."
+        },
+        {
+          "label": "Shins",
+          "url": "/fix-your-anterior-tibialis/",
+          "why": "The shin muscles control how your foot lands."
+        },
+        {
+          "label": "Glutes",
+          "url": "/fix-your-glutes/",
+          "why": "Weak hips change how your feet take the load."
+        }
+      ],
+      "relatedIntro": "Foot pain often starts higher up the leg. If the fixes above only help for a day, check these next.",
+      "redFlags": [
+        "you can't put weight on the foot",
+        "there's swelling or bruising after a fall, twist or impact",
+        "one spot on a bone hurts to press and gets worse with every run",
+        "you have burning, numbness or tingling in the foot"
+      ],
+      "tool": {
+        "title": "Mobility planner",
+        "text": "Pick your sport and session and get a 5 to 15 minute foot and ankle routine.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Feet still aching after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your feet: plantar fasciitis and arch pain | Ached Body",
+        "description": "Release the trigger points behind arch pain, heel pain and plantar fasciitis. A 3-step fix, videos and guides for endurance athletes.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    },
+    {
+      "id": "shins",
+      "label": "Shins",
+      "url": "/fix-your-anterior-tibialis/",
+      "h1": "Fix your anterior tibialis",
+      "eyebrow": "Body guide · Shins",
+      "intro": "The muscle on the front of your shin lifts your foot with every stride and pedal stroke. When it's overloaded you get shin splints and a tight, aching front of the leg. Here's how to release it.",
+      "symptomTags": [
+        "Shin splints",
+        "Front of shin pain",
+        "Tight ankles",
+        "Foot slap"
+      ],
+      "view": "front",
+      "heroDots": [
+        {
+          "x": 68,
+          "y": 322
+        },
+        {
+          "x": 112,
+          "y": 330
+        }
+      ],
+      "heroCaption": "Common trigger point: the upper outer shin (tibialis anterior)",
+      "heroAlt": "Front of the legs with trigger points marked on the shins",
+      "heroHighlightPath": null,
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/self-myofascial-release-and-trigger-point-techniques-for-a-tight-tibialis-anterior/"
+      },
+      "steps": [
+        {
+          "title": "Release the shin muscle",
+          "text": "Press into the upper outer shin with a ball or thumb and hold the tender spots.",
+          "button": "Release your tibialis anterior",
+          "url": "/self-myofascial-release-and-trigger-point-techniques-for-a-tight-tibialis-anterior/"
+        },
+        {
+          "title": "Stretch it",
+          "text": "Lengthen the front of the shin and ankle after training.",
+          "button": "Stretch your tibialis anterior",
+          "url": "/how-to-stretch-your-tibialis-anterior-a-step-by-step-guide-to-improve-mobility-and-prevent-pain/"
+        },
+        {
+          "title": "Check the calves",
+          "text": "Tight calves make the shin work harder. Release them too.",
+          "button": "Go to the calf guide",
+          "url": "/fix-your-calves/"
+        }
+      ],
+      "youtubeSearch": "shin",
+      "groups": {
+        "trigger": [
+          {
+            "title": "Self-myofascial release and trigger points for a tight tibialis anterior",
+            "url": "/self-myofascial-release-and-trigger-point-techniques-for-a-tight-tibialis-anterior/",
+            "type": "Trigger points",
+            "excerpt": "Find and release the knots on the front of your shin.",
+            "imageLabel": "Shin trigger points",
+            "spot": {
+              "x": 68,
+              "y": 322
+            }
+          }
+        ],
+        "stretch": [
+          {
+            "title": "How to stretch your tibialis anterior",
+            "url": "/how-to-stretch-your-tibialis-anterior-a-step-by-step-guide-to-improve-mobility-and-prevent-pain/",
+            "type": "Stretching",
+            "excerpt": "Step-by-step stretches to free up the front of the shin and ankle.",
+            "imageLabel": "Stretch the shin",
+            "spot": {
+              "x": 112,
+              "y": 334
+            }
+          }
+        ],
+        "understand": [
+          {
+            "title": "Trigger points in the legs: an essential guide to lower body muscle pain",
+            "url": "/trigger-points-in-the-legs-an-essential-guide-to-lower-body-muscle-pain/",
+            "type": "Explainer",
+            "excerpt": "How trigger points across the legs refer pain into the shins and knees.",
+            "imageLabel": "Trigger points in the legs",
+            "spot": {
+              "x": 70,
+              "y": 300
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Calves",
+          "url": "/fix-your-calves/",
+          "why": "Tight calves and shin pain often travel together."
+        },
+        {
+          "label": "Feet",
+          "url": "/fix-your-feet/",
+          "why": "How your foot lands changes the load on your shins."
+        },
+        {
+          "label": "Quads",
+          "url": "/fix-your-quads/",
+          "why": "Quad trigger points can send pain down toward the shin."
+        }
+      ],
+      "relatedIntro": "Shin pain often shows up alongside these areas. If the fixes above only help for a day, check them next.",
+      "redFlags": [
+        "one spot on the shin bone hurts to press or to hop on",
+        "the shin feels tight, swollen or numb during exercise and it doesn't settle after you stop",
+        "your foot slaps down or you can't lift your toes",
+        "the pain keeps getting worse week after week"
+      ],
+      "tool": {
+        "title": "Cadence and stride tool",
+        "text": "A small cadence change can cut the load on your shins. See how much.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Shins still sore after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your anterior tibialis: shin splint relief | Ached Body",
+        "description": "Shin splints and a tight front of the shin? Release your tibialis anterior with a 3-step fix, videos and guides for endurance athletes.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    },
+    {
+      "id": "hamstrings",
+      "label": "Hamstrings",
+      "url": "/fix-your-hamstrings/",
+      "h1": "Fix your hamstrings",
+      "eyebrow": "Body guide · Back of the thigh",
+      "intro": "Hamstrings tighten up from long hours in the saddle, hard efforts and plenty of sitting. Here's how to release them, stretch them properly and stop the tightness from coming back.",
+      "symptomTags": [
+        "Tight hamstrings",
+        "Back of thigh pain",
+        "Sit-bone ache",
+        "Knee pain from behind"
+      ],
+      "view": "back",
+      "heroDots": [
+        {
+          "x": 287,
+          "y": 250
+        },
+        {
+          "x": 253,
+          "y": 262
+        }
+      ],
+      "heroCaption": "Common trigger points: the middle and lower back of the thigh",
+      "heroAlt": "Back of the legs with trigger points marked on the hamstrings",
+      "heroHighlightPath": null,
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/hamstring-trigger-points-release-techniques/"
+      },
+      "steps": [
+        {
+          "title": "Release the trigger points",
+          "text": "Sit on a ball and work the tender spots along the back of the thigh.",
+          "button": "Release hamstring trigger points",
+          "url": "/hamstring-trigger-points-release-techniques/"
+        },
+        {
+          "title": "Roll it out",
+          "text": "Slow passes on a roller from just above the knee to the sit bone.",
+          "button": "Foam roll your hamstrings",
+          "url": "/best-foam-rolling-techniques-for-glutes-hips-and-hamstrings/"
+        },
+        {
+          "title": "Stretch and repeat",
+          "text": "Finish with stretches that lengthen without yanking on the muscle.",
+          "button": "Stretch your hamstrings",
+          "url": "/how-to-stretch-for-hamstring-relief/"
+        }
+      ],
+      "youtubeSearch": "hamstring",
+      "groups": {
+        "trigger": [
+          {
+            "title": "Hamstring trigger points and release techniques",
+            "url": "/hamstring-trigger-points-release-techniques/",
+            "type": "Trigger points",
+            "excerpt": "Where hamstring knots form and how to release them.",
+            "imageLabel": "Hamstring trigger points",
+            "spot": {
+              "x": 287,
+              "y": 250
+            }
+          }
+        ],
+        "stretch": [
+          {
+            "title": "How to stretch for hamstring relief",
+            "url": "/how-to-stretch-for-hamstring-relief/",
+            "type": "Stretching",
+            "excerpt": "Hamstring stretches that actually loosen things up.",
+            "imageLabel": "Hamstring stretches",
+            "spot": {
+              "x": 253,
+              "y": 256
+            }
+          },
+          {
+            "title": "Best foam rolling techniques for glutes, hips and hamstrings",
+            "url": "/best-foam-rolling-techniques-for-glutes-hips-and-hamstrings/",
+            "type": "Foam rolling",
+            "excerpt": "One rolling routine for the whole back of the hip and thigh.",
+            "imageLabel": "Roll glutes and hamstrings",
+            "spot": {
+              "x": 285,
+              "y": 236
+            }
+          }
+        ],
+        "understand": [
+          {
+            "title": "What causes tight hamstrings and why do they feel so tight?",
+            "url": "/what-causes-tight-hamstrings-and-why-do-they-feel-so-tight/",
+            "type": "Explainer",
+            "excerpt": "Why hamstrings feel tight even when they aren't short.",
+            "imageLabel": "Why hamstrings get tight",
+            "spot": {
+              "x": 287,
+              "y": 256
+            }
+          },
+          {
+            "title": "How can you relieve hamstring pain?",
+            "url": "/how-can-you-relieve-hamstring-pain/",
+            "type": "Explainer",
+            "excerpt": "The quickest ways to take the edge off hamstring pain.",
+            "imageLabel": "Relieve hamstring pain",
+            "spot": {
+              "x": 253,
+              "y": 248
+            }
+          },
+          {
+            "title": "Can tight hamstrings cause knee pain?",
+            "url": "/can-tight-hamstrings-cause-knee-pain/",
+            "type": "Explainer",
+            "excerpt": "How the hamstrings pull on the back of the knee.",
+            "imageLabel": "Hamstrings and knee pain",
+            "spot": {
+              "x": 285,
+              "y": 282
+            }
+          },
+          {
+            "title": "Can tight hamstrings cause back pain?",
+            "url": "/can-tight-hamstrings-cause-back-pain/",
+            "type": "Explainer",
+            "excerpt": "How tight hamstrings tilt the pelvis and load the low back.",
+            "imageLabel": "Hamstrings and back pain",
+            "spot": {
+              "x": 270,
+              "y": 190
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Glutes",
+          "url": "/fix-your-glutes/",
+          "why": "Weak or tight glutes make the hamstrings pick up the slack."
+        },
+        {
+          "label": "Calves",
+          "url": "/fix-your-calves/",
+          "why": "The calves and hamstrings share the load around the knee."
+        },
+        {
+          "label": "Adductors",
+          "url": "/fix-your-adductors/",
+          "why": "Inner thigh tightness can feel like hamstring pain."
+        }
+      ],
+      "relatedIntro": "Hamstring pain often shows up alongside these areas. If the fixes above only help for a day, check them next.",
+      "redFlags": [
+        "you felt a sudden pop or sharp pain during a hard effort, especially with bruising",
+        "pain, numbness or tingling runs down the leg below the knee",
+        "you can't walk normally or bear weight",
+        "sit-bone pain keeps getting worse over weeks"
+      ],
+      "tool": {
+        "title": "Body benchmark tracker",
+        "text": "Test your straight-leg raise and track it across a training block.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Hamstrings still tight after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your hamstrings: tight and sore hamstrings | Ached Body",
+        "description": "Release, stretch and strengthen tight hamstrings from long rides, hard efforts and sitting. A 3-step fix, videos and guides.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    },
+    {
+      "id": "quads",
+      "label": "Quads",
+      "url": "/fix-your-quads/",
+      "h1": "Fix your quads",
+      "eyebrow": "Body guide · Front of the thigh",
+      "intro": "Your quads take a beating on climbs, descents and long rides. Here's how to release the trigger points that cause tight thighs and knee pain, then stretch and roll them properly.",
+      "symptomTags": [
+        "Tight quads",
+        "Front of thigh pain",
+        "Knee pain",
+        "Sore after descents"
+      ],
+      "view": "front",
+      "heroDots": [
+        {
+          "x": 118,
+          "y": 232
+        },
+        {
+          "x": 64,
+          "y": 246
+        }
+      ],
+      "heroCaption": "Common trigger points: the outer thigh and just above the knee",
+      "heroAlt": "Front of the legs with trigger points marked on the quads",
+      "heroHighlightPath": null,
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/how-to-release-trigger-points-in-the-quads/"
+      },
+      "steps": [
+        {
+          "title": "Release the trigger points",
+          "text": "Press into the outer thigh and just above the knee and hold the tender spots.",
+          "button": "Release quad trigger points",
+          "url": "/how-to-release-trigger-points-in-the-quads/"
+        },
+        {
+          "title": "Roll it out",
+          "text": "Slow passes on a roller, rotating to hit the inner and outer quad.",
+          "button": "Foam roll your quads",
+          "url": "/how-to-foam-roll-your-quads-the-right-way/"
+        },
+        {
+          "title": "Stretch and repeat",
+          "text": "Finish with the quad stretches that keep the front of the thigh loose.",
+          "button": "Stretch your quads",
+          "url": "/how-to-stretch-your-quads-the-ultimate-guide/"
+        }
+      ],
+      "youtubeSearch": "quad",
+      "groups": {
+        "trigger": [
+          {
+            "title": "Trigger points in the quads: what they are and how to release them",
+            "url": "/trigger-points-in-the-quads-what-they-are-and-how-to-release-them/",
+            "type": "Trigger points",
+            "excerpt": "Where quad knots form and the pain they send to the knee.",
+            "imageLabel": "Quad trigger points",
+            "spot": {
+              "x": 118,
+              "y": 232
+            }
+          },
+          {
+            "title": "How to release trigger points in the quads",
+            "url": "/how-to-release-trigger-points-in-the-quads/",
+            "type": "Trigger points",
+            "excerpt": "Step-by-step release for each part of the quad.",
+            "imageLabel": "Release the quads",
+            "spot": {
+              "x": 64,
+              "y": 246
+            }
+          }
+        ],
+        "stretch": [
+          {
+            "title": "How to stretch your quads (the ultimate guide)",
+            "url": "/how-to-stretch-your-quads-the-ultimate-guide/",
+            "type": "Stretching",
+            "excerpt": "Quad stretches for after training and on rest days.",
+            "imageLabel": "Quad stretches",
+            "spot": {
+              "x": 112,
+              "y": 220
+            }
+          },
+          {
+            "title": "How to foam roll your quads the right way",
+            "url": "/how-to-foam-roll-your-quads-the-right-way/",
+            "type": "Foam rolling",
+            "excerpt": "How to roll the quads without just bruising them.",
+            "imageLabel": "Foam roll quads",
+            "spot": {
+              "x": 68,
+              "y": 232
+            }
+          }
+        ],
+        "understand": [
+          {
+            "title": "Can quad trigger points cause knee pain?",
+            "url": "/can-quad-trigger-points-cause-knee-pain/",
+            "type": "Explainer",
+            "excerpt": "How the quads refer pain into and around the kneecap.",
+            "imageLabel": "Quads and knee pain",
+            "spot": {
+              "x": 110,
+              "y": 282
+            }
+          },
+          {
+            "title": "Trigger points in the legs: an essential guide to lower body muscle pain",
+            "url": "/trigger-points-in-the-legs-an-essential-guide-to-lower-body-muscle-pain/",
+            "type": "Explainer",
+            "excerpt": "How trigger points across the legs explain pain in odd places.",
+            "imageLabel": "Trigger points in the legs",
+            "spot": {
+              "x": 70,
+              "y": 260
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Hip flexors",
+          "url": "/fix-your-hip-flexors/",
+          "why": "One of the quads is also a hip flexor."
+        },
+        {
+          "label": "Adductors",
+          "url": "/fix-your-adductors/",
+          "why": "Inner thigh tightness pulls on the knee too."
+        },
+        {
+          "label": "Shins",
+          "url": "/fix-your-anterior-tibialis/",
+          "why": "Front-of-leg pain can come from either end."
+        }
+      ],
+      "relatedIntro": "Quad and knee pain often shows up alongside these areas. If the fixes above only help for a day, check them next.",
+      "redFlags": [
+        "you felt a sudden pop or sharp pain with bruising",
+        "your knee is swollen, locks or gives way",
+        "the thigh is hard, swollen and very painful after a knock",
+        "you have numbness or weakness in the leg"
+      ],
+      "tool": {
+        "title": "Mileage ramp checker",
+        "text": "Quad tightness often follows a jump in training load, especially hills. The ramp checker flags it early.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Quads still tight after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your quads: trigger points and stretches | Ached Body",
+        "description": "Release the quad trigger points behind tight thighs and knee pain, then stretch and roll them. A 3-step fix for endurance athletes.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    },
+    {
+      "id": "adductors",
+      "label": "Adductors",
+      "url": "/fix-your-adductors/",
+      "h1": "Fix your adductors",
+      "eyebrow": "Body guide · Inner thigh",
+      "intro": "The inner thigh muscles steady your hips and knees in every stride, pedal stroke and kick. When they tighten up you feel it in the groin, the hip and even the knee. Here's how to release them.",
+      "symptomTags": [
+        "Groin pain",
+        "Inner thigh tightness",
+        "Hip pain",
+        "Knee pain"
+      ],
+      "view": "front",
+      "heroDots": [
+        {
+          "x": 84,
+          "y": 236
+        },
+        {
+          "x": 96,
+          "y": 252
+        }
+      ],
+      "heroCaption": "Common trigger points: the upper inner thigh",
+      "heroAlt": "Front of the legs with trigger points marked on the inner thighs",
+      "heroHighlightPath": null,
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/adductor-trigger-points-what-they-are-how-to-release-them/"
+      },
+      "steps": [
+        {
+          "title": "Release the trigger points",
+          "text": "Work the tender spots high on the inner thigh with a ball or your hands.",
+          "button": "Release adductor trigger points",
+          "url": "/adductor-trigger-points-what-they-are-how-to-release-them/"
+        },
+        {
+          "title": "Roll it out",
+          "text": "Gentle passes on the inner thigh. This area is sensitive, so go slow.",
+          "button": "Foam roll your inner thighs",
+          "url": "/how-to-foam-roll-your-inner-thighs-safely-and-effectively/"
+        },
+        {
+          "title": "Stretch and repeat",
+          "text": "Finish with the inner thigh stretches that open the hips back up.",
+          "button": "Stretch your adductors",
+          "url": "/how-to-stretch-your-adductors-5-essential-inner-thigh-stretches/"
+        }
+      ],
+      "youtubeSearch": "adductor",
+      "groups": {
+        "trigger": [
+          {
+            "title": "Adductor trigger points: what they are and how to release them",
+            "url": "/adductor-trigger-points-what-they-are-how-to-release-them/",
+            "type": "Trigger points",
+            "excerpt": "Where inner thigh knots form and how to release them safely.",
+            "imageLabel": "Adductor trigger points",
+            "spot": {
+              "x": 84,
+              "y": 236
+            }
+          }
+        ],
+        "stretch": [
+          {
+            "title": "How to stretch your adductors: 5 essential inner thigh stretches",
+            "url": "/how-to-stretch-your-adductors-5-essential-inner-thigh-stretches/",
+            "type": "Stretching",
+            "excerpt": "Five stretches to loosen the inner thighs and groin.",
+            "imageLabel": "Inner thigh stretches",
+            "spot": {
+              "x": 96,
+              "y": 246
+            }
+          },
+          {
+            "title": "How to foam roll your inner thighs safely and effectively",
+            "url": "/how-to-foam-roll-your-inner-thighs-safely-and-effectively/",
+            "type": "Foam rolling",
+            "excerpt": "How to roll a sensitive area without overdoing it.",
+            "imageLabel": "Roll the inner thighs",
+            "spot": {
+              "x": 84,
+              "y": 250
+            }
+          }
+        ],
+        "understand": [
+          {
+            "title": "How to fix tight or painful adductors: the ultimate guide",
+            "url": "/how-to-fix-tight-or-painful-adductors-the-ultimate-guide/",
+            "type": "Guide",
+            "excerpt": "Everything on adductor pain in one place.",
+            "imageLabel": "The adductor guide",
+            "spot": {
+              "x": 96,
+              "y": 236
+            }
+          },
+          {
+            "title": "Can tight adductors cause hip or knee pain?",
+            "url": "/can-tight-adductors-cause-hip-or-knee-pain-heres-what-you-need-to-know/",
+            "type": "Explainer",
+            "excerpt": "How the inner thigh refers pain to the hip and knee.",
+            "imageLabel": "Adductors, hip and knee",
+            "spot": {
+              "x": 86,
+              "y": 270
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Hip flexors",
+          "url": "/fix-your-hip-flexors/",
+          "why": "Groin and front-of-hip pain often overlap."
+        },
+        {
+          "label": "Quads",
+          "url": "/fix-your-quads/",
+          "why": "The inner quad and adductors work side by side."
+        },
+        {
+          "label": "Glutes",
+          "url": "/fix-your-glutes/",
+          "why": "Weak glutes make the adductors overwork."
+        }
+      ],
+      "relatedIntro": "Inner thigh pain often shows up alongside these areas. If the fixes above only help for a day, check them next.",
+      "redFlags": [
+        "you notice a lump or bulge in the groin",
+        "you felt a sudden pop or sharp pain with bruising",
+        "the pain is deep in the hip joint, or it clicks or locks",
+        "the pain comes with fever or feeling unwell"
+      ],
+      "tool": {
+        "title": "Mobility planner",
+        "text": "Pick your sport and session and get a 5 to 15 minute hip and groin routine.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Groin still tight after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your adductors: groin and inner thigh pain | Ached Body",
+        "description": "Tight inner thighs pull on the groin, hip and knee. Release your adductors with a 3-step fix, videos, stretches and foam rolling guides.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    },
+    {
+      "id": "glutes",
+      "label": "Glutes",
+      "url": "/fix-your-glutes/",
+      "h1": "Fix your glutes",
+      "eyebrow": "Body guide · Hips",
+      "intro": "Your glutes power every stride and pedal stroke, and they're behind a lot of hip pain, IT band trouble and sciatica-like pain. Here's how to release them, stretch them and get them working again.",
+      "symptomTags": [
+        "Glute pain",
+        "Sciatica-like pain",
+        "Hip pain",
+        "Outside of the hip"
+      ],
+      "view": "back",
+      "heroDots": [
+        {
+          "x": 290,
+          "y": 200
+        },
+        {
+          "x": 246,
+          "y": 212
+        }
+      ],
+      "heroCaption": "Common trigger points: glute medius, glute maximus and piriformis",
+      "heroAlt": "Back of the body with trigger points marked on the glutes",
+      "heroHighlightPath": null,
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/trigger-point-therapy-for-glute-pain-tools-diagrams-and-self-treatment-techniques/"
+      },
+      "steps": [
+        {
+          "title": "Release the trigger points",
+          "text": "Sit or lean on a ball and hold the tender spots around the hip.",
+          "button": "Release glute trigger points",
+          "url": "/trigger-point-therapy-for-glute-pain-tools-diagrams-and-self-treatment-techniques/"
+        },
+        {
+          "title": "Roll it out",
+          "text": "Slow passes across the glutes and outer hip on a roller.",
+          "button": "Foam roll your glutes",
+          "url": "/how-to-foam-roll-your-glutes-step-by-step-release-for-tight-or-sore-muscles/"
+        },
+        {
+          "title": "Stretch and repeat",
+          "text": "Finish with the glute stretches that open the hips back up.",
+          "button": "Stretch your glutes",
+          "url": "/how-to-stretch-your-glutes-with-the-8-best-glute-stretches-for-pain-relief-mobility/"
+        }
+      ],
+      "youtubeSearch": "glute",
+      "groups": {
+        "trigger": [
+          {
+            "title": "Trigger points in the glutes: medius, maximus and minimus pain patterns",
+            "url": "/trigger-points-in-the-glutes-the-basics-of-medius-maximus-minimus-pain-patterns/",
+            "type": "Trigger points",
+            "excerpt": "Where each glute muscle sends its pain.",
+            "imageLabel": "Glute pain patterns",
+            "spot": {
+              "x": 290,
+              "y": 200
+            }
+          },
+          {
+            "title": "Gluteus medius trigger points: pain patterns, symptoms and how to release them",
+            "url": "/gluteus-medius-trigger-points-pain-patterns-symptoms-and-how-to-release-them/",
+            "type": "Trigger points",
+            "excerpt": "The outer hip muscle behind a lot of hip and low back pain.",
+            "imageLabel": "Glute medius",
+            "spot": {
+              "x": 298,
+              "y": 194
+            }
+          },
+          {
+            "title": "Piriformis trigger points vs glute pain: what's causing your sciatica?",
+            "url": "/piriformis-trigger-points-vs-glute-pain-whats-causing-your-sciatica/",
+            "type": "Trigger points",
+            "excerpt": "How to tell piriformis pain from other glute pain.",
+            "imageLabel": "Piriformis or glutes?",
+            "spot": {
+              "x": 250,
+              "y": 208
+            }
+          },
+          {
+            "title": "Trigger point therapy for glute pain: tools, diagrams and self-treatment",
+            "url": "/trigger-point-therapy-for-glute-pain-tools-diagrams-and-self-treatment-techniques/",
+            "type": "Trigger points",
+            "excerpt": "The tools and positions for treating your own glutes.",
+            "imageLabel": "Glute self-treatment",
+            "spot": {
+              "x": 286,
+              "y": 210
+            }
+          }
+        ],
+        "stretch": [
+          {
+            "title": "How to stretch your glutes (the 8 best glute stretches)",
+            "url": "/how-to-stretch-your-glutes-with-the-8-best-glute-stretches-for-pain-relief-mobility/",
+            "type": "Stretching",
+            "excerpt": "Eight glute stretches for pain relief and mobility.",
+            "imageLabel": "8 glute stretches",
+            "spot": {
+              "x": 246,
+              "y": 204
+            }
+          },
+          {
+            "title": "Glute stretches for total pain relief",
+            "url": "/glute-stretches-for-total-pain-relief/",
+            "type": "Stretching",
+            "excerpt": "A stretching routine aimed at glute pain.",
+            "imageLabel": "Glute pain stretches",
+            "spot": {
+              "x": 292,
+              "y": 204
+            }
+          },
+          {
+            "title": "Seated, standing and supine glute stretches: what to use and when",
+            "url": "/seated-standing-supine-glute-stretches-what-to-use-and-when/",
+            "type": "Stretching",
+            "excerpt": "Pick the right glute stretch for where you are.",
+            "imageLabel": "Stretch anywhere",
+            "spot": {
+              "x": 250,
+              "y": 200
+            }
+          },
+          {
+            "title": "How to foam roll your glutes",
+            "url": "/how-to-foam-roll-your-glutes-step-by-step-release-for-tight-or-sore-muscles/",
+            "type": "Foam rolling",
+            "excerpt": "Step-by-step rolling for tight or sore glutes.",
+            "imageLabel": "Foam roll glutes",
+            "spot": {
+              "x": 288,
+              "y": 206
+            }
+          },
+          {
+            "title": "Best foam rolling techniques for glutes, hips and hamstrings",
+            "url": "/best-foam-rolling-techniques-for-glutes-hips-and-hamstrings/",
+            "type": "Foam rolling",
+            "excerpt": "One rolling routine for the whole back of the hip and thigh.",
+            "imageLabel": "Roll the hips",
+            "spot": {
+              "x": 254,
+              "y": 214
+            }
+          }
+        ],
+        "understand": [
+          {
+            "title": "The ultimate guide to glute health",
+            "url": "/the-ultimate-guide-to-glute-health-stretching-trigger-points-foam-rolling-more/",
+            "type": "Guide",
+            "excerpt": "Stretching, trigger points, foam rolling and more in one place.",
+            "imageLabel": "Glute health guide",
+            "spot": {
+              "x": 270,
+              "y": 204
+            }
+          },
+          {
+            "title": "Glute medius vs maximus stretching: why it matters",
+            "url": "/glute-medius-vs-maximus-stretching-why-it-matters/",
+            "type": "Explainer",
+            "excerpt": "Why the two main glute muscles need different stretches.",
+            "imageLabel": "Medius vs maximus",
+            "spot": {
+              "x": 294,
+              "y": 198
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Hamstrings",
+          "url": "/fix-your-hamstrings/",
+          "why": "The hamstrings pick up the slack when the glutes don't."
+        },
+        {
+          "label": "Hip flexors",
+          "url": "/fix-your-hip-flexors/",
+          "why": "Tight hip flexors switch the glutes off."
+        },
+        {
+          "label": "Adductors",
+          "url": "/fix-your-adductors/",
+          "why": "The inner thighs and glutes balance the hip."
+        }
+      ],
+      "relatedIntro": "Glute and hip pain often shows up alongside these areas. If the fixes above only help for a day, check them next.",
+      "redFlags": [
+        "pain, numbness or tingling runs down the leg below the knee",
+        "your leg or foot feels weak",
+        "you have numbness around the groin or trouble controlling your bladder or bowels (get help right away)",
+        "the pain started after a fall"
+      ],
+      "tool": {
+        "title": "Body benchmark tracker",
+        "text": "Test your single-leg bridge and track your glute strength across a training block.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Glutes still cranky after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your glutes: piriformis and glute pain | Ached Body",
+        "description": "Release the glute trigger points behind hip pain, IT band trouble and sciatica-like pain. A 3-step fix, stretches and foam rolling.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    },
+    {
+      "id": "hips",
+      "label": "Hip flexors",
+      "url": "/fix-your-hip-flexors/",
+      "h1": "Fix your hip flexors",
+      "eyebrow": "Body guide · Hips",
+      "intro": "Hours in the saddle, in the aero position and at a desk leave the front of the hip short and tight. Here's how to release your hip flexors, stretch them and ease the pull on your low back.",
+      "symptomTags": [
+        "Tight hips",
+        "Front of hip pain",
+        "Low back pull",
+        "Hip pain"
+      ],
+      "view": "front",
+      "heroDots": [
+        {
+          "x": 73,
+          "y": 194
+        },
+        {
+          "x": 108,
+          "y": 198
+        }
+      ],
+      "heroCaption": "Common trigger points: the front of the hip (psoas and iliacus)",
+      "heroAlt": "Front of the body with trigger points marked on the hip flexors",
+      "heroHighlightPath": null,
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/how-to-trigger-point-hip-flexors-complete-hip-flexor-release-guide/"
+      },
+      "steps": [
+        {
+          "title": "Release the trigger points",
+          "text": "Work the front of the hip slowly with a ball or your fingers.",
+          "button": "Release your hip flexors",
+          "url": "/how-to-trigger-point-hip-flexors-complete-hip-flexor-release-guide/"
+        },
+        {
+          "title": "Roll it out",
+          "text": "Beginner and advanced ways to roll the front of the hip.",
+          "button": "Foam roll your hip flexors",
+          "url": "/foam-rolling-hip-flexors-beginner-advanced-techniques/"
+        },
+        {
+          "title": "Stretch and repeat",
+          "text": "Finish with the stretches that open up the front of the hip.",
+          "button": "Stretch your hip flexors",
+          "url": "/how-to-stretch-hip-flexors-with-the-5-best-stretches-for-tight-hips/"
+        }
+      ],
+      "youtubeSearch": "hip flexor",
+      "groups": {
+        "trigger": [
+          {
+            "title": "How to trigger point hip flexors (complete hip flexor release guide)",
+            "url": "/how-to-trigger-point-hip-flexors-complete-hip-flexor-release-guide/",
+            "type": "Trigger points",
+            "excerpt": "Find and release the psoas and iliacus safely.",
+            "imageLabel": "Hip flexor release",
+            "spot": {
+              "x": 73,
+              "y": 194
+            }
+          }
+        ],
+        "stretch": [
+          {
+            "title": "How to stretch hip flexors (the 5 best stretches for tight hips)",
+            "url": "/how-to-stretch-hip-flexors-with-the-5-best-stretches-for-tight-hips/",
+            "type": "Stretching",
+            "excerpt": "Five stretches to open tight hips.",
+            "imageLabel": "5 hip flexor stretches",
+            "spot": {
+              "x": 108,
+              "y": 198
+            }
+          },
+          {
+            "title": "Foam rolling hip flexors: beginner and advanced techniques",
+            "url": "/foam-rolling-hip-flexors-beginner-advanced-techniques/",
+            "type": "Foam rolling",
+            "excerpt": "How to roll the front of the hip at any level.",
+            "imageLabel": "Roll the hip flexors",
+            "spot": {
+              "x": 72,
+              "y": 204
+            }
+          }
+        ],
+        "understand": [
+          {
+            "title": "Tight hip flexors: causes, symptoms and fixes",
+            "url": "/tight-hip-flexors-causes-symptoms-and-fixes/",
+            "type": "Explainer",
+            "excerpt": "Why hip flexors get tight and how to tell.",
+            "imageLabel": "Why hips get tight",
+            "spot": {
+              "x": 104,
+              "y": 190
+            }
+          },
+          {
+            "title": "What causes hip pain? (And the fastest ways to relieve it)",
+            "url": "/what-causes-hip-pain-and-the-fastest-ways-to-relieve-it/",
+            "type": "Explainer",
+            "excerpt": "The common causes of hip pain and what to do first.",
+            "imageLabel": "What causes hip pain",
+            "spot": {
+              "x": 76,
+              "y": 200
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Glutes",
+          "url": "/fix-your-glutes/",
+          "why": "Tight hip flexors and weak glutes go together."
+        },
+        {
+          "label": "Quads",
+          "url": "/fix-your-quads/",
+          "why": "One of the quads also flexes the hip."
+        },
+        {
+          "label": "Abs",
+          "url": "/fix-your-abs/",
+          "why": "The core and hip flexors share the work at the front."
+        }
+      ],
+      "relatedIntro": "Hip pain often shows up alongside these areas. If the fixes above only help for a day, check them next.",
+      "redFlags": [
+        "the pain is deep in the groin and the hip clicks, catches or locks",
+        "you can't put weight on the leg",
+        "the pain started after a fall or crash",
+        "the pain comes with fever or feeling unwell"
+      ],
+      "tool": {
+        "title": "Body benchmark tracker",
+        "text": "Test your hip flexor length with the Thomas test and track it across a training block.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Hips still tight after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your hip flexors: tight hips and hip pain | Ached Body",
+        "description": "Release and stretch tight hip flexors from hours in the saddle, aero position and desk. A 3-step fix that eases the pull on your low back.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    },
+    {
+      "id": "abs",
+      "label": "Abs",
+      "url": "/fix-your-abs/",
+      "h1": "Fix your abs",
+      "eyebrow": "Body guide · Core",
+      "intro": "A tight, overworked core shows up as side stitches, a pull in the low back and stiffness in the aero position. Here's how to release your abs and get your core moving freely again.",
+      "symptomTags": [
+        "Tight core",
+        "Side stitches",
+        "Abdominal tightness",
+        "Low back tension"
+      ],
+      "view": "front",
+      "heroDots": [
+        {
+          "x": 98,
+          "y": 140
+        },
+        {
+          "x": 80,
+          "y": 164
+        }
+      ],
+      "heroCaption": "Common trigger points: the upper and lower abs and the obliques",
+      "heroAlt": "Front of the body with trigger points marked on the abs",
+      "heroHighlightPath": null,
+      "primaryCta": {
+        "label": "Start with the 3-step fix",
+        "url": "/stretching-and-trigger-point-therapy-for-abs-a-complete-core-release-routine/"
+      },
+      "steps": [
+        {
+          "title": "Release the trigger points",
+          "text": "Use your fingers or a soft ball to find and hold tender spots in the abs.",
+          "button": "Release your abs",
+          "url": "/trigger-points-therapy-for-tight-abdominal-muscles/"
+        },
+        {
+          "title": "Do the core routine",
+          "text": "Combine release and stretching in one short routine.",
+          "button": "Do the core release routine",
+          "url": "/stretching-and-trigger-point-therapy-for-abs-a-complete-core-release-routine/"
+        },
+        {
+          "title": "Stretch and repeat",
+          "text": "Finish with stretches that open the front of the body.",
+          "button": "Stretch your abs",
+          "url": "/ab-stretches-for-tightness-pain-and-better-core-mobility/"
+        }
+      ],
+      "youtubeSearch": "abs",
+      "groups": {
+        "trigger": [
+          {
+            "title": "Trigger point therapy for tight abdominal muscles",
+            "url": "/trigger-points-therapy-for-tight-abdominal-muscles/",
+            "type": "Trigger points",
+            "excerpt": "Where ab trigger points hide and how to release them.",
+            "imageLabel": "Ab trigger points",
+            "spot": {
+              "x": 98,
+              "y": 140
+            }
+          }
+        ],
+        "stretch": [
+          {
+            "title": "Stretching and trigger point therapy for abs: a complete core release routine",
+            "url": "/stretching-and-trigger-point-therapy-for-abs-a-complete-core-release-routine/",
+            "type": "Routine",
+            "excerpt": "A full core release routine, start to finish.",
+            "imageLabel": "Core release routine",
+            "spot": {
+              "x": 82,
+              "y": 160
+            }
+          },
+          {
+            "title": "Ab stretches for tightness, pain and better core mobility",
+            "url": "/ab-stretches-for-tightness-pain-and-better-core-mobility/",
+            "type": "Stretching",
+            "excerpt": "Stretches to loosen a tight core.",
+            "imageLabel": "Ab stretches",
+            "spot": {
+              "x": 98,
+              "y": 152
+            }
+          }
+        ]
+      },
+      "related": [
+        {
+          "label": "Hip flexors",
+          "url": "/fix-your-hip-flexors/",
+          "why": "The core and hip flexors share the work at the front."
+        },
+        {
+          "label": "Glutes",
+          "url": "/fix-your-glutes/",
+          "why": "A strong back of the hip takes load off the core."
+        },
+        {
+          "label": "Quads",
+          "url": "/fix-your-quads/",
+          "why": "Tight thighs change how your pelvis sits."
+        }
+      ],
+      "relatedIntro": "Core tightness often shows up alongside these areas. If the fixes above only help for a day, check them next.",
+      "redFlags": [
+        "the pain is sudden or severe, or comes with fever, vomiting or blood",
+        "you notice a bulge in the belly or groin",
+        "the pain doesn't change at all with movement or pressure",
+        "the pain started after a fall or crash"
+      ],
+      "tool": {
+        "title": "Mobility planner",
+        "text": "Pick your sport and session and get a 5 to 15 minute core and hip routine.",
+        "status": "coming-soon"
+      },
+      "bottomCta": {
+        "heading": "Core still tight after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      },
+      "seo": {
+        "title": "Fix your abs: core tightness and side stitches | Ached Body",
+        "description": "Release a tight, overworked core behind side stitches, low back pull and aero-position stiffness. A 3-step fix with videos and stretches.",
+        "_status": "draft: needs Nick's OK"
+      },
+      "redFlagsStatus": "draft: needs Nick's OK"
+    }
+  ]
+}

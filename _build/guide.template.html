@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ached Body">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{OG_ALT}}">
+<meta name="twitter:card" content="summary_large_image">
+{{HEAD_COMMON}}
+<style>{{CSS}}</style>
+<script>document.documentElement.className+=' js'</script>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body class="ab-home ab-guide">
+{{SPRITE}}
+{{HEADER}}
+
+<section class="ab-ghero ab-dark" aria-labelledby="ab-h1">
+<div class="ab-wrap">
+<nav class="ab-crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="https://achedbody.com/">Home</a></li>
+<li><a href="https://achedbody.com/body-guides/">Body guides</a></li>
+<li><span aria-current="page">{{LABEL}}</span></li>
+</ol></nav>
+<div class="ab-ghero-row">
+<div class="ab-ghero-text">
+<p class="ab-eyebrow">{{EYEBROW}}</p>
+<h1 id="ab-h1">{{H1}}</h1>
+<p class="ab-ghero-intro">{{INTRO}}</p>
+<ul class="ab-tags" aria-label="Common symptoms">{{TAGS}}</ul>
+<div class="ab-btns">
+<a class="ab-btn" href="{{CTA_URL}}">{{CTA_LABEL}}</a>
+<a class="ab-btn-ghost" href="#videos">Watch the videos</a>
+</div>
+</div>
+{{HERO_FIG}}
+</div>
+</div>
+</section>
+
+<div class="ab-jump">
+<nav aria-label="On this page">
+<span>On this page</span>
+{{JUMP}}
+</nav>
+</div>
+
+<main id="main" class="ab-gmain">
+
+<section id="fix" aria-labelledby="h-fix">
+<div>
+<h2 id="h-fix">The fix in three steps</h2>
+<p class="ab-sub">Short on time? Do these in order, then dig into the guides below.</p>
+</div>
+<ol class="ab-steps">{{STEPS}}</ol>
+</section>
+
+<section id="videos" class="ab-gvideos" aria-labelledby="h-videos">
+<div class="ab-gvideos-text">
+<p class="ab-sage-text" style="font-size:14px">Watch the fix</p>
+<h2 id="h-videos">{{LABEL}} videos</h2>
+<p class="ab-sage-text">Close-up how-tos so you can see exactly where the ball goes and how much pressure to use.</p>
+<a class="ab-btn" href="{{YT_SEARCH}}">All {{LABEL_LC}} videos on YouTube</a>
+</div>
+{{VIDEO_LIST}}
+</section>
+
+{{GROUPS}}
+<section id="related" aria-labelledby="h-related">
+<div>
+<h2 id="h-related">Could it be coming from somewhere else?</h2>
+<p class="ab-sub">{{RELATED_INTRO}}</p>
+</div>
+<div class="ab-related">{{RELATED}}</div>
+</section>
+
+<div class="ab-flagrow">
+<aside class="ab-warning" aria-labelledby="h-flags">
+<h2 id="h-flags">See a doctor first if…</h2>
+<ul>{{FLAGS}}</ul>
+</aside>
+<div class="ab-gtool">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="#E2632B"/><circle cx="16" cy="16" r="9" fill="none" stroke="#1F3A33" stroke-width="2"/><circle cx="16" cy="16" r="14" fill="none" stroke="#A8BFA3" stroke-width="2"/></svg>
+<h3>{{TOOL_TITLE}}</h3>
+<p>{{TOOL_TEXT}}</p>
+<p class="ab-muted">Tool coming soon</p>
+</div>
+</div>
+
+</main>
+
+<section class="ab-gcta ab-dark" aria-labelledby="h-cta">
+<div class="ab-wrap">
+<div>
+<h2 id="h-cta">{{BOTTOM_H}}</h2>
+<p class="ab-sage-text">{{BOTTOM_TEXT}}</p>
+</div>
+<a class="ab-btn" href="{{BOTTOM_URL}}">{{BOTTOM_BTN}}</a>
+</div>
+</section>
+
+{{FOOTER}}
+</body>
+</html>
