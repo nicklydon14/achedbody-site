@@ -1,0 +1,23 @@
+<!doctype html><html><body><pre id="out">running</pre>
+<iframe id="f" src="../index.html" style="width:360px;height:900px"></iframe>
+<script>
+const out=[];const f=document.getElementById('f');
+f.onload=()=>setTimeout(async()=>{
+ const d=f.contentDocument,w=f.contentWindow,inp=d.getElementById('painq'),form=d.getElementById('ab-search');
+ const rows=()=>[...d.querySelectorAll('#ab-results-list .ab-res')].map(r=>r.querySelector('.ab-res-kind').textContent+': '+r.querySelector('.ab-res-title').textContent+(r.href?'':' [no link]'));
+ for(const q of ['shin splints','knee pain on downhills','ankle','lower back','plantar fasciitis','sore elbow when gripping bars','xyzzy']){
+  inp.value=q;form.dispatchEvent(new w.Event('submit',{cancelable:true}));
+  out.push('Q "'+q+'" -> '+d.getElementById('ab-results-title').textContent+' ('+rows().length+')');rows().slice(0,4).forEach(r=>out.push('    '+r));
+  if(!rows().length) out.push('    '+d.querySelector('.ab-nomatch')?.textContent);
+ }
+ const spots=[...d.querySelectorAll('.ab-hs')];let bad=0;
+ spots.forEach(s=>{s.click();const n=rows().length;if(!n||!s.classList.contains('is-on')){bad++;out.push('SPOT FAIL '+s.dataset.area)}});
+ out.push('spots clicked: '+spots.length+', failures: '+bad+', input after last: '+inp.value);
+ for(const W of [360,400,460]){f.style.width=W+'px';await new Promise(r=>setTimeout(r,100));
+  const R=spots.map(s=>[s.dataset.area,s.getBoundingClientRect()]);const ov=[];
+  for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i][1],b=R[j][1];const x=Math.min(a.right,b.right)-Math.max(a.left,b.left),y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(x>0.5&&y>0.5)ov.push(R[i][0]+'/'+R[j][0]+' '+x.toFixed(1)+'x'+y.toFixed(1))}
+  out.push('overlap @'+W+'px: '+(ov.join(', ')||'none')+' (hit '+R[0][1].width+'px)');}
+ d.getElementById('ab-clear').click();out.push('after clear: results hidden='+d.getElementById('ab-results').hidden+' chips hidden='+d.getElementById('ab-chips').hidden);
+ document.getElementById('out').textContent=out.join('\n');
+},1500);
+</script></body></html>

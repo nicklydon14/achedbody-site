@@ -1,0 +1,111 @@
+[
+  { "id": "feet", "label": "Feet", "x": 112, "y": 402, "hub": "fix-your-feet/", "hubTitle": null,
+    "kw": ["foot", "feet", "plantar", "fasciitis", "arch", "heel", "toe", "toes", "sole", "pressure point"],
+    "related": [], "tools": ["mobility", "benchmark"], "blurb": "Plantar fascia, arches and heels.",
+    "articles": [
+      ["Foot trigger points and how to fix them", "foot-trigger-points-and-how-to-fix-them/"],
+      ["Understanding plantar fasciitis and its connection to trigger points", "understanding-plantar-fasciitis-its-connection-to-trigger-points/"],
+      ["A practical guide to foot pressure points and trigger points", "foot-pressure-and-trigger-points-guide/"],
+      ["Understanding the muscles of the foot", "understanding-the-muscles-of-the-foot/"]
+    ] },
+  { "id": "ankles", "label": "Ankles", "x": 71, "y": 386, "hub": null, "hubTitle": null,
+    "kw": ["ankle", "ankles", "sprain", "sprained", "rolled", "dorsiflexion", "stiff ankle"],
+    "related": ["calves", "shins", "feet"], "tools": ["benchmark", "mobility"], "blurb": "Stiff, rolled or achy ankles.",
+    "articles": [] },
+  { "id": "shins", "label": "Shins", "x": 68, "y": 330, "hub": "fix-your-anterior-tibialis/", "hubTitle": "Fix your anterior tibialis",
+    "kw": ["shin", "shins", "splint", "splints", "tibialis", "front of lower leg", "front of my lower leg"],
+    "related": [], "tools": ["ramp", "cadence"], "blurb": "Shin splints and the anterior tibialis.",
+    "articles": [
+      ["Self-myofascial release and trigger points for a tight tibialis anterior", "self-myofascial-release-and-trigger-point-techniques-for-a-tight-tibialis-anterior/"],
+      ["How to stretch your tibialis anterior", "how-to-stretch-your-tibialis-anterior-a-step-by-step-guide-to-improve-mobility-and-prevent-pain/"]
+    ] },
+  { "id": "knees", "label": "Knees", "x": 110, "y": 288, "hub": null, "hubTitle": null,
+    "kw": ["knee", "knees", "kneecap", "patella", "patellar", "runners knee", "runner's knee", "it band", "itb", "downhill", "downhills"],
+    "related": ["quads", "glutes"], "tools": ["cadence", "ramp"], "blurb": "Knee pain that starts in the muscles around it.",
+    "articles": [
+      ["Can quad trigger points cause knee pain?", "can-quad-trigger-points-cause-knee-pain/"],
+      ["Can tight hamstrings cause knee pain?", "can-tight-hamstrings-cause-knee-pain/"],
+      ["Can tight adductors cause hip or knee pain?", "can-tight-adductors-cause-hip-or-knee-pain-heres-what-you-need-to-know/"]
+    ] },
+  { "id": "quads", "label": "Quads", "x": 118, "y": 234, "hub": "fix-your-quads/", "hubTitle": null,
+    "kw": ["quad", "quads", "front of thigh", "front of my thigh", "thigh", "vastus", "rectus"],
+    "related": [], "tools": ["mobility"], "blurb": "Front of the thigh and knee pain from above.",
+    "articles": [
+      ["Trigger points in the quads", "trigger-points-in-the-quads-what-they-are-and-how-to-release-them/"],
+      ["How to stretch your quads", "how-to-stretch-your-quads-the-ultimate-guide/"],
+      ["How to foam roll your quads the right way", "how-to-foam-roll-your-quads-the-right-way/"]
+    ] },
+  { "id": "adductors", "label": "Adductors", "x": 84, "y": 246, "hub": "fix-your-adductors/", "hubTitle": null,
+    "kw": ["groin", "inner thigh", "adductor", "adductors"],
+    "related": [], "tools": ["mobility"], "blurb": "Groin and inner-thigh tightness.",
+    "articles": [
+      ["Adductor trigger points and how to release them", "adductor-trigger-points-what-they-are-how-to-release-them/"],
+      ["5 essential inner thigh stretches", "how-to-stretch-your-adductors-5-essential-inner-thigh-stretches/"],
+      ["How to foam roll your inner thighs", "how-to-foam-roll-your-inner-thighs-safely-and-effectively/"]
+    ] },
+  { "id": "hips", "label": "Hips", "x": 73, "y": 196, "hub": "fix-your-hip-flexors/", "hubTitle": "Fix your hip flexors",
+    "kw": ["hip flexor", "hip flexors", "psoas", "front of hip", "front of my hip", "tight hips", "hip", "hips", "iliacus", "hip pain"],
+    "related": ["glutes"], "tools": ["mobility", "benchmark"], "blurb": "Tight hip flexors and hip pain.",
+    "articles": [
+      ["What causes hip pain? (And the fastest ways to relieve it)", "what-causes-hip-pain-and-the-fastest-ways-to-relieve-it/"],
+      ["Tight hip flexors: causes, symptoms and fixes", "tight-hip-flexors-causes-symptoms-and-fixes/"],
+      ["How to trigger point hip flexors", "how-to-trigger-point-hip-flexors-complete-hip-flexor-release-guide/"],
+      ["5 best stretches for tight hip flexors", "how-to-stretch-hip-flexors-with-the-5-best-stretches-for-tight-hips/"]
+    ] },
+  { "id": "abs", "label": "Abs", "x": 98, "y": 148, "hub": "fix-your-abs/", "hubTitle": null,
+    "kw": ["abs", "abdominal", "core", "stomach", "stitch", "side stitch"],
+    "related": [], "tools": ["mobility"], "blurb": "Core tightness and side stitches.",
+    "articles": [
+      ["Trigger point therapy for tight abdominal muscles", "trigger-points-therapy-for-tight-abdominal-muscles/"],
+      ["Ab stretches for tightness and pain", "ab-stretches-for-tightness-pain-and-better-core-mobility/"]
+    ] },
+  { "id": "wrists", "label": "Wrists and hands", "x": 145, "y": 200, "hub": null, "hubTitle": null,
+    "kw": ["wrist", "wrists", "hand", "hands", "numb", "numbness", "forearm", "elbow", "grip"],
+    "related": [], "tools": ["mobility"], "blurb": "Numb hands and sore wrists on the bike.",
+    "articles": [] },
+  { "id": "traps", "label": "Neck and traps", "x": 254, "y": 80, "hub": null, "hubTitle": null,
+    "kw": ["trap", "traps", "neck", "upper back", "headache", "aero position"],
+    "related": [], "tools": ["mobility"], "blurb": "Neck and upper-back tension on the bike.",
+    "articles": [] },
+  { "id": "shoulders", "label": "Shoulders", "x": 292, "y": 104, "hub": null, "hubTitle": null,
+    "kw": ["shoulder", "shoulders", "rotator", "rotator cuff", "swim", "swimming", "arm"],
+    "related": [], "tools": ["mobility"], "blurb": "Rotator cuff and swimmer's shoulder.",
+    "articles": [] },
+  { "id": "lats", "label": "Lats", "x": 246, "y": 136, "hub": null, "hubTitle": null,
+    "kw": ["lat", "lats", "latissimus", "armpit", "side of back", "mid back"],
+    "related": [], "tools": ["mobility"], "blurb": "Tight lats from swimming and long rides.",
+    "articles": [] },
+  { "id": "back", "label": "Lower back", "x": 270, "y": 172, "hub": null, "hubTitle": null,
+    "kw": ["lower back", "back", "lumbar", "quadratus", "ql"],
+    "related": ["hips", "glutes", "hamstrings"], "tools": ["mobility", "benchmark"], "blurb": "Low-back pain after long runs and rides.",
+    "articles": [
+      ["Can tight hamstrings cause back pain?", "can-tight-hamstrings-cause-back-pain/"]
+    ] },
+  { "id": "glutes", "label": "Glutes", "x": 292, "y": 208, "hub": "fix-your-glutes/", "hubTitle": null,
+    "kw": ["glute", "glutes", "butt", "buttock", "piriformis", "sciatica", "outside of hip", "outside of my hip", "it band", "itb", "tfl", "outside of my knee", "outside of the knee", "medius"],
+    "related": [], "tools": ["benchmark", "mobility"], "blurb": "Glute med, piriformis and IT band pain.",
+    "articles": [
+      ["Piriformis trigger points vs glute pain: what is causing your sciatica?", "piriformis-trigger-points-vs-glute-pain-whats-causing-your-sciatica/"],
+      ["Gluteus medius trigger points", "gluteus-medius-trigger-points-pain-patterns-symptoms-and-how-to-release-them/"],
+      ["8 best glute stretches for pain relief", "how-to-stretch-your-glutes-with-the-8-best-glute-stretches-for-pain-relief-mobility/"],
+      ["How to foam roll your glutes", "how-to-foam-roll-your-glutes-step-by-step-release-for-tight-or-sore-muscles/"]
+    ] },
+  { "id": "hamstrings", "label": "Hamstrings", "x": 253, "y": 252, "hub": "fix-your-hamstrings/", "hubTitle": null,
+    "kw": ["hamstring", "hamstrings", "back of thigh", "back of my thigh", "sit bone", "sitting bone"],
+    "related": [], "tools": ["mobility", "benchmark"], "blurb": "Tight, pulled or cranky hamstrings.",
+    "articles": [
+      ["What causes tight hamstrings?", "what-causes-tight-hamstrings-and-why-do-they-feel-so-tight/"],
+      ["Hamstring trigger points and release techniques", "hamstring-trigger-points-release-techniques/"],
+      ["How to stretch for hamstring relief", "how-to-stretch-for-hamstring-relief/"]
+    ] },
+  { "id": "calves", "label": "Calves", "x": 292, "y": 322, "hub": "fix-your-calves/", "hubTitle": null,
+    "kw": ["calf", "calves", "achilles", "soleus", "gastrocnemius", "gastroc", "cramp", "cramps", "tight calves"],
+    "related": [], "tools": ["ramp", "benchmark"], "blurb": "Tight calves, cramps and Achilles strain.",
+    "articles": [
+      ["Why are my calves so tight?", "why-are-my-calves-so-tight/"],
+      ["How to release trigger points in the calf", "how-to-release-trigger-points-in-the-calf/"],
+      ["How to trigger point your lower calf (soleus)", "how-to-trigger-point-your-lower-calf-muscles-soleus-specific/"],
+      ["How to trigger point your upper calf (gastrocnemius)", "how-to-trigger-point-your-upper-calf-muscles-gastrocnemius-specific/"],
+      ["How to foam roll your calf muscles", "how-to-foam-roll-your-calf-muscles/"]
+    ] }
+]

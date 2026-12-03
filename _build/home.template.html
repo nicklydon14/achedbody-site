@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="https://achedbody.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ached Body">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="https://achedbody.com/">
+<meta property="og:image" content="https://achedbody.com/{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ached body: where does it hurt?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3A33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>{{CSS}}</style>
+<script>document.documentElement.className+=' js'</script>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body class="ab-home">
+<a class="ab-skip" href="#main">Skip to content</a>
+
+<header class="ab-header ab-dark">
+<div class="ab-wrap">
+<a class="ab-logo" href="https://achedbody.com/" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>
+<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>
+<nav class="ab-nav" id="ab-nav" aria-label="Main">
+<a href="https://achedbody.com/ultimate-stretch/">How to stretch</a>
+<a href="https://achedbody.com/ultimate-guide-to-trigger-point-therapy/">How to trigger point</a>
+<a href="https://achedbody.com/body-guides/">Body guides</a>
+<a href="https://achedbody.com/#tools">Tools</a>
+<a href="{{CHANNEL_URL}}/videos">Videos</a>
+<a href="https://achedbody.com/products-and-services/">Work with me</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+
+<!-- Hero: pain finder -->
+<section class="ab-hero ab-dark" aria-labelledby="ab-h1">
+<div class="ab-wrap">
+<div class="ab-hero-text">
+<p class="ab-eyebrow">Trigger points, stretching and strength for endurance athletes</p>
+<h1 id="ab-h1">Where does it hurt?</h1>
+<p class="ab-lede">Tap the spot on the body or describe it in your own words. You'll get the guides, videos and tools that fix it, so you can keep training.</p>
+<form class="ab-search" role="search" id="ab-search" action="#" onsubmit="return false">
+<label for="painq">Describe your ache</label>
+<div class="ab-search-row">
+<input id="painq" name="q" type="search" autocomplete="off" placeholder="e.g. pain on the outside of my knee on downhills">
+<button class="ab-btn" type="submit">Find my fix</button>
+</div>
+</form>
+<div class="ab-chips" id="ab-chips">
+<span>Try:</span>
+{{CHIPS}}
+</div>
+<div class="ab-results" id="ab-results" hidden aria-live="polite">
+<div class="ab-results-head">
+<h2 id="ab-results-title">Fixes</h2>
+<button class="ab-clear" type="button" id="ab-clear">Clear</button>
+</div>
+<div id="ab-results-list"></div>
+</div>
+</div>
+
+<div class="ab-map">
+<div class="ab-map-box">
+<svg viewBox="0 0 360 430" aria-hidden="true" focusable="false">
+<defs>
+<g id="ab-body" stroke-linejoin="round" stroke-linecap="round">
+<g class="ab-body-outline">
+<path id="ab-half" d="{{HALF}}"/>
+<use href="#ab-half" transform="translate(180,0) scale(-1,1)"/>
+<use href="#ab-half" transform="translate(180,0)"/>
+<use href="#ab-half" transform="translate(360,0) scale(-1,1)"/>
+</g>
+<g class="ab-body-lines">
+<path id="ab-fl" d="{{FRONTLINES}}"/>
+<use href="#ab-fl" transform="translate(180,0) scale(-1,1)"/>
+<path d="M90 114 L90 186"/>
+<path id="ab-bl" d="{{BACKLINES}}" transform="translate(180,0)"/>
+<path d="{{BACKLINES}}" transform="translate(360,0) scale(-1,1)"/>
+<path d="M270 66 L270 196"/>
+</g>
+</g>
+</defs>
+<use href="#ab-body"/>
+<g fill="#A8BFA3" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+<text x="90" y="426">Front</text>
+<text x="270" y="426">Back</text>
+</g>
+</svg>
+{{HOTSPOTS}}
+</div>
+<p class="ab-map-note">Tap a hot spot. Faded spots are guides coming soon.</p>
+</div>
+</div>
+</section>
+
+<!-- Latest videos -->
+<section class="ab-section" style="padding-bottom:40px" aria-labelledby="ab-h-videos">
+<div class="ab-wrap ab-stack">
+<div class="ab-vhead">
+<div class="ab-section-head">
+<h2 id="ab-h-videos">Latest from the channel</h2>
+<p>{{SUB_LINE}}</p>
+</div>
+<a class="ab-btn" href="{{CHANNEL_URL}}?sub_confirmation=1">Subscribe on YouTube</a>
+</div>
+<div class="ab-videos">
+{{FEATURED}}
+<div class="ab-vlist">
+{{VIDEO_LIST}}
+<a class="ab-all" href="{{CHANNEL_URL}}/videos">All videos</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Body areas -->
+<section class="ab-section" style="padding-top:40px" aria-labelledby="ab-h-areas">
+<div class="ab-wrap ab-stack">
+<div class="ab-section-head">
+<h2 id="ab-h-areas">Fix it by body area</h2>
+<p>Each guide covers what's going on, the trigger points, the stretches and the strength work.</p>
+</div>
+<div class="ab-grid">
+{{AREA_CARDS}}
+</div>
+<div class="ab-pillars">
+<a class="ab-card ab-pillar" href="https://achedbody.com/ultimate-guide-to-trigger-point-therapy/"><span>Pillar guide</span><span>The ultimate guide to trigger point therapy</span></a>
+<a class="ab-card ab-pillar" href="https://achedbody.com/ultimate-stretch/"><span>Pillar guide</span><span>The ultimate guide to stretching</span></a>
+</div>
+</div>
+</section>
+
+<!-- 2027 series -->
+<section style="padding:0 0 80px" aria-labelledby="ab-h-series">
+<div class="ab-wrap">
+<div class="ab-series ab-dark">
+<img src="{{SERIES_PHOTO}}" width="800" height="600" loading="lazy" decoding="async" alt="{{SERIES_ALT}}">
+<div class="ab-series-text">
+<p class="ab-eyebrow">The 2027 series</p>
+<h2 id="ab-h-series">Three PRs, zero injuries</h2>
+<p>I'm chasing PRs at three races in 2027, a sub-3:00 at the Napa Valley Marathon, a sub-4:30 half Ironman at the Patriot Half and a sub-10 hour IRONMAN Lake Placid. The goal isn't just to stay healthy. It's to finish the year with a body that tests measurably better than it does today. Every week I'll show the training, the niggles and exactly how I fix them.</p>
+<div class="ab-races">
+{{RACES}}
+</div>
+<div class="ab-btns">
+<a class="ab-btn" href="{{CHANNEL_URL}}?sub_confirmation=1">Follow the series</a>
+<!--if:showBaselineButton--><a class="ab-btn-ghost" href="https://achedbody.com/#tools">See my baseline tests</a><!--endif:showBaselineButton-->
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Toolkit -->
+<section id="tools" style="padding:0 0 80px;scroll-margin-top:16px" aria-labelledby="ab-h-tools">
+<div class="ab-wrap ab-stack">
+<div class="ab-section-head">
+<h2 id="ab-h-tools">The achedbody toolkit</h2>
+<p>The calculators I use to train without breaking. Free, no sign-up.</p>
+</div>
+<div class="ab-tools">
+{{TOOLS}}
+</div>
+<!--if:showToolWaitlist-->
+<form class="ab-form" data-list="tool-waitlist">
+<label for="toolmail" style="font-weight:500;color:#1F3A33;margin-right:6px">Get an email when each tool goes live</label>
+<input id="toolmail" type="email" autocomplete="email" placeholder="you@email.com" required>
+<button type="submit" class="ab-btn-ghost" style="border-color:#1F3A33;color:#1F3A33!important;background:transparent;cursor:pointer">Notify me</button>
+</form>
+<!--endif:showToolWaitlist-->
+</div>
+</section>
+
+<!--if:showRecoveryKit-->
+<!-- Recovery kit: needs product photos, affiliate links and an FTC disclosure before it is switched on -->
+<!--endif:showRecoveryKit-->
+
+<!-- Work with me -->
+<section class="ab-services ab-dark" aria-labelledby="ab-h-services">
+<div class="ab-wrap ab-stack">
+<div style="max-width:680px">
+<h2 id="ab-h-services">Stuck with an ache that won't quit?</h2>
+<p class="ab-sage-text" style="margin-top:8px">Before you spend a fortune on appointments, let's find the trigger points and the weak links behind it.</p>
+</div>
+<div class="ab-offers">
+{{OFFERS}}
+</div>
+<a class="ab-btn" style="align-self:flex-start" href="https://achedbody.com/products-and-services/">See all options</a>
+</div>
+</section>
+
+<!--if:showNewsletter-->
+<section class="ab-news" aria-labelledby="ab-h-news">
+<div class="ab-wrap">
+<h2 id="ab-h-news" style="font-size:clamp(32px,6vw,40px);line-height:1.1">Get the 10-minute runner's maintenance routine, free</h2>
+<p>Plus a weekly email from the sub-3 build: what hurt, what fixed it and what's next.</p>
+<form class="ab-form" data-list="newsletter" style="justify-content:center;width:100%">
+<label for="nlmail" class="ab-sr">Email address</label>
+<input id="nlmail" type="email" autocomplete="email" placeholder="you@email.com" required>
+<button class="ab-btn" type="submit">Send me the routine</button>
+</form>
+<p class="ab-muted" style="font-size:13px">No spam. Unsubscribe anytime.</p>
+</div>
+</section>
+<!--endif:showNewsletter-->
+
+</main>
+
+<footer class="ab-footer ab-dark">
+<div class="ab-wrap">
+<div class="ab-fcols">
+<div class="ab-fbrand">
+<a class="ab-logo" href="https://achedbody.com/" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>
+<p class="ab-sage-text" style="font-size:15px;max-width:300px">Find it. Fix it. Keep training.</p>
+</div>
+<nav class="ab-fcol" aria-label="Body guides">
+<p class="ab-fcol-title">Body guides</p>
+<a href="https://achedbody.com/fix-your-feet/">Feet</a>
+<a href="https://achedbody.com/fix-your-calves/">Calves</a>
+<a href="https://achedbody.com/fix-your-hamstrings/">Hamstrings</a>
+<a href="https://achedbody.com/fix-your-glutes/">Glutes</a>
+<a href="https://achedbody.com/body-guides/">All body guides</a>
+</nav>
+<nav class="ab-fcol" aria-label="achedbody">
+<p class="ab-fcol-title">achedbody</p>
+<a href="https://achedbody.com/#tools">Tools</a>
+<a href="https://achedbody.com/blog/">Blog</a>
+<a href="https://achedbody.com/products-and-services/">Work with me</a>
+<a href="https://achedbody.com/about/">About</a>
+</nav>
+<nav class="ab-fcol" aria-label="Follow">
+<p class="ab-fcol-title">Follow</p>
+<a href="{{CHANNEL_URL}}">YouTube</a>
+<a href="https://www.instagram.com/theachedbody/">Instagram</a>
+<a href="https://www.facebook.com/people/The-Ached-Body/61567178751418/">Facebook</a>
+</nav>
+</div>
+<p class="ab-disclaimer">achedbody content is for education, not medical advice. See a doctor for sudden, severe or worsening pain, numbness, swelling, or pain after a fall.</p>
+</div>
+</footer>
+
+<script id="ab-data" type="application/json">{{DATA}}</script>
+<script src="assets/home/ab-home.js?v={{VERSION}}" defer></script>
+</body>
+</html>

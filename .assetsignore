@@ -1,0 +1,9 @@
+_build
+.github
+.wrangler
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+*.py
+.DS_Store

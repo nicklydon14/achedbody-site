@@ -1,0 +1,51 @@
+{
+  "_comment": "Homepage settings. Edit, then run: python3 _build/build_home.py",
+
+  "flags": {
+    "showNewsletter": false,
+    "showToolWaitlist": false,
+    "showRecoveryKit": false,
+    "showBaselineButton": false
+  },
+
+  "seo": {
+    "title": "Trigger point and stretching fixes for runners | Ached Body",
+    "description": "Tap where it hurts and get the trigger point, stretching and strength fixes for it. Free guides and videos for runners, cyclists and triathletes.",
+    "ogImage": "assets/home/og-home.jpg"
+  },
+
+  "channel": {
+    "id": "UCAaTIi283lS7VDLSYUd-a6g",
+    "url": "https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g",
+    "subscriberLine": "Close-up how-tos you can follow along with, for runners, cyclists and triathletes."
+  },
+
+  "chips": ["Shin splints", "Tight calves", "Knee pain on downhills", "Plantar fasciitis", "Tight hip flexors", "Glute pain"],
+
+  "tools": {
+    "ramp": { "name": "Mileage ramp checker", "desc": "Flags weekly volume jumps before they turn into an injury." },
+    "cadence": { "name": "Cadence & stride tool", "desc": "See how a small cadence change cuts the load on shins and knees." },
+    "mobility": { "name": "Mobility planner", "desc": "Pick your session and get a 5 to 15 minute routine." },
+    "benchmark": { "name": "Body benchmark tracker", "desc": "Test ankle, hip and calf strength and track them across a training block." },
+    "pace": { "name": "Pace calculator", "desc": "Pace, splits and finish times in km or miles, with a printable pace band." }
+  },
+  "toolkitOrder": ["pace", "ramp", "mobility", "benchmark"],
+
+  "series": {
+    "photo": "assets/home/nick-still.jpg",
+    "photoAlt": "Nick from achedbody explaining a trigger point fix",
+    "currentRace": 1,
+    "races": [
+      { "label": "Race 1 · In training", "goal": "Sub-3:00 marathon", "event": "Napa Valley Marathon · March 7, 2027" },
+      { "label": "Race 2 · 70.3", "goal": "Sub-4:30 half", "event": "Patriot Half · June 2027" },
+      { "label": "Race 3 · Full distance", "goal": "Sub-10 Ironman", "event": "IRONMAN Lake Placid · July 25, 2027" }
+    ]
+  },
+
+  "services": [
+    { "name": "Custom mobility plan", "desc": "A routine built around your sport, your race calendar and your weak links.", "price": "$99", "cta": "Get my plan", "url": "https://achedbody.com/products-and-services/", "lead": true },
+    { "name": "Private call", "desc": "A 1-on-1 call for personal guidance on your specific pain points.", "price": null, "cta": "Book a call", "url": "https://book.stripe.com/bJedRba661lCf685aV4AU02" },
+    { "name": "Support (one time)", "desc": "Love what I do and just want to support the channel? Consider a one time donation to keep me going!", "price": null, "cta": "Get started", "url": "https://buy.stripe.com/5kQ7sN0vw1lC5vy0UF4AU01" },
+    { "name": "Support (subscription)", "desc": "Really love the channel and the info I am making for free? Consider a monthly donation to the channel and website to support the team that makes it!", "price": null, "cta": "Subscribe", "url": "https://buy.stripe.com/dRm6oJ7XYggw4ru5aV4AU00" }
+  ]
+}
