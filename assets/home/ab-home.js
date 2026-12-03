@@ -67,7 +67,7 @@
       if (a.video) push('Video', a.video.title, 'Watch on YouTube', 'https://www.youtube.com/watch?v=' + a.video.id);
       push('Video', a.label + ' videos on YouTube', 'Follow-along releases and stretches', YT_SEARCH + encodeURIComponent(a.searchTerm || name));
       (a.tools || []).forEach(function (t) {
-        if (!seenTools[t] && D.tools[t]) { seenTools[t] = 1; push('Tool', D.tools[t].name, D.tools[t].desc + ' Coming soon.', B + '#tools'); }
+        if (!seenTools[t] && D.tools[t]) { seenTools[t] = 1; var tl = D.tools[t]; push('Tool', tl.name, tl.url ? tl.desc : tl.desc + ' Coming soon.', tl.url ? B + tl.url : B + '#tools'); }
       });
     });
     return out.slice(0, 10);

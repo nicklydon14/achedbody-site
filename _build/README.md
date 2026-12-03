@@ -50,3 +50,49 @@ Shared header, footer and body figure live in `ab_site.py`, so the homepage and 
 - **`/body-guides/`** is built by `build_guides.py` too, from the `index` block in `body-guides.json` plus the homepage's area grid (same order as `home.json` → `areaOrder`).
 - **Article share images:** after `render_images.py`, run `python3 _build/apply_article_images.py` to point each article's `og:image` at its card image.
 - `old-pages/` holds the previous guide pages and `/body-guides/` for a quick restore.
+
+## Tools pages (`/tools/`)
+`/tools/`, `/tools/pace-calculator/` and `/tools/treadmill-incline-calculator/` are generated. Edit the files here and rebuild:
+
+```bash
+python3 _build/build_tools.py            # rebuild /tools/ and every live tool page
+python3 _build/build_tools.py --images   # also re-render the share images in assets/tools/og/ (needs Node + Playwright)
+```
+
+| File | What it controls |
+|---|---|
+| `tools-reference/*.html` | The tested tool files from the handoff. Each page's `<main>` and tool script are copied from here unchanged |
+| `tools-reference/TOOLS_HANDOFF.md`, `BRAND_GUIDE.md` | The spec and brand guide v1.1 |
+| `tools.json` | Index cards (name, text, icon, categories, keywords), which tools are live, page titles/descriptions, `gaId` |
+| `ab-tools-shell.css` | Header/footer/toggle styles for the tools pages (merged into `assets/css/ab-tools.css`) |
+| `../assets/js/ab-tools-index.js` | Search and category filter on `/tools/` (cards are in the HTML, so it works without JS) |
+| `qa/test-tools.js` | Playwright acceptance tests from the handoff (5.4) plus widths, themes, console and no-JS checks |
+| `qa/brand-check.js` | Checks the rendered pages against the brand guide: palette, fonts, contrast, Ember use |
+
+- **Dark mode** exists only on the tools pages for now (toggle in the header, saved as `ab-theme`). Other pages ignore it until they're rebuilt.
+- **Links to tools that aren't live** are written as plain text automatically, so nothing 404s.
+- **Ship a phase 2 tool:** set `"live": true` in `tools.json` and add `title`, `desc` and `ogLabel` to its `page`, run the build with `--images`, add its URL to `sitemap.xml`, flip the homepage toolkit card, then run the tests:
+  ```bash
+  npx wrangler dev --port 8787          # serve the site like Cloudflare does
+  node _build/qa/test-tools.js http://127.0.0.1:8787
+  node _build/qa/brand-check.js http://127.0.0.1:8787
+  ```
+- **Analytics:** set `gaId` in `tools.json` to the GA4 measurement ID and rebuild. The pages already send `tool_use`, `tool_copy`, `tools_search` and `tools_filter` events through `window.abTrack` (GA4, Zaraz or Plausible, whichever is installed).
+
+## Site-wide pages and fixes
+```bash
+python3 _build/build_sitemap.py      # rebuild /sitemap/ (the page for people) from sitemap.xml
+python3 _build/apply_site_shell.py   # put the current shared header and footer on the older article pages
+python3 _build/apply_meta.py         # apply meta-descriptions.json to the older pages
+python3 _build/build_redirects.py    # rewrite _redirects (301s for trailing slashes and renamed pages)
+```
+- **Header and footer everywhere:** the homepage, body guides, tools and sitemap get them from `ab_site.py` when built. The older article pages aren't generated, so `apply_site_shell.py` swaps them in between `<!--ab:header-->` / `<!--ab:footer-->` markers. After changing the nav or footer in `ab_site.py`, run every build script plus `apply_site_shell.py`.
+- **Dark mode switch:** the sun/moon switch sits left of the logo on every page (`TOGGLE`, `TOGGLE_JS` and `THEME_HEAD` in `ab_site.py`; styles in `ab-theme.css`). Dark colors: tools in their own CSS, homepage and guides in `ab-dark.css`, older articles in `apply_site_shell.py` (`ab-site.css`). A new page style needs dark colors before it ships.
+- **`sitemap.xml`** is the list search engines read (linked from `robots.txt`). Add new pages there; `/sitemap/` and `_redirects` are built from it and from the page folders.
+- **Renamed a page?** Add the old → new URL to `MOVED` in `build_redirects.py` and rebuild `_redirects`.
+- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `build_redirects.py`.
+
+## Deploys and previews
+
+- **Production:** Cloudflare Workers Builds deploys the `main` branch (`wrangler.jsonc`; `.assetsignore` keeps `_build/` and `.github/` off the site).
+- **Previews:** every push to another branch gets a preview build (`npx wrangler preview`). The link shows in the Worker's **Previews** tab in Cloudflare, and on the pull request when there is one. Check a preview before merging to `main`.
