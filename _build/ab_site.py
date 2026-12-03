@@ -126,9 +126,9 @@ def guide_menu():
     return [(g["url"], g["label"]) for g in guides]
 
 
-def header(current=None, tools_href=None, buttons=""):
-    """tools_href: where 'Tools' points (default: the homepage toolkit). buttons: extra header controls,
-    e.g. the theme toggle on pages that support dark mode; they sit beside the mobile Menu button."""
+def header(current=None, tools_href=None, toggle=""):
+    """tools_href: where 'Tools' points (default: the homepage toolkit). toggle: the sun/moon theme switch, given
+    only on pages that support dark mode; it sits just left of the logo."""
     links = []
     for href, label, key in NAV:
         if label == "Tools" and tools_href:
@@ -143,7 +143,9 @@ def header(current=None, tools_href=None, buttons=""):
     menu = '<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>\n'
     nav = '<nav class="ab-nav" id="ab-nav" aria-label="Main">\n' + "\n".join(links) + '\n</nav>\n'
     logo = f'<a class="ab-logo" href="{B}" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>\n'
-    inner = (logo + nav + f'<div class="ab-hbtns">{buttons}{menu}</div>\n') if buttons else (logo + menu + nav)
+    if toggle:
+        logo = f'<div class="ab-brand">{toggle}{logo}</div>\n'
+    inner = logo + menu + nav
     return ('<a class="ab-skip" href="#main">Skip to content</a>\n'
             '<header class="ab-header ab-dark">\n<div class="ab-wrap">\n' + inner + '</div>\n</header>')
 

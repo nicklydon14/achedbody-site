@@ -126,8 +126,8 @@ const ok = (name, pass, info = '') => { results.push({ name, pass, info }); cons
     // The theme attribute must be set before the stylesheet is applied: check at DOMContentLoaded and on first paint.
     const early = await p.evaluate(() => new Promise(r => { const f = () => r(document.documentElement.dataset.theme); document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : f(); }));
     await p.goto(BASE + '/tools/treadmill-incline-calculator/');
-    const other = await p.evaluate(() => ({ t: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor, b: document.querySelector('#ab-theme b').textContent, ap: document.getElementById('ab-theme').getAttribute('aria-pressed') }));
-    ok('Theme: toggle, reload, other page → dark, button "Light mode"', early === 'dark' && other.t === 'dark' && other.bg === 'rgb(31, 58, 51)' && other.b === 'Light mode' && other.ap === 'true', JSON.stringify({ early, ...other }));
+    const other = await p.evaluate(() => ({ t: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor, ac: document.getElementById('ab-theme').getAttribute('aria-checked'), left: document.getElementById('ab-theme').getBoundingClientRect().right <= document.querySelector('.ab-header .ab-logo').getBoundingClientRect().left }));
+    ok('Theme: switch, reload, other page → dark, switch on, left of the logo', early === 'dark' && other.t === 'dark' && other.bg === 'rgb(31, 58, 51)' && other.ac === 'true' && other.left, JSON.stringify({ early, ...other }));
     const order = await p.evaluate(() => { const h = document.head.innerHTML; const i = h.indexOf("localStorage.getItem('ab-theme')==='dark'"); return i > -1 && i < h.indexOf('ab-tools.css'); });
     ok('Theme: no-flash script runs before the stylesheet', order);
     await ctx.close();

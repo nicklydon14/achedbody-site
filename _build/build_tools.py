@@ -29,10 +29,16 @@ CAT_NAME = dict(DATA["cats"])
 TOOLS_URL = B + "tools/"
 
 THEME_HEAD = "<script>try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>"
-TOGGLE = ('<button type="button" class="theme" id="ab-theme" aria-pressed="false">'
-          '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+# Sun/moon switch left of the logo. Sun on the left (light), moon on the right (dark); the knob slides to the active one.
+TOGGLE = ('<button type="button" class="ab-switch" id="ab-theme" role="switch" aria-checked="false" aria-label="Dark mode">'
           '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
-          '<b class="ab-tl" style="font-weight:500">Dark mode</b></button>')
+          '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+          '<span class="knob" aria-hidden="true"></span></button>')
+TOGGLE_JS = """{ const r = document.documentElement, b = document.getElementById('ab-theme');
+  const sync = () => b.setAttribute('aria-checked', r.dataset.theme === 'dark');
+  b.addEventListener('click', () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('ab-theme', r.dataset.theme); } catch (e) {} sync(); });
+  sync(); }"""
 
 
 def read_ref(name):
@@ -134,10 +140,10 @@ def head(title, desc, canonical, og_image, og_alt, css_ver, page_css="", ld=None
 
 
 def shell(main_inner, toggle_js, crumbs, current="tools"):
-    return (f'\n<body>\n{header(current, tools_href=TOOLS_URL, buttons=TOGGLE)}\n'
+    return (f'\n<body>\n{header(current, tools_href=TOOLS_URL, toggle=TOGGLE)}\n'
             f'<main id="main">\n  <nav class="ab-crumbs" aria-label="Breadcrumb"><ol>'
             + "".join(f'<li><a href="{h.replace(B, "/")}">{esc(l)}</a></li>' if h else f'<li><span aria-current="page">{esc(l)}</span></li>' for l, h in crumbs)
-            + f'</ol></nav>\n{main_inner}</main>\n{footer(tools_href="/tools/")}\n<script>\n{toggle_js}\n</script>\n')
+            + f'</ol></nav>\n{main_inner}</main>\n{footer(tools_href="/tools/")}\n<script>\n{TOGGLE_JS}\n</script>\n')
 
 
 def crumbs_ld(items):
