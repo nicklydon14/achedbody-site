@@ -12,7 +12,7 @@ empty are left out, along with their jump link.
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ab_site import (B, CHANNEL, ORG, PLAY, RINGS, esc, load, url, css, head_common, header, footer, body_sprite,
+from ab_site import (area_cards, attach_videos, art_trigger, art_stretch, B, CHANNEL, ORG, PLAY, RINGS, esc, load, url, css, head_common, header, footer, body_sprite,
                      new_tabs, check, write, touch_sitemap, jsonld, refresh_videos, load_videos, videos_for, watch_url)
 
 GROUPS = [
@@ -129,6 +129,52 @@ def build(g, areas, videos, tpl, style):
     return rel, len(vids), [k for k, _, _ in groups]
 
 
+def build_index(data, areas, videos, style, order):
+    """The /body-guides/ page: pillar guides plus every body area from the feet up."""
+    cfg = data["index"]
+    page = url(cfg["url"])
+    attach_videos(areas, videos)
+    live = [g for g in data["guides"]]
+    dots = "".join(
+        f'<circle cx="{a["x"]}" cy="{a["y"]}" r="11" fill="#E2632B" opacity="{.25 if a.get("hub") else .12}"/>'
+        f'<circle cx="{a["x"]}" cy="{a["y"]}" r="5" fill="#E2632B" opacity="{1 if (a.get("hub") or a.get("articles")) else .5}"/>'
+        for a in areas)
+    seo = cfg["seo"]
+    og = B + "assets/guides/og/body-guides.jpg"
+    crumbs = [("Home", B), ("Body guides", page)]
+    schema = jsonld([
+        ORG,
+        {"@type": "CollectionPage", "@id": page + "#webpage", "url": page, "name": seo["title"], "description": seo["description"],
+         "isPartOf": {"@id": B + "#website"}, "publisher": {"@id": B + "#org"}, "inLanguage": "en",
+         "primaryImageOfPage": {"@type": "ImageObject", "url": og}, "breadcrumb": {"@id": page + "#breadcrumb"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i, "name": g["h1"], "url": url(g["url"])} for i, g in enumerate(live, 1)]}},
+        {"@type": "BreadcrumbList", "@id": page + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]},
+    ])
+    soon = sum(1 for a in areas if not a.get("hub"))
+    f, b = cfg["finder"], cfg["bottomCta"]
+    values = {
+        "TITLE": esc(seo["title"]), "DESC": esc(seo["description"]), "CANONICAL": page, "OG_IMAGE": og,
+        "HEAD_COMMON": head_common("/"), "CSS": style, "JSONLD": schema, "HEADER": header("guides"), "FOOTER": footer(),
+        "SPRITE": body_sprite(), "EYEBROW": esc(cfg["eyebrow"]), "H1": esc(cfg["h1"]), "INTRO": esc(cfg["intro"]),
+        "COUNT": f"{len(live)} full guides, with {soon} more areas on the way.",
+        "DOTS": dots, "ART_TRIGGER": art_trigger(), "ART_STRETCH": art_stretch(), "AREA_CARDS": area_cards(areas, order),
+        "FINDER_H": esc(f["heading"]), "FINDER_TEXT": esc(f["text"]), "FINDER_BTN": esc(f["button"]), "FINDER_URL": esc(url(f["url"])),
+        "BOTTOM_H": esc(b["heading"]), "BOTTOM_TEXT": esc(b["text"]), "BOTTOM_BTN": esc(b["button"]), "BOTTOM_URL": esc(url(b["url"])),
+    }
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "body-guides.template.html"), encoding="utf-8") as fh:
+        out = fh.read()
+    for k, v in values.items():
+        out = out.replace("{{" + k + "}}", v)
+    out = new_tabs(out, page)
+    rel = cfg["url"].strip("/") + "/index.html"
+    check(out, rel)
+    write(rel, out)
+    print(f"{rel:42} {len(live)} guides, {len(areas)} area cards")
+    return page
+
+
 def main():
     if "--refresh-videos" in sys.argv:
         refresh_videos()
@@ -143,6 +189,7 @@ def main():
         rel, nv, groups = build(g, areas, videos, tpl, style)
         pages.append(url(g["url"]))
         print(f"{rel:42} videos: {nv}  groups: {', '.join(groups)}")
+    pages.append(build_index(data, areas, videos, style, load("home.json").get("areaOrder", [])))
     touch_sitemap(pages)
 
 

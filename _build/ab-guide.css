@@ -90,3 +90,11 @@
 .ab-gcta h2{font-size:clamp(32px,6vw,38px);line-height:1.05}
 .ab-gcta p{margin-top:6px}
 @media (max-width:600px){.ab-ghero-fig svg{max-width:210px}}
+
+/* /body-guides/ index */
+.ab-index-fig{max-width:420px}
+.ab-index-fig svg{max-width:380px;aspect-ratio:360/430;--b-sw:2;--b-lw:1.2;--b-lo:.55}
+.ab-gmain section.ab-finder{background:rgba(168,191,163,.25);border-radius:var(--ab-radius-card);padding:28px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.ab-finder>div{flex:1 1 420px;min-width:0}
+.ab-finder .ab-btn-pine{margin-top:0}
+@media (max-width:600px){.ab-index-fig svg{max-width:280px}}

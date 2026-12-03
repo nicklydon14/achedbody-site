@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ached Body">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Front and back body figure with every body area marked">
+<meta name="twitter:card" content="summary_large_image">
+{{HEAD_COMMON}}
+<style>{{CSS}}</style>
+<script>document.documentElement.className+=' js'</script>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body class="ab-home ab-guide">
+{{SPRITE}}
+{{HEADER}}
+
+<section class="ab-ghero ab-dark" aria-labelledby="ab-h1">
+<div class="ab-wrap">
+<nav class="ab-crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="https://achedbody.com/">Home</a></li>
+<li><span aria-current="page">Body guides</span></li>
+</ol></nav>
+<div class="ab-ghero-row">
+<div class="ab-ghero-text">
+<p class="ab-eyebrow">{{EYEBROW}}</p>
+<h1 id="ab-h1">{{H1}}</h1>
+<p class="ab-ghero-intro">{{INTRO}}</p>
+<p class="ab-sage-text" style="font-size:15px">{{COUNT}}</p>
+<div class="ab-btns">
+<a class="ab-btn" href="#areas">Browse the guides</a>
+<a class="ab-btn-ghost" href="{{FINDER_URL}}">{{FINDER_BTN}}</a>
+</div>
+</div>
+<figure class="ab-ghero-fig ab-index-fig">
+<svg viewBox="0 0 360 430" role="img" aria-label="Front and back of the body with each guide's area marked">
+<use href="#ab-body"/>{{DOTS}}
+<g fill="#A8BFA3" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><text x="90" y="426">Front</text><text x="270" y="426">Back</text></g>
+</svg>
+<figcaption>Solid dots have a full guide. Faded dots are coming soon.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<main id="main" class="ab-gmain">
+
+<section id="pillars" aria-labelledby="h-pillars">
+<div>
+<h2 id="h-pillars">Start with the basics</h2>
+<p class="ab-sub">The two techniques every guide builds on.</p>
+</div>
+<div class="ab-pillars">
+<a class="ab-card ab-pillar" href="https://achedbody.com/ultimate-guide-to-trigger-point-therapy/">{{ART_TRIGGER}}<span class="ab-pillar-kicker">Pillar guide</span><span class="ab-pillar-title">The ultimate guide to trigger point therapy</span></a>
+<a class="ab-card ab-pillar" href="https://achedbody.com/ultimate-stretch/">{{ART_STRETCH}}<span class="ab-pillar-kicker">Pillar guide</span><span class="ab-pillar-title">The ultimate guide to stretching</span></a>
+</div>
+</section>
+
+<section id="areas" aria-labelledby="h-areas">
+<div>
+<h2 id="h-areas">Every body area, from the feet up</h2>
+<p class="ab-sub">Each guide covers what's going on, the trigger points, the stretches and the strength work.</p>
+</div>
+<div class="ab-grid">
+{{AREA_CARDS}}
+</div>
+</section>
+
+<section class="ab-finder" aria-labelledby="h-finder">
+<div>
+<h2 id="h-finder">{{FINDER_H}}</h2>
+<p class="ab-sub">{{FINDER_TEXT}}</p>
+</div>
+<a class="ab-btn-pine" href="{{FINDER_URL}}">{{FINDER_BTN}}</a>
+</section>
+
+</main>
+
+<section class="ab-gcta ab-dark" aria-labelledby="h-cta">
+<div class="ab-wrap">
+<div>
+<h2 id="h-cta">{{BOTTOM_H}}</h2>
+<p class="ab-sage-text">{{BOTTOM_TEXT}}</p>
+</div>
+<a class="ab-btn" href="{{BOTTOM_URL}}">{{BOTTOM_BTN}}</a>
+</div>
+</section>
+
+{{FOOTER}}
+</body>
+</html>

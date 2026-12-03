@@ -1,5 +1,5 @@
 """Shared pieces for every generated achedbody page: header, footer, body figure, helpers."""
-import datetime, html, json, os, re, sys, urllib.request
+import datetime, html, json, math, os, re, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -227,3 +227,87 @@ def jsonld(graph):
 ORG = {"@type": "Organization", "@id": B + "#org", "name": "Ached Body", "url": B,
        "logo": {"@type": "ImageObject", "url": B + "assets/brand/logo-512.png", "width": 512, "height": 512},
        "sameAs": SOCIAL}
+
+
+# ---- Body-area grid (homepage and /body-guides/) ----
+
+def area_url(a):
+    """Where an area card goes: its guide, else its first article, else its newest video, else a channel search."""
+    if a.get("hub"):
+        return B + a["hub"]
+    if a.get("articles"):
+        return B + a["articles"][0][1]
+    if a.get("video"):
+        return watch_url(a["video"])
+    return CHANNEL + "/search?query=" + urllib.request.quote(a["label"].split(" and ")[0].lower())
+
+
+def attach_videos(areas, videos):
+    """Give each area its newest best-matching video (used by area_url and the pain finder)."""
+    for v in videos:
+        hits = score(areas, v["title"])
+        v["area"] = hits[0]["label"] if hits else None
+        if hits and not hits[0].get("video"):
+            hits[0]["video"] = {"id": v["id"], "title": v["title"]}
+
+
+def area_cards(areas, order):
+    """Body-area cards from the feet up (order = list of area ids); unlisted areas go last."""
+    def rank(a):
+        return order.index(a["id"]) if a["id"] in order else len(order)
+    cards = []
+    for a in sorted(areas, key=rank):
+        s = not a.get("hub") and not a.get("articles")
+        x, y = a["x"], a["y"]
+        cards.append(
+            f'<a class="ab-card ab-area{" is-soon" if s else ""}" href="{esc(area_url(a))}">'
+            f'<svg viewBox="{x - 55} {y - 50} 110 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+            f'<use href="#ab-body"/><circle cx="{x}" cy="{y}" r="16" fill="#F5C9B3" opacity=".8"/><circle cx="{x}" cy="{y}" r="5" fill="#E2632B"/></svg>'
+            f'<span class="ab-area-name">{esc(a["label"])}</span><span class="ab-area-blurb">{esc(a["blurb"])}</span>'
+            + ('<span class="ab-soon">Coming soon</span>' if s else '') + '</a>')
+    return "\n".join(cards)
+
+
+# ---- Pillar guide illustrations ----
+
+def fibers(width, height, n, top, bottom, warp, taper_min):
+    """Parallel muscle-fibre lines in a spindle shape. warp(x, i) pushes a line down at x."""
+    cy = (top + bottom) / 2
+    lines = []
+    for i in range(n):
+        base = top + (bottom - top) * i / (n - 1)
+        pts = []
+        for x in range(0, width + 1, 6):
+            t = x / width
+            taper = taper_min + (1 - taper_min) * math.sin(math.pi * t) ** 0.7
+            y = cy + (base - cy) * taper + warp(x, i)
+            pts.append(f"{x} {y:.1f}")
+        lines.append("M" + " L".join(pts))
+    return f'<path d="{" ".join(lines)}" fill="none" stroke="#A8BFA3" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>'
+
+
+def art_trigger():
+    """Muscle striations with a ball pressing in: the fibres dip under the ball."""
+    W, H, bx, n, r = 320, 180, 190, 11, 30
+    def warp(x, i):
+        return 26 * (1 - i / (n - 1)) ** 1.4 * math.exp(-((x - bx) / 46) ** 2)
+    lines = fibers(W, H, n, 58, 150, warp, 0.25)
+    taper = 0.25 + 0.75 * math.sin(math.pi * bx / W) ** 0.7
+    cy = 104 + (58 - 104) * taper + warp(bx, 0)  # top fibre right under the ball
+    ball_y = cy - r + 2
+    return (f'<svg class="ab-pillar-art" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">{lines}'
+            f'<ellipse cx="{bx}" cy="{cy + 6:.1f}" rx="44" ry="16" fill="#E2632B" opacity=".22"/>'
+            f'<circle cx="{bx}" cy="{ball_y:.1f}" r="{r}" fill="#F4F1EA" opacity=".92"/>'
+            f'<path d="M{bx - 17} {ball_y - 12:.1f} A{r - 8} {r - 8} 0 0 1 {bx + 10} {ball_y - 19:.1f}" fill="none" stroke="#A8BFA3" stroke-width="2" stroke-linecap="round" opacity=".7"/>'
+            f'<circle cx="{bx}" cy="{cy + 4:.1f}" r="4" fill="#E2632B"/></svg>')
+
+
+def art_stretch():
+    """The same fibres drawn long and straight, pulled out at both ends."""
+    W, H = 280, 180
+    lines = fibers(W, H, 10, 66, 126, lambda x, i: 0, 0.1)
+    arrow = lambda x, d: (f'<path d="M{x} 96 L{x + 26 * d} 96 M{x + 26 * d - 9 * d} 88 L{x + 26 * d} 96 L{x + 26 * d - 9 * d} 104" '
+                          f'fill="none" stroke="#A8BFA3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
+    ghost = '<path d="M75 96 C100 40 180 40 205 96 C180 152 100 152 75 96 Z" fill="none" stroke="#A8BFA3" stroke-width="1.2" stroke-dasharray="3 5" opacity=".5"/>'
+    return (f'<svg class="ab-pillar-art" viewBox="-40 0 {W + 80} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+            f'{ghost}{lines}{arrow(-6, -1)}{arrow(W + 6, 1)}</svg>')

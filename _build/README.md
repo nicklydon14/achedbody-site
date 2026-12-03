@@ -47,4 +47,6 @@ Shared header, footer and body figure live in `ab_site.py`, so the homepage and 
 - **Add a new guide (e.g. ankles):** add an entry with a new `url` like `/fix-your-ankles/`. The page is generated there. Add the URL to `sitemap.xml` too.
 - **Videos** are matched automatically from each video's title (long-form first, then Shorts). If nothing matches, the video cards hide and the "All … videos on YouTube" button stays.
 - **Images:** `render_images.py` writes a 1200x630 share image per guide (`assets/guides/og/`) and a 1200x675 PNG + WebP card image per article (`assets/articles/`, with `manifest.json` giving alt text = article title).
+- **`/body-guides/`** is built by `build_guides.py` too, from the `index` block in `body-guides.json` plus the homepage's area grid (same order as `home.json` → `areaOrder`).
+- **Article share images:** after `render_images.py`, run `python3 _build/apply_article_images.py` to point each article's `og:image` at its card image.
 - `old-pages/` holds the previous guide pages and `/body-guides/` for a quick restore.

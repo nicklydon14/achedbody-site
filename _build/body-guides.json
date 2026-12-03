@@ -1494,5 +1494,29 @@
       },
       "redFlagsStatus": "draft: needs Nick's OK"
     }
-  ]
+  ],
+  "index": {
+    "_comment": "Settings for the /body-guides/ page. Area cards come from body-areas.json, in home.json's areaOrder.",
+    "url": "/body-guides/",
+    "seo": {
+      "title": "Body guides: fix aches from your feet up | Ached Body",
+      "description": "Find the guide for the area that aches, from feet and calves to hips, glutes and abs. Trigger points, stretches and videos for endurance athletes.",
+      "_status": "draft: needs Nick's OK"
+    },
+    "eyebrow": "Body guides",
+    "h1": "Fix it by body area",
+    "intro": "Pick the area that aches. Each guide covers what's going on, the trigger points, the stretches and the strength work, with close-up videos you can follow along with.",
+    "finder": {
+      "heading": "Not sure where it's coming from?",
+      "text": "Tap the spot on the body or describe it in your own words, and the pain finder points you to the right fix.",
+      "button": "Use the pain finder",
+      "url": "/"
+    },
+    "bottomCta": {
+      "heading": "Stuck with an ache that won't quit?",
+      "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+      "button": "Get my plan · $99",
+      "url": "/products-and-services/"
+    }
+  }
 }

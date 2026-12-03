@@ -70,6 +70,24 @@ svg{{width:340px;height:446px;--b-fill:rgba(168,191,163,.14);--b-stroke:#A8BFA3;
 <svg viewBox="{x0} {y0} 160 210">{hl}<use href="#ab-body"/>{dot_svg}</svg></div></body></html>'''
 
 
+def index_og_page(data, areas):
+    cfg = data["index"]
+    dots = "".join(
+        f'<circle cx="{a["x"]}" cy="{a["y"]}" r="11" fill="#E2632B" opacity="{.25 if a.get("hub") else .12}"/>'
+        f'<circle cx="{a["x"]}" cy="{a["y"]}" r="5" fill="#E2632B" opacity="{1 if (a.get("hub") or a.get("articles")) else .5}"/>'
+        for a in areas)
+    return f'''<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>
+html,body{{margin:0;width:1200px;height:630px;background:#1F3A33;overflow:hidden;color:#F4F1EA}}{BODY_CSS}
+.wrap{{display:flex;align-items:center;justify-content:space-between;height:630px;padding:0 72px;box-sizing:border-box}}
+.t{{display:flex;flex-direction:column;gap:20px;max-width:640px}}
+.logo{{font:700 40px/1 'Barlow Condensed';display:flex;align-items:center}}.logo i{{display:inline-block;width:11px;height:11px;border-radius:50%;background:#E2632B;margin:7px 6px 0}}
+.e{{font:500 26px/1.2 Inter;color:#A8BFA3}}h1{{margin:0;font:700 100px/1 'Barlow Condensed';letter-spacing:.5px}}
+svg{{width:440px;height:525px;--b-fill:rgba(168,191,163,.14);--b-stroke:#A8BFA3;--b-sw:2;--b-lw:1.2;--b-lo:.55}}
+</style></head><body>{body_sprite()}<div class="wrap"><div class="t"><div class="logo">ached<i></i>body</div>
+<div class="e">{esc(cfg["eyebrow"])}</div><h1>{esc(cfg["h1"])}</h1></div>
+<svg viewBox="0 0 360 430"><use href="#ab-body"/>{dots}</svg></div></body></html>'''
+
+
 def to_webp(pngs, tmp):
     """Convert PNGs to WebP with Chrome's canvas encoder (no extra tools needed). One Chrome run per image."""
     for n, p in enumerate(pngs):
@@ -107,7 +125,10 @@ def main():
             png = os.path.join(tmp, g["id"] + ".png")
             shot(guide_og_page(g), 1200, 630, png, tmp)
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", png, "-q:v", "3", os.path.join(og_dir, g["id"] + ".jpg")], check=True)
-        print(f"{len(data['guides'])} guide share images -> assets/guides/og/")
+        png = os.path.join(tmp, "body-guides.png")
+        shot(index_og_page(data, load("body-areas.json")), 1200, 630, png, tmp)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", png, "-q:v", "3", os.path.join(og_dir, "body-guides.jpg")], check=True)
+        print(f"{len(data['guides']) + 1} share images -> assets/guides/og/")
 
         # One image per article (first appearance wins when an article is on more than one guide)
         arts = {}
