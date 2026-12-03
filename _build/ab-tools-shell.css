@@ -71,6 +71,8 @@
 .ab-fcol-title{font-weight:500;color:var(--ab-sage)}
 .ab-fcol a{color:var(--ab-chalk)}
 .ab-disclaimer{margin:0;font-size:13px;color:var(--ab-sage);border-top:1px solid rgba(168,191,163,.3);padding-top:20px}
+.ab-fbottom{margin:-12px 0 0;text-align:center;font-size:13px}
+.ab-fbottom a{color:var(--ab-sage)}
 .ab-crumbs{font-size:14px;color:var(--sub);margin:0 0 10px}
 .ab-crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 8px}
 .ab-crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}

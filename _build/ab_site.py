@@ -173,7 +173,6 @@ def footer(tools_href=None):
 <a href="{B}blog/">Blog</a>
 <a href="{B}products-and-services/">Work with me</a>
 <a href="{B}about/">About</a>
-<a href="{B}sitemap/">Sitemap</a>
 </nav>
 <nav class="ab-fcol" aria-label="Follow">
 <p class="ab-fcol-title">Follow</p>
@@ -183,6 +182,7 @@ def footer(tools_href=None):
 </nav>
 </div>
 <p class="ab-disclaimer">achedbody content is for education, not medical advice. See a doctor for sudden, severe or worsening pain, numbness, swelling, or pain after a fall.</p>
+<p class="ab-fbottom"><a href="{B}sitemap/">Sitemap</a></p>
 </div>
 </footer>
 <script>(function(){{var b=document.querySelector('.ab-menu-btn'),n=document.getElementById('ab-nav');if(b&&n)b.addEventListener('click',function(){{var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')}})}})();</script>'''

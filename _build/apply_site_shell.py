@@ -34,7 +34,7 @@ def site_css():
            "_build/ab-tools-shell.css. Don't edit by hand. */\n"
            ":root{--panel:#1F3A33;--sub:#5A5D62;--line:#DCD7CB}\n" + shell + "\n"
            ".ab-header,.ab-footer{font-family:var(--ab-font-body);line-height:1.6;text-align:left}\n"
-           ".ab-footer a{text-decoration:underline;text-underline-offset:3px}\n"
+           ".ab-footer a{text-decoration:underline;text-decoration-color:var(--ab-ember);text-underline-offset:3px}\n"
            ".ab-nav a,.ab-footer .ab-logo{text-decoration:none}\n"
            "/* Older article bodies: fixed-width video embeds would scroll the page sideways on phones */\n"
            ".article-wrap iframe{max-width:100%}\n")
