@@ -38,12 +38,27 @@ body.ab-home{margin:0;background:var(--ab-chalk);color:var(--ab-asphalt);font:40
 .ab-nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;font-weight:500}
 .ab-nav a{color:var(--ab-chalk);text-decoration:none;padding:6px 0}
 .ab-nav a:hover{text-decoration:underline;text-decoration-color:var(--ab-ember)}
+/* Body guides dropdown: opens on hover and keyboard focus */
+.ab-header{position:relative;z-index:30}
+.ab-drop{position:relative}
+.ab-drop>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.ab-drop-menu{position:absolute;left:-16px;top:100%;min-width:220px;margin:0;padding:12px 0 8px;list-style:none;background:var(--ab-pine);border:1px solid rgba(168,191,163,.3);border-top:0;border-radius:0 0 var(--ab-radius-card) var(--ab-radius-card);box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s var(--ab-ease),transform .2s var(--ab-ease),visibility 0s linear .2s}
+.ab-drop:hover .ab-drop-menu,.ab-drop:focus-within .ab-drop-menu{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ab-ease),transform .25s var(--ab-ease)}
+.ab-drop-menu a{display:block;padding:8px 18px!important;white-space:nowrap}
+.ab-drop-menu a:hover{background:rgba(168,191,163,.15);text-decoration:none}
+.ab-drop-all{margin-top:6px;border-top:1px solid rgba(168,191,163,.25);padding-top:6px}
+.ab-drop-all a{color:var(--ab-sage)!important}
 .ab-menu-btn{display:none;background:transparent;border:1px solid rgba(168,191,163,.6);border-radius:var(--ab-radius);color:var(--ab-chalk);padding:10px 14px;font-weight:500;font-size:15px;cursor:pointer}
 @media (max-width:899px){
   .js .ab-menu-btn{display:block}
   .js .ab-nav{display:none;width:100%;flex-direction:column;gap:0;padding-top:4px}
   .js .ab-nav.is-open{display:flex}
   .js .ab-nav a{padding:12px 0;border-top:1px solid rgba(168,191,163,.25)}
+  .ab-drop-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:transparent;padding:0 0 6px 16px;min-width:0}
+  .ab-drop>a::after{display:none}
+  .js .ab-drop>a{display:block}
+  .js .ab-drop-menu a{padding:9px 0!important;border-top:0;font-weight:400}
+  .ab-drop-all{margin-top:0;border-top:0}
 }
 
 /* Hero */

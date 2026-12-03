@@ -5,7 +5,7 @@
   var dataEl = document.getElementById('ab-data');
   if (!dataEl) return;
   var D = JSON.parse(dataEl.textContent);
-  var B = 'https://achedbody.com/';
+  var B = '/';  /* site-relative, so links work on previews too */
   var YT_SEARCH = D.channel + '/search?query=';
   var STOP = ['the', 'and', 'pain', 'when', 'after', 'my', 'sore', 'tight', 'hurts', 'running', 'run', 'side', 'with', 'from', 'on'];
   var byId = {};

@@ -118,11 +118,24 @@ def head_common(prefix="/"):
             '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">')
 
 
+def guide_menu():
+    """Live body guides for the header dropdown, from the feet up."""
+    guides = load("body-guides.json")["guides"]
+    order = load("home.json").get("areaOrder", [])
+    guides.sort(key=lambda g: order.index(g["id"]) if g["id"] in order else len(order))
+    return [(g["url"], g["label"]) for g in guides]
+
+
 def header(current=None):
     links = []
     for href, label, key in NAV:
         cur = ' aria-current="page" class="is-current"' if key and key == current else ""
-        links.append(f'<a href="{esc(url(href) if not href.startswith("#") else B + href)}"{cur}>{esc(label)}</a>')
+        link = f'<a href="{esc(url(href) if not href.startswith("#") else B + href)}"{cur}>{esc(label)}</a>'
+        if key == "guides":
+            items = "".join(f'<li><a href="{esc(url(u))}">{esc(l)}</a></li>' for u, l in guide_menu())
+            link = (f'<div class="ab-drop">{link}<ul class="ab-drop-menu" aria-label="Body guides">{items}'
+                    f'<li class="ab-drop-all"><a href="{B}body-guides/">All body guides</a></li></ul></div>')
+        links.append(link)
     return ('<a class="ab-skip" href="#main">Skip to content</a>\n'
             '<header class="ab-header ab-dark">\n<div class="ab-wrap">\n'
             f'<a class="ab-logo" href="{B}" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>\n'
@@ -180,15 +193,16 @@ def body_sprite():
 
 
 def new_tabs(out, page_url):
-    """Every link opens in a new tab, except home links and jumps within this same page."""
+    """Every link opens in a new tab, except home links and jumps within this same page. Also makes site links relative."""
     def fix(m):
         tag = m.group(0)
         h = re.search(r'href="([^"]*)"', tag)
         href = h.group(1) if h else ""
         in_page = href.startswith("#") or (href.startswith(page_url + "#"))
-        if href == B or in_page or "target=" in tag:
-            return tag
-        return tag[:-1] + ' target="_blank" rel="noopener">'
+        if not (href == B or in_page or "target=" in tag):
+            tag = tag[:-1] + ' target="_blank" rel="noopener">'
+        # Site links become root-relative (/fix-your-calves/) so they work on previews as well as achedbody.com
+        return tag.replace(f'href="{B}', 'href="/')
     return re.sub(r"<a\s[^>]*>", fix, out)
 
 
