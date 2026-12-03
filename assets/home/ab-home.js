@@ -83,6 +83,13 @@
     return out.slice(0, 10);
   }
 
+  /* Links open in a new tab, except jumps within this page (the toolkit) */
+  function newTab(a) {
+    if (a.href.indexOf('#tools') > -1) return;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -97,12 +104,13 @@
       var p = el('p', 'ab-nomatch', 'Nothing matched that yet. Try a body part (calf, hip, foot) or a symptom, or ');
       var a = el('a', null, "tell me what you're dealing with");
       a.href = B + 'products-and-services/';
+      newTab(a);
       p.appendChild(a); p.appendChild(document.createTextNode('.'));
       list.appendChild(p);
     }
     rows.forEach(function (r) {
       var row = el(r.url ? 'a' : 'div', 'ab-res');
-      if (r.url) row.href = r.url;
+      if (r.url) { row.href = r.url; newTab(row); }
       row.appendChild(el('span', 'ab-res-kind ab-k-' + r.kind.toLowerCase(), r.kind));
       var body = el('span', 'ab-res-body');
       body.appendChild(el('span', 'ab-res-title', r.title));

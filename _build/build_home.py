@@ -7,7 +7,7 @@ Usage (run from the repo root):
 
 No third-party packages needed.
 """
-import datetime, hashlib, html, json, os, re, sys, urllib.request
+import datetime, hashlib, html, json, math, os, re, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -77,6 +77,49 @@ def thumb_ok(vid):
         return False
 
 
+def fibers(width, height, n, top, bottom, warp, taper_min):
+    """Parallel muscle-fibre lines in a spindle shape. warp(x, i) pushes a line down at x."""
+    cy = (top + bottom) / 2
+    lines = []
+    for i in range(n):
+        base = top + (bottom - top) * i / (n - 1)
+        pts = []
+        for x in range(0, width + 1, 6):
+            t = x / width
+            taper = taper_min + (1 - taper_min) * math.sin(math.pi * t) ** 0.7
+            y = cy + (base - cy) * taper + warp(x, i)
+            pts.append(f"{x} {y:.1f}")
+        lines.append("M" + " L".join(pts))
+    return f'<path d="{" ".join(lines)}" fill="none" stroke="#A8BFA3" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>'
+
+
+def art_trigger():
+    """Muscle striations with a ball pressing in: the fibres dip under the ball."""
+    W, H, bx, n, r = 320, 180, 190, 11, 30
+    def warp(x, i):
+        return 26 * (1 - i / (n - 1)) ** 1.4 * math.exp(-((x - bx) / 46) ** 2)
+    lines = fibers(W, H, n, 58, 150, warp, 0.25)
+    taper = 0.25 + 0.75 * math.sin(math.pi * bx / W) ** 0.7
+    cy = 104 + (58 - 104) * taper + warp(bx, 0)  # top fibre right under the ball
+    ball_y = cy - r + 2
+    return (f'<svg class="ab-pillar-art" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">{lines}'
+            f'<ellipse cx="{bx}" cy="{cy + 6:.1f}" rx="44" ry="16" fill="#E2632B" opacity=".22"/>'
+            f'<circle cx="{bx}" cy="{ball_y:.1f}" r="{r}" fill="#F4F1EA" opacity=".92"/>'
+            f'<path d="M{bx - 17} {ball_y - 12:.1f} A{r - 8} {r - 8} 0 0 1 {bx + 10} {ball_y - 19:.1f}" fill="none" stroke="#A8BFA3" stroke-width="2" stroke-linecap="round" opacity=".7"/>'
+            f'<circle cx="{bx}" cy="{cy + 4:.1f}" r="4" fill="#E2632B"/></svg>')
+
+
+def art_stretch():
+    """The same fibres drawn long and straight, pulled out at both ends."""
+    W, H = 280, 180
+    lines = fibers(W, H, 10, 66, 126, lambda x, i: 0, 0.1)
+    arrow = lambda x, d: (f'<path d="M{x} 96 L{x + 26 * d} 96 M{x + 26 * d - 9 * d} 88 L{x + 26 * d} 96 L{x + 26 * d - 9 * d} 104" '
+                          f'fill="none" stroke="#A8BFA3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
+    ghost = '<path d="M75 96 C100 40 180 40 205 96 C180 152 100 152 75 96 Z" fill="none" stroke="#A8BFA3" stroke-width="1.2" stroke-dasharray="3 5" opacity=".5"/>'
+    return (f'<svg class="ab-pillar-art" viewBox="-40 0 {W + 80} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+            f'{ghost}{lines}{arrow(-6, -1)}{arrow(W + 6, 1)}</svg>')
+
+
 def apply_flags(tpl, flags):
     def repl(m):
         return m.group(2) if flags.get(m.group(1)) else ""
@@ -120,11 +163,12 @@ def main():
             f'style="left:{a["x"] / 360 * 100:.3f}%;top:{a["y"] / 430 * 100:.3f}%">'
             f'<b></b><i></i><span class="ab-tip" aria-hidden="true">{esc(a["label"])}<em>{"Guide coming soon" if s else "Tap for fixes"}</em></span></button>')
 
-    # Area cards: hub first, then articles only, then coming soon
+    # Area cards: from the feet up (home.json areaOrder); any area not listed goes last
+    order = cfg.get("areaOrder", [])
     def rank(a):
-        return 2 if a.get("hub") else 1 if a.get("articles") else 0
+        return order.index(a["id"]) if a["id"] in order else len(order)
     cards = []
-    for a in sorted(areas, key=rank, reverse=True):
+    for a in sorted(areas, key=rank):
         s = soon(a)
         x, y = a["x"], a["y"]
         cards.append(
@@ -213,9 +257,18 @@ def main():
         "HOTSPOTS": "\n".join(spots), "CHIPS": chips, "FEATURED": featured, "VIDEO_LIST": small,
         "AREA_CARDS": "\n".join(cards), "RACES": races, "TOOLS": tools, "OFFERS": offers,
         "SERIES_PHOTO": cfg["series"]["photo"], "SERIES_ALT": esc(cfg["series"]["photoAlt"]),
-        "DATA": data_json, "VERSION": version,
+        "DATA": data_json, "VERSION": version, "ART_TRIGGER": art_trigger(), "ART_STRETCH": art_stretch(),
     }.items():
         out = out.replace("{{" + key + "}}", val)
+
+    # Every link opens in a new tab, except the logo/home links and jumps within this page
+    def new_tab(m):
+        tag = m.group(0)
+        href = re.search(r'href="([^"]*)"', tag).group(1)
+        if href in ("https://achedbody.com/", "#main") or "#tools" in href or "target=" in tag:
+            return tag
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    out = re.sub(r"<a\s[^>]*>", new_tab, out)
 
     left = re.findall(r"\{\{\w+\}\}", out)
     if left:

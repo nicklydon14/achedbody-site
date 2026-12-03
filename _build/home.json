@@ -20,6 +20,9 @@
     "subscriberLine": "Close-up how-tos you can follow along with, for runners, cyclists and triathletes."
   },
 
+  "_areaOrder": "Body-area cards, from the ground up. Wrists sit with the arms, just below the neck.",
+  "areaOrder": ["feet", "ankles", "shins", "calves", "knees", "quads", "hamstrings", "adductors", "hips", "glutes", "back", "abs", "lats", "shoulders", "wrists", "traps"],
+
   "chips": ["Shin splints", "Tight calves", "Knee pain on downhills", "Plantar fasciitis", "Tight hip flexors", "Glute pain"],
 
   "tools": {
