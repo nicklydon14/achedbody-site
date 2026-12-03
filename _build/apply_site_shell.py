@@ -27,8 +27,8 @@ HEAD_START, HEAD_END = "<!--ab:head-->", "<!--/ab:head-->"
 
 def site_css():
     """assets/css/ab-site.css: the tools shell styles (header, footer) on fixed light-mode colours."""
-    with open(os.path.join(HERE, "ab-tools-shell.css"), encoding="utf-8") as f:
-        shell = re.sub(r"\n\s*", "", re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S))
+    with open(os.path.join(HERE, "ab-tools-shell.css"), encoding="utf-8") as f, open(os.path.join(HERE, "ab-theme.css"), encoding="utf-8") as g:
+        shell = re.sub(r"\n\s*", "", re.sub(r"/\*.*?\*/", "", f.read() + g.read(), flags=re.S))
     shell = re.sub(r"@supports not \(color:light-dark\(#000,#fff\)\)\{.*?\}\}", "", shell)  # tools-only theme fallback
     out = ("/* Shared header and footer for pages that aren't generated yet. Built by _build/apply_site_shell.py from "
            "_build/ab-tools-shell.css. Don't edit by hand. */\n"
@@ -37,7 +37,16 @@ def site_css():
            ".ab-footer a{text-decoration:underline;text-decoration-color:var(--ab-ember);text-underline-offset:3px}\n"
            ".ab-nav a,.ab-footer .ab-logo{text-decoration:none}\n"
            "/* Older article bodies: fixed-width video embeds would scroll the page sideways on phones */\n"
-           ".article-wrap iframe{max-width:100%}\n")
+           ".article-wrap iframe{max-width:100%}\n"
+           "/* Dark mode (switch in the header): swap the older pages' colour variables to the dark palette */\n"
+           ":root[data-theme=dark]{color-scheme:dark;--panel:#14271F;--black:#E6E3DB;--dark:#E6E3DB;--white:#1F3A33;"
+           "--light:#28483F;--border:#3D6157;--mid:#B9C9BC}\n"
+           ":root[data-theme=dark] .hero-text{color:#fff}\n"
+           "/* Orange text labels: Ember tint so they stay readable on Pine */\n"
+           ":root[data-theme=dark] :is(.section-label,.guide-card-body .arrow,.blog-card-body .read-more,.body-link:hover,.body-link::before){color:#F5C9B3}\n"
+           ":root[data-theme=dark] .about-strip p{color:#111}\n"
+           ":root[data-theme=dark] .about-strip .logo-wrap{background:#111}\n"
+           ":root[data-theme=dark] .article-wrap [style*=\"background-color: #ffffff\"]{background-color:transparent!important}\n")
     write("assets/css/ab-site.css", out)
     import hashlib
     return hashlib.md5(out.encode()).hexdigest()[:8]

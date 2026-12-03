@@ -183,7 +183,7 @@ def main():
     videos = load_videos()
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guide.template.html"), encoding="utf-8") as f:
         tpl = f.read()
-    style = css("ab-home.css", "ab-guide.css")
+    style = css("ab-home.css", "ab-guide.css", "ab-theme.css", "ab-dark.css")
     pages = []
     for g in data["guides"]:
         rel, nv, groups = build(g, areas, videos, tpl, style)

@@ -112,7 +112,7 @@ def main():
         ],
     }, ensure_ascii=False, separators=(",", ":"))
 
-    css = load_css("ab-home.css")
+    css = load_css("ab-home.css", "ab-theme.css", "ab-dark.css")
     with open(os.path.join(ROOT, "assets/home/ab-home.js"), "rb") as f:
         version = hashlib.sha1(f.read()).hexdigest()[:8]
     with open(os.path.join(HERE, "home.template.html"), encoding="utf-8") as f:

@@ -31,20 +31,6 @@
 .ab-drop-menu a:hover{background:rgba(168,191,163,.15);text-decoration:none}
 .ab-drop-all{margin-top:6px;border-top:1px solid rgba(168,191,163,.25);padding-top:6px}
 .ab-drop-all a{color:var(--ab-sage)!important}
-/* Theme switch, left of the logo: sun (light) and moon (dark) in a small track; the Chalk knob sits behind the active one */
-.ab-brand{display:flex;align-items:center;gap:14px}
-.ab-switch{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:space-between;width:54px;height:30px;padding:0 6px;
-  border:1.5px solid rgba(168,191,163,.6);border-radius:var(--ab-radius-pill);background:transparent;cursor:pointer}
-.ab-switch::before{content:"";position:absolute;inset:-8px -4px}
-.ab-switch:hover{border-color:var(--ab-sage)}
-.ab-switch:focus-visible{outline:3px solid var(--ab-ember);outline-offset:2px}
-.ab-switch svg{position:relative;z-index:1;width:14px;height:14px;fill:none;stroke:var(--ab-sage);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s var(--ab-ease)}
-.ab-switch .knob{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:var(--ab-chalk);transition:transform .25s var(--ab-ease)}
-.ab-switch .sun{stroke:var(--ab-pine)}
-.ab-switch[aria-checked=true] .knob{transform:translateX(24px)}
-.ab-switch[aria-checked=true] .sun{stroke:var(--ab-sage)}
-.ab-switch[aria-checked=true] .moon{stroke:var(--ab-pine)}
-@media (prefers-reduced-motion:reduce){.ab-switch .knob,.ab-switch svg{transition:none}}
 .ab-menu-btn{display:none;background:transparent;border:1px solid rgba(168,191,163,.6);border-radius:var(--ab-radius);color:var(--ab-chalk);padding:0 14px;min-height:40px;font:500 15px var(--ab-font-body);cursor:pointer}
 .ab-menu-btn:focus-visible,.ab-nav a:focus-visible,.ab-logo:focus-visible{outline:3px solid var(--ab-ember);outline-offset:2px}
 @media (max-width:1099px){
@@ -58,7 +44,7 @@
   .js .ab-drop-menu a{padding:9px 0!important;border-top:0;font-weight:400}
   .ab-drop-all{margin-top:0;border-top:0}
 }
-@media (max-width:480px){.ab-wrap{padding:0 16px}.ab-logo{font-size:28px}.ab-brand{gap:10px}}
+@media (max-width:480px){.ab-wrap{padding:0 16px}.ab-logo{font-size:28px}}
 .ab-footer{padding:48px 0 28px;margin-top:56px;font-size:15px}
 .ab-footer .ab-wrap{display:flex;flex-direction:column;gap:28px}
 .ab-fcols{display:flex;flex-wrap:wrap;gap:32px 40px;justify-content:space-between}
