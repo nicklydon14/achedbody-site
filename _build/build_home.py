@@ -10,7 +10,7 @@ No third-party packages needed.
 import hashlib, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ab_site import (area_cards, attach_videos, art_trigger, art_stretch, B, HERE, ROOT, HALF, FRONTLINES, BACKLINES, PLAY, ORG, SOCIAL, esc, load, score, css as load_css,
+from ab_site import (area_cards, attach_videos, art_trigger, art_stretch, B, HERE, ROOT, HALF, FRONTLINES, BACKLINES, PLAY, ORG, SOCIAL, esc, load, score, url, css as load_css,
                   head_common, header, footer, new_tabs, check, write, touch_sitemap, refresh_videos, load_videos)
 
 
@@ -73,11 +73,15 @@ def main():
         races += (f'<div class="ab-race{" is-current" if cur else ""}"><div class="ab-race-meta">{esc(r["label"])}</div>'
                   f'<div class="ab-race-goal">{esc(r["goal"])}</div><div class="ab-race-meta">{esc(r["event"])}</div></div>\n')
 
-    tools = "".join(
-        f'<div class="ab-tool"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="#E2632B"/>'
-        f'<circle cx="16" cy="16" r="9" fill="none" stroke="#1F3A33" stroke-width="2"/><circle cx="16" cy="16" r="14" fill="none" stroke="#A8BFA3" stroke-width="2"/></svg>'
-        f'<h3 class="ab-tool-name">{esc(cfg["tools"][t]["name"])}</h3><p class="ab-tool-desc">{esc(cfg["tools"][t]["desc"])}</p>'
-        f'<p class="ab-tool-soon">Coming soon</p></div>\n' for t in cfg["toolkitOrder"])
+    def tool_card(t):
+        tl = cfg["tools"][t]
+        icon = ('<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="#E2632B"/>'
+                '<circle cx="16" cy="16" r="9" fill="none" stroke="#1F3A33" stroke-width="2"/><circle cx="16" cy="16" r="14" fill="none" stroke="#A8BFA3" stroke-width="2"/></svg>')
+        body = f'<h3 class="ab-tool-name">{esc(tl["name"])}</h3><p class="ab-tool-desc">{esc(tl["desc"])}</p>'
+        if tl.get("url"):  # live tool: the whole card links to its page
+            return f'<a class="ab-tool ab-card" href="{esc(url(tl["url"]))}">{icon}{body}<span class="ab-tool-go">Open the tool</span></a>\n'
+        return f'<div class="ab-tool">{icon}{body}<p class="ab-tool-soon">Coming soon</p></div>\n'
+    tools = "".join(tool_card(t) for t in cfg["toolkitOrder"])
 
     offers = ""
     for o in cfg["services"]:

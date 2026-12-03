@@ -78,3 +78,16 @@ python3 _build/build_tools.py --images   # also re-render the share images in as
   node _build/qa/brand-check.js http://127.0.0.1:8787
   ```
 - **Analytics:** set `gaId` in `tools.json` to the GA4 measurement ID and rebuild. The pages already send `tool_use`, `tool_copy`, `tools_search` and `tools_filter` events through `window.abTrack` (GA4, Zaraz or Plausible, whichever is installed).
+
+## Site-wide pages and fixes
+```bash
+python3 _build/build_sitemap.py      # rebuild /sitemap/ (the page for people) from sitemap.xml
+python3 _build/apply_site_shell.py   # put the current shared header and footer on the older article pages
+python3 _build/apply_meta.py         # apply meta-descriptions.json to the older pages
+python3 _build/build_redirects.py    # rewrite _redirects (301s for trailing slashes and renamed pages)
+```
+- **Header and footer everywhere:** the homepage, body guides, tools and sitemap get them from `ab_site.py` when built. The older article pages aren't generated, so `apply_site_shell.py` swaps them in between `<!--ab:header-->` / `<!--ab:footer-->` markers. After changing the nav or footer in `ab_site.py`, run every build script plus `apply_site_shell.py`.
+- **Dark mode toggle:** only on pages whose styles support dark mode (tools, sitemap). The homepage, guides and articles get it when their styles get dark-mode colors.
+- **`sitemap.xml`** is the list search engines read (linked from `robots.txt`). Add new pages there; `/sitemap/` and `_redirects` are built from it and from the page folders.
+- **Renamed a page?** Add the old → new URL to `MOVED` in `build_redirects.py` and rebuild `_redirects`.
+- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `build_redirects.py`.

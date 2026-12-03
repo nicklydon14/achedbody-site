@@ -133,8 +133,8 @@ def head(title, desc, canonical, og_image, og_alt, css_ver, page_css="", ld=None
 </head>'''
 
 
-def shell(main_inner, toggle_js, crumbs):
-    return (f'\n<body>\n{header("tools", tools_href=TOOLS_URL, buttons=TOGGLE)}\n'
+def shell(main_inner, toggle_js, crumbs, current="tools"):
+    return (f'\n<body>\n{header(current, tools_href=TOOLS_URL, buttons=TOGGLE)}\n'
             f'<main id="main">\n  <nav class="ab-crumbs" aria-label="Breadcrumb"><ol>'
             + "".join(f'<li><a href="{h.replace(B, "/")}">{esc(l)}</a></li>' if h else f'<li><span aria-current="page">{esc(l)}</span></li>' for l, h in crumbs)
             + f'</ol></nav>\n{main_inner}</main>\n{footer(tools_href="/tools/")}\n<script>\n{toggle_js}\n</script>\n')
@@ -276,7 +276,7 @@ def og_html(label, kicker):
 
 
 def render_images():
-    jobs = [("tools", DATA["index"]["ogLabel"], "Free achedbody tools")]
+    jobs = [("tools", DATA["index"]["ogLabel"], "Free achedbody tools"), ("sitemap", "Every guide, tool and article", "achedbody sitemap")]
     jobs += [(t["slug"], t["page"]["ogLabel"], "Free achedbody tool") for t in TOOLS if t["live"]]
     os.makedirs(os.path.join(ROOT, "assets/tools/og"), exist_ok=True)
     spec = [{"html": og_html(l, k), "out": os.path.join(ROOT, f"assets/tools/og/{n}.jpg")} for n, l, k in jobs]

@@ -30,9 +30,10 @@
     "cadence": { "name": "Cadence & stride tool", "desc": "See how a small cadence change cuts the load on shins and knees." },
     "mobility": { "name": "Mobility planner", "desc": "Pick your session and get a 5 to 15 minute routine." },
     "benchmark": { "name": "Body benchmark tracker", "desc": "Test ankle, hip and calf strength and track them across a training block." },
-    "pace": { "name": "Pace calculator", "desc": "Pace, splits and finish times in km or miles, with a printable pace band." }
+    "pace": { "name": "Pace calculator", "desc": "Pace, finish time or distance from the other two, with every split and race-day checkpoint.", "url": "tools/pace-calculator/" },
+    "treadmill": { "name": "Treadmill incline calculator", "desc": "Turn treadmill speed and incline into the equivalent flat pace, on the treadmill or the road.", "url": "tools/treadmill-incline-calculator/" }
   },
-  "toolkitOrder": ["pace", "ramp", "mobility", "benchmark"],
+  "toolkitOrder": ["pace", "treadmill", "ramp", "mobility", "benchmark"],
 
   "series": {
     "photo": "assets/home/nick-still.jpg",

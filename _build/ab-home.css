@@ -184,6 +184,9 @@ a.ab-card:hover{transform:translateY(-3px)}
 .ab-tool{border:1px solid rgba(31,58,51,.2);border-radius:var(--ab-radius-card);padding:22px;display:flex;flex-direction:column;gap:10px}
 .ab-tool-name{font:700 24px/1.15 var(--ab-font-head);color:var(--ab-pine)}
 .ab-tool-desc{font-size:15px;line-height:1.55}
+a.ab-tool{color:var(--ab-asphalt);text-decoration:none;transition:border-color .3s var(--ab-ease),transform .3s var(--ab-ease)}
+a.ab-tool:hover{border-color:var(--ab-sage);transform:translateY(-3px)}
+.ab-tool-go{margin-top:auto;font-weight:500;font-size:15px;color:var(--ab-pine);text-decoration:underline;text-decoration-color:var(--ab-ember);text-underline-offset:3px}
 .ab-tool-soon{font-size:13px;color:var(--ab-asphalt-muted);margin-top:auto}
 .ab-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ab-form input{flex:0 1 320px;min-width:0;font:400 16px var(--ab-font-body);padding:14px 16px;border-radius:var(--ab-radius);border:1px solid var(--ab-pine);background:var(--ab-chalk)}

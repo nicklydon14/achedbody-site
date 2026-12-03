@@ -22,7 +22,7 @@ NAV = [
     ("ultimate-stretch/", "How to stretch", None),
     ("ultimate-guide-to-trigger-point-therapy/", "How to trigger point", None),
     ("body-guides/", "Body guides", "guides"),
-    ("#tools", "Tools", None),
+    ("tools/", "Tools", "tools"),
     (CHANNEL + "/videos", "Videos", None),
     ("products-and-services/", "Work with me", None),
 ]
@@ -149,7 +149,7 @@ def header(current=None, tools_href=None, buttons=""):
 
 
 def footer(tools_href=None):
-    tools = tools_href or B + "#tools"
+    tools = tools_href or B + "tools/"
     return f'''<footer class="ab-footer ab-dark">
 <div class="ab-wrap">
 <div class="ab-fcols">
@@ -171,6 +171,7 @@ def footer(tools_href=None):
 <a href="{B}blog/">Blog</a>
 <a href="{B}products-and-services/">Work with me</a>
 <a href="{B}about/">About</a>
+<a href="{B}sitemap/">Sitemap</a>
 </nav>
 <nav class="ab-fcol" aria-label="Follow">
 <p class="ab-fcol-title">Follow</p>
