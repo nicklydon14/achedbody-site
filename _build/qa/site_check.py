@@ -13,7 +13,7 @@ Steps:
      sitemap.xml against the page folders, internal links (missing pages, links that hit a redirect, links to tools
      that aren't live), the shared header (theme switch, no-flash script) and footer (Sitemap link).
   3. Serve: `npx wrangler dev` on 127.0.0.1:8787, the same files and _redirects Cloudflare serves.
-  4. HTTP: every sitemap URL returns 200; the slashless version 301s to it.
+  4. HTTP: every sitemap URL returns 200; the slashless version 301s to it; private files (CLAUDE.md, _build/) 404.
   5. LibreCrawl: full crawl from the homepage. Fails on any internal link or page that isn't 200 (a link that hits a
      redirect must be updated to the final URL) and lists sitemap pages the crawl never reached (orphans).
   6. Browser: _build/qa/test-tools.js (tool test cases, every width, light and dark, console errors).
@@ -305,6 +305,10 @@ def http_checks(smap):
             code, loc = fetch(LOCAL + u.rstrip("/"))
             if code != 301 or not (loc or "").rstrip("/").endswith(u.rstrip("/")):
                 err("http", "Slashless URL doesn't 301 to the trailing-slash URL", u.rstrip("/"), f"{code} -> {loc}")
+    for private in ("/CLAUDE.md", "/_build/README.md", "/_build/qa/site_check.py", "/wrangler.jsonc", "/.assetsignore", "/.gitignore"):
+        code, _ = fetch(LOCAL + private)
+        if code != 404:
+            err("http", "Private file is served on the site: add it to .assetsignore", private, f"got {code}")
     code, _ = fetch(LOCAL + "/this-page-does-not-exist/")
     if code != 404:
         err("http", "Missing pages don't return 404", "/this-page-does-not-exist/", f"got {code}")
