@@ -121,9 +121,19 @@ TOGGLE_JS = """{ const r = document.documentElement, b = document.getElementById
   sync(); }"""
 
 
+# Google Analytics 4 (stream "Ached Body"). Loads only on achedbody.com, so Cloudflare previews and local tests
+# don't send data. window.abTrack(name, params) sends the tool and pain-finder events.
+GA_ID = "G-N31V4D8FBY"
+GA_HEAD = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+           "window.abTrack=function(n,p){try{gtag('event',n,p)}catch(e){}};"
+           "if(/(^|\\.)achedbody\\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;"
+           f"g.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(g);"
+           f"gtag('js',new Date());gtag('config','{GA_ID}')}}</script>")
+
+
 def head_common(prefix="/"):
     """Favicons, theme colour and fonts. prefix is '' for the homepage (relative paths), '/' elsewhere."""
-    return (THEME_HEAD + '\n' + f'<meta name="theme-color" content="#1F3A33">\n'
+    return (THEME_HEAD + '\n' + GA_HEAD + '\n' + f'<meta name="theme-color" content="#1F3A33">\n'
             f'<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">\n'
             f'<link rel="icon" href="{prefix}favicon-32.png" sizes="32x32" type="image/png">\n'
             f'<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">\n'
@@ -238,14 +248,22 @@ def check(out, name):
 
 
 def write(rel_path, out):
+    """Write a generated file. When a page's HTML actually changes, its sitemap.xml lastmod becomes today."""
     p = os.path.join(ROOT, rel_path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
+    if old == out:
+        return False
     with open(p, "w", encoding="utf-8") as f:
         f.write(out)
+    if rel_path.endswith("index.html"):
+        d = os.path.dirname(rel_path)
+        touch_sitemap([B + (d + "/" if d else "")])
+    return True
 
 
 def touch_sitemap(locs):
-    """Set lastmod to today for these absolute URLs."""
+    """Set lastmod to today for these absolute URLs (write() calls this for pages whose HTML changed)."""
     sm = os.path.join(ROOT, "sitemap.xml")
     with open(sm, encoding="utf-8") as f:
         xml = f.read()

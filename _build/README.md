@@ -36,7 +36,7 @@ Add an object to `body-areas.json` with an `id`, `label`, `x`/`y` (in the 360×4
 - `series.photo`: swap the series photo by replacing `assets/home/nick-still.jpg` (keep 4:3).
 
 ## Analytics
-`ab-home.js` sends `pain_search {query, matched_area}` and `pain_spot {area}` to GA4, Plausible or Cloudflare Zaraz if one is installed. Nothing is installed yet.
+Google Analytics 4 (`G-N31V4D8FBY`, set as `GA_ID` in `ab_site.py`) is on every page through `head_common()`. It loads only on achedbody.com, so Cloudflare previews and local tests don't send data. Pages send events with `window.abTrack(name, params)`: the homepage `pain_search {query, matched_area}` and `pain_spot {area}`; the tools `tool_use`, `tool_copy`, `tools_search` and `tools_filter`.
 
 ## Body guide pages
 All nine "Fix your…" pages come from one template (`guide.template.html` + `ab-guide.css`) and one data file, `body-guides.json`.
@@ -52,7 +52,7 @@ Shared header, footer and body figure live in `ab_site.py`, so the homepage and 
 - `old-pages/` holds the previous guide pages and `/body-guides/` for a quick restore.
 
 ## Tools pages (`/tools/`)
-`/tools/`, `/tools/pace-calculator/` and `/tools/treadmill-incline-calculator/` are generated. Edit the files here and rebuild:
+`/tools/` and the five live tools (pace calculator, treadmill incline calculator, race time predictor, heart rate zone calculator, split planner) are generated. Edit the files here and rebuild:
 
 ```bash
 python3 _build/build_tools.py            # rebuild /tools/ and every live tool page
@@ -62,22 +62,19 @@ python3 _build/build_tools.py --images   # also re-render the share images in as
 | File | What it controls |
 |---|---|
 | `tools-reference/*.html` | The tested tool files from the handoff. Each page's `<main>` and tool script are copied from here unchanged |
-| `tools-reference/TOOLS_HANDOFF.md`, `BRAND_GUIDE.md` | The spec and brand guide v1.1 |
-| `tools.json` | Index cards (name, text, icon, categories, keywords), which tools are live, page titles/descriptions, `gaId` |
-| `ab-tools-shell.css` | Header/footer/toggle styles for the tools pages (merged into `assets/css/ab-tools.css`) |
+| `tools-reference/shelved/` | Tools Nick shelved (the training pace calculator, 2026-12-03). Not built, listed or linked |
+| `tools-reference/TOOLS_HANDOFF.md`, `BRAND_GUIDE.md` | The spec (2026-12-03 update) and brand guide v1.1 |
+| `tools.json` | Index cards (name, text, icon, categories, keywords), which tools are live, page titles/descriptions |
+| `build_tools.py` → `COPY_FIXES` | Small copy corrections on top of the reference files (never the math), e.g. "Predicted 10K" |
+| `../assets/js/tools/core.js` | Generated: the helpers the predictor, heart rate and split planner share (`window.abCore`) |
+| `ab-tools-shell.css` | Header/footer styles for the tools pages (merged into `assets/css/ab-tools.css`) |
 | `../assets/js/ab-tools-index.js` | Search and category filter on `/tools/` (cards are in the HTML, so it works without JS) |
 | `qa/test-tools.js` | Playwright acceptance tests from the handoff (5.4) plus widths, themes, console and no-JS checks |
 | `qa/brand-check.js` | Checks the rendered pages against the brand guide: palette, fonts, contrast, Ember use |
 
-- **Dark mode** exists only on the tools pages for now (toggle in the header, saved as `ab-theme`). Other pages ignore it until they're rebuilt.
 - **Links to tools that aren't live** are written as plain text automatically, so nothing 404s.
-- **Ship a phase 2 tool:** set `"live": true` in `tools.json` and add `title`, `desc` and `ogLabel` to its `page`, run the build with `--images`, add its URL to `sitemap.xml`, flip the homepage toolkit card, then run the tests:
-  ```bash
-  npx wrangler dev --port 8787          # serve the site like Cloudflare does
-  node _build/qa/test-tools.js http://127.0.0.1:8787
-  node _build/qa/brand-check.js http://127.0.0.1:8787
-  ```
-- **Analytics:** set `gaId` in `tools.json` to the GA4 measurement ID and rebuild. The pages already send `tool_use`, `tool_copy`, `tools_search` and `tools_filter` events through `window.abTrack` (GA4, Zaraz or Plausible, whichever is installed).
+- **Put a coming-soon tool live:** add its reference file, set `"live": true` in `tools.json` with `title`, `desc` and `ogLabel` under `page`, add its analytics hook to `TRACK_JS` in `build_tools.py`, run the build with `--images`, add its URL to `sitemap.xml`, add it to the homepage toolkit (`tools` and `toolkitOrder` in `home.json`), add its test cases to `qa/test-tools.js`, then run the site check.
+- **Analytics:** each tool sends `tool_use` (debounced, once a result is valid) and `tool_copy`; `/tools/` sends `tools_search` and `tools_filter`. See Analytics above.
 
 ## Site-wide pages and fixes
 ```bash
@@ -90,9 +87,24 @@ python3 _build/build_redirects.py    # rewrite _redirects (301s for trailing sla
 - **Dark mode switch:** the sun/moon switch sits left of the logo on every page (`TOGGLE`, `TOGGLE_JS` and `THEME_HEAD` in `ab_site.py`; styles in `ab-theme.css`). Dark colors: tools in their own CSS, homepage and guides in `ab-dark.css`, older articles in `apply_site_shell.py` (`ab-site.css`). A new page style needs dark colors before it ships.
 - **`sitemap.xml`** is the list search engines read (linked from `robots.txt`). Add new pages there; `/sitemap/` and `_redirects` are built from it and from the page folders.
 - **Renamed a page?** Add the old → new URL to `MOVED` in `build_redirects.py` and rebuild `_redirects`.
-- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `build_redirects.py`.
+- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `apply_meta.py`, `build_redirects.py`. The site check below runs them all.
 
 ## Deploys and previews
 
 - **Production:** Cloudflare Workers Builds deploys the `main` branch (`wrangler.jsonc`; `.assetsignore` keeps `_build/` and `.github/` off the site).
 - **Previews:** every push to another branch gets a preview build (`npx wrangler preview`). The link shows in the Worker's **Previews** tab in Cloudflare, and on the pull request when there is one. Check a preview before merging to `main`.
+
+## Site check (run before every push)
+
+```bash
+python3 _build/qa/site_check.py                  # build, audit, LibreCrawl crawl, browser tests
+python3 _build/qa/site_check.py --skip-browser   # quicker while iterating
+```
+
+1. Rebuilds every page in release order.
+2. Audits every page's HTML: title, description, canonical, Open Graph, JSON-LD, H1, `lang`, image alt, `sitemap.xml` against the page folders, internal links (missing pages, links that hit a redirect, links to tools that aren't live), the shared header and footer.
+3. Serves the site with `wrangler dev` (the same files and `_redirects` Cloudflare serves) and checks every sitemap URL returns 200 and its slashless version 301s to it.
+4. Crawls it with LibreCrawl (installed into `_build/.cache/` on first run): any internal link or page that isn't 200, links to redirects, orphan pages, and LibreCrawl's SEO checks.
+5. Runs `qa/test-tools.js`.
+
+It passes on **0 errors and 0 new warnings**. `qa/seo-baseline.json` holds the known warnings on older pages (long WordPress titles, two H1s, no structured data); new or changed pages must be clean. After fixing some of those, run with `--update-baseline` so the list shrinks. The full report is `qa/reports/site-check.md` (not committed). External links and images can't all be checked from the build sandbox, so the report says so; spot-check them on the Cloudflare preview.

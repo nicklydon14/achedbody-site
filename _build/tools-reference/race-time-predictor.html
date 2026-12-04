@@ -139,6 +139,10 @@ select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 .opt{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
 .opt summary{font-weight:500;color:var(--head);cursor:pointer;min-height:32px}
 
+.big.rng{font-size:clamp(32px,4.4vw,58px);white-space:normal}
+.notes p{margin:8px 0 0;font-size:13px;color:var(--sage);line-height:1.5}
+#course{margin-top:4px}
+
 </style>
 <script>try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
@@ -149,17 +153,34 @@ select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
   <p class="lede">Enter a recent race and get predicted times for every distance from three models side by side, plus a reality check on whether your training supports the marathon number.</p>
   <div class="grid">
     <section class="card" aria-label="Inputs">
+      <div class="row"><span class="mini">Units</span><div class="units" role="group" aria-label="Units"><button type="button" data-u="mi">Miles</button><button type="button" data-u="km">Km</button></div></div>
       <div class="field"><label for="d1">Recent race distance</label><select id="d1"></select></div>
       <div class="field"><label for="t1">Finish time</label><div class="inp"><input id="t1" inputmode="numeric" autocomplete="off" placeholder="h:mm:ss"><em>h:mm:ss</em></div></div>
+      <details class="opt" id="hills1" style="margin-bottom:16px"><summary>Was this race hilly or at altitude?</summary>
+        <div class="two" style="margin-top:12px">
+          <div class="field"><label for="gain1">Total climb</label><div class="inp"><input id="gain1" inputmode="numeric" autocomplete="off"><em class="u-el">ft</em></div></div>
+          <div class="field"><label for="loss1">Total descent</label><div class="inp"><input id="loss1" inputmode="numeric" autocomplete="off"><em class="u-el">ft</em></div></div>
+        </div>
+        <div class="field"><label for="alt1">Altitude above sea level</label><div class="inp"><input id="alt1" inputmode="numeric" autocomplete="off"><em class="u-el">ft</em></div></div>
+        <p class="hint">Turns your result into its flat, sea-level equivalent before predicting. Leave blank for a flat race at sea level. Denver is about 5,280 ft.</p>
+      </details>
       <div class="field"><label for="target">Predict for</label><select id="target"></select></div>
-      <div class="row"><span class="mini">Units</span><div class="units" role="group" aria-label="Units"><button type="button" data-u="mi">Miles</button><button type="button" data-u="km">Km</button></div></div>
+      <details class="opt" id="hills" style="margin-bottom:16px"><summary>Is your target race hilly or at altitude?</summary>
+        <div class="two" style="margin-top:12px">
+          <div class="field"><label for="gain">Total climb</label><div class="inp"><input id="gain" inputmode="numeric" autocomplete="off"><em class="u-el">ft</em></div></div>
+          <div class="field"><label for="loss">Total descent</label><div class="inp"><input id="loss" inputmode="numeric" autocomplete="off"><em class="u-el">ft</em></div></div>
+        </div>
+        <div class="field"><label for="alt2">Altitude above sea level</label><div class="inp"><input id="alt2" inputmode="numeric" autocomplete="off"><em class="u-el">ft</em></div></div>
+        <p class="hint">Race websites usually list elevation gain and loss. Leave blank for a flat race at sea level.</p>
+      </details>
       <div class="field"><label for="vol">Typical weekly volume (optional)</label><div class="inp"><input id="vol" inputmode="decimal" autocomplete="off"><em class="u-vol">mi / week</em></div><p class="hint">Average over the last 2–3 months. Powers the mileage-adjusted marathon model.</p></div>
+      <div class="field"><label for="xt">Other cardio per week (optional)</label><div class="inp"><input id="xt" inputmode="decimal" autocomplete="off"><em>hours</em></div><p class="hint">Cycling, swimming, rowing and so on. Changes the marathon estimate into a range.</p></div>
       <details class="opt"><summary>Add a second race for a personal fatigue curve</summary>
         <div class="two" style="margin-top:12px">
           <div class="field"><label for="d2">Distance</label><select id="d2"></select></div>
           <div class="field"><label for="t2">Time</label><div class="inp"><input id="t2" inputmode="numeric" autocomplete="off" placeholder="h:mm:ss"></div></div>
         </div>
-        <p class="hint">Two races at different distances show how much you personally slow down as the distance grows.</p>
+        <p class="hint">Two races at different distances show how much you personally slow down as the distance grows. Use a flat race here.</p>
       </details>
       <p class="err" id="err" role="status"></p>
     </section>
@@ -168,14 +189,15 @@ select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
       <div class="big" id="rbig">–</div>
       <p class="k" id="rsub"></p>
       <div class="models" id="models"></div>
-      <p class="k2" id="vnote"></p>
+      <p class="k" id="course"></p>
+      <div class="notes" id="vnote"></div>
       <div class="acts"><button type="button" class="btn" id="copy">Copy predictions</button></div>
     </section>
   </div>
 
   <section class="card" style="margin-top:20px">
-    <h2>Every distance</h2>
-    <div class="scroll"><table class="tbl"><thead><tr><th>Distance</th><th>Riegel</th><th>Daniels VDOT</th><th id="th-p">Personal curve</th><th>Pace (VDOT)</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <h2>Every distance on a flat course at sea level</h2>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Distance</th><th>Riegel</th><th>Daniels VDOT</th><th id="th-p">Personal curve</th><th>VDOT pace</th></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>
 
   <aside class="fix">
@@ -193,7 +215,7 @@ select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
     <p>Peter Riegel, an engineer, published his formula in 1977 from world-record performances across running, swimming and cycling: <em>T2 = T1 × (D2 ÷ D1)<sup>1.06</sup></em>. Each doubling of distance adds a bit over 4% to your pace. It works well from the mile to the half marathon. For recreational runners it's usually too optimistic for the marathon.</p>
 
     <h3>Daniels VDOT</h3>
-    <p>Jack Daniels and Jimmy Gilbert built two equations in 1979. One gives the oxygen cost of running at a given speed. The other gives the share of your aerobic capacity you can hold for a given race duration. Together they turn any race into a single fitness score, VDOT, and that score into an equivalent time at every other distance. It's the basis of Daniels' Running Formula and of the <a href="https://achedbody.com/tools/training-pace-calculator/">training pace calculator</a>.</p>
+    <p>Jack Daniels and Jimmy Gilbert built two equations in 1979. One gives the oxygen cost of running at a given speed. The other gives the share of your aerobic capacity you can hold for a given race duration. Together they turn any race into a single fitness score, VDOT, and that score into an equivalent time at every other distance. It's the basis of Daniels' Running Formula.</p>
 
     <h3>Mileage-adjusted marathon model</h3>
     <p>In 2016 Andrew Vickers and Emily Vertosick studied about 2,300 race results from recreational runners. Riegel worked well up to the half marathon. For the marathon it was too fast by 10 minutes or more for half the runners. Their model starts from a Riegel prediction with a slightly steeper exponent (1.07) and corrects it using typical weekly mileage. Low-mileage runners get pulled toward a slower finish; high-mileage runners get pulled back toward the race-based prediction.</p>
@@ -201,6 +223,30 @@ select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 
     <h3>Your personal fatigue curve</h3>
     <p>Add a second race and the calculator works out your own exponent instead of the textbook 1.06. Speed-type runners usually come out above 1.06, so they slow more as distance grows. Endurance types come out below it. If you're above about 1.10, the long run and marathon-pace work in your plan matter more than more speedwork.</p>
+
+    <h2>Hilly courses</h2>
+    <p>Every prediction above assumes a flat course. Add the course's total climb and descent, and the calculator adjusts the time for your target race.</p>
+    <p>Climbing costs more than descending gives back. A loop course with as much down as up is still slower than a flat one.</p>
+    <p>The calculator turns each foot of climb into extra flat distance and each foot of descent into a smaller credit, then scales that to your pace. A slower runner spends longer on every hill, so they lose more time to it. Two approaches set the range:</p>
+    <ul>
+      <li><strong>Fast end:</strong> coach John Kellogg's race analysis, where 10 feet of climb costs an elite marathoner about 2.4 seconds and 10 feet of descent gives back about 1.8.</li>
+      <li><strong>Slow end:</strong> the energy cost of uphill running measured by Minetti and colleagues (2002), with descents giving back only half, the common rule coaches use on road courses.</li>
+    </ul>
+    <p>The headline time is the middle of the two.</p>
+    <p>The same math works in reverse for your recent race. If it was hilly, add its climb and descent, and the calculator converts your result into its flat-course equivalent before making any prediction. A 1:30 half with 1,000 feet of climbing is worth more than a flat 1:30.</p>
+    <p>Note: neither approach counts the damage long descents do to your quads. That shows up in the last 10K of courses like Boston as slower miles, even when the numbers say you should be faster. The calculator warns you when a course has a lot of downhill.</p>
+    <p>For trail races with very steep climbs, road-based estimates don't hold up, so the course adjustment switches off.</p>
+
+    <h2>Racing at altitude</h2>
+    <p>Thinner air means less oxygen, and distance races get slower. The biggest real-world look at this, Guttormsen and Guttormsen's analysis of more than 900,000 NCAA track performances, found races of 3,000 meters and longer were about 2.7% slower for every 1,000 meters (3,281 feet) of altitude. That's the calculator's middle estimate.</p>
+    <p>It works both ways. Add the altitude of your recent race and the calculator converts it to a sea-level equivalent. Add the altitude of your target race and it adds the slowdown back. Someone who races in Denver and then heads to a sea-level marathon gets a faster prediction, and someone flying up from the coast to race at altitude gets a slower one.</p>
+    <p>People vary a lot here. Lab studies show aerobic capacity dropping by about 6% per 1,000 meters in trained athletes, with a big spread between individuals. Living at altitude also helps, though it never fully closes the gap. So the calculator shows a range (2.0% to 3.5% per 1,000 meters). If you live at the altitude of the race, expect the smaller end. If you arrive from sea level a day or two before, expect the bigger end.</p>
+
+    <h2>Cross-training</h2>
+    <p>Cycling, swimming and other cardio build your aerobic engine, and that's already in your race time. So for 5K to half marathon predictions, cross-training changes nothing.</p>
+    <p>The marathon is different. The mileage-adjusted model only counts running miles, because a big part of marathon success is whether your legs can take 26.2 miles of pounding. Cycling and swimming build fitness, but they don't toughen up your tendons and muscles for running the way running does.</p>
+    <p>So when you add cross-training hours, the marathon estimate becomes a range. The fast end assumes your fitness carries you. The slow end assumes your running legs are the limit. Where you land depends on how well your legs hold up, which is why long runs matter even in a triathlon block.</p>
+    <p>Strength training doesn't get its own input. It improves running economy, and that's already reflected in your race time.</p>
 
     <h2>How to use the prediction</h2>
     <ul>
@@ -214,12 +260,20 @@ select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
     <details><summary>How accurate are race time predictors?</summary><p>From 5K to the half marathon, Riegel and VDOT predictions tend to land close to real results. The marathon is the outlier because it adds fueling, heat and leg durability, and none of those show up in a shorter race. That's why the mileage model exists.</p></details>
     <details><summary>Why is my marathon prediction slower with the mileage model?</summary><p>Because holding half-marathon fitness for twice the distance takes training volume, and in Vickers and Vertosick's data, runners with lower mileage slowed down more.</p></details>
     <details><summary>What half marathon time do I need for a sub-3 marathon?</summary><p>Riegel and VDOT both say about 1:26:20. The mileage-adjusted model is much stricter: about 1:21 at 50 miles a week, 1:24:30 at 70, and only around 80 miles a week does it match the 1:26 figure. That model was built mostly on runners doing 20–40 miles a week, so treat its sub-3 numbers as a warning rather than an exact target. The message is still clear, though: a 1:26 half on low mileage doesn't guarantee a sub-3.</p></details>
+    <details><summary>Can I use this for Boston or another hilly marathon?</summary><p>Yes. Add the course's elevation gain and loss from the race website. Boston has more descent than climb, so the numbers come out close to flat. Its early downhills tire your quads for the hills after mile 16, though, so plan to run a bit slower than the estimate.</p></details>
+    <details><summary>I'm a triathlete with low run mileage. Which number should I trust?</summary><p>Look at both ends of the range. If your long runs have been going well and your legs feel strong late in them, you can aim nearer the faster end. If your long runs have been short or your legs fade, pace for the slower end and pick it up after 20 miles if you can.</p></details>
+    <details><summary>I train in Colorado. How much faster will I be at a sea-level race?</summary><p>Open "Was this race hilly or at altitude?" and add your recent race's altitude, then leave the target race's altitude blank for sea level. A race in Denver (about 5,280 ft) converts to roughly 3–6% faster at sea level, depending on where you fall in the range. Since you live up high, you'll usually be nearer the smaller end, because you're already partly adapted.</p></details>
     <details><summary>Should I use VDOT or Riegel?</summary><p>They agree closely from 5K to the half. VDOT is built on physiology and gives the same answer whichever race you use as the anchor. Riegel is simpler and easy to tune with your own exponent. For the marathon, add the mileage model to both.</p></details>
 
     <h2>Sources</h2>
     <ol class="sources">
       <li>Riegel PS. Athletic records and human endurance. American Scientist. 1981;69(3):285–290.</li>
       <li>Daniels J, Gilbert J. Oxygen Power: Performance Tables for Distance Runners. 1979.</li>
+      <li>Minetti AE, Moia C, Roi GS, Susta D, Ferretti G. Energy cost of walking and running at extreme uphill and downhill slopes. J Appl Physiol. 2002;93:1039–1046.</li>
+      <li>Kellogg J. Hill effects on marathon pacing, as reported by LetsRun.com (2020 US Olympic Marathon Trials analysis).</li>
+      <li>Guttormsen A, Guttormsen S. Analysis of altitude effects on NCAA indoor track performances, as reported by Outside (2026).</li>
+      <li>Wehrlin JP, Hallén J. Linear decrease in VO2max and performance with increasing altitude in endurance athletes. Eur J Appl Physiol. 2006;96(4):404–412.</li>
+      <li>Tanaka H. Effects of cross-training: transfer of training effects on VO2max between cycling, running and swimming. Sports Med. 1994;18(5):330–339.</li>
       <li>Vickers AJ, Vertosick EA. An empirical study of race times in recreational endurance runners. BMC Sports Sci Med Rehabil. 2016;8:26.</li>
     </ol>
   </article>
@@ -256,27 +310,43 @@ async function copyText(t, btn) { const old = btn.textContent;
 const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (x) { return null; } };
 
 let U = 'mi', last = null;
+// exact meters behind the rounded elevation fields, so switching units never shifts the result
+const elEx = {};
+const volMi = () => elEx.vol && elEx.vol.v === $('vol').value ? elEx.vol.m : (U === 'mi' ? parseFloat($('vol').value) : parseFloat($('vol').value) / KM);
+const elM = f => elEx[f] && elEx[f].v === $(f).value ? elEx[f].m : (U === 'mi' ? (parseFloat($(f).value) || 0) * 0.3048 : (parseFloat($(f).value) || 0));
 const opts = (sel, d) => $(sel).innerHTML = DIST.map(([l, m]) => `<option value="${m}" ${m === d ? 'selected' : ''}>${l}</option>`).join('');
 opts('d1', 21097.5); opts('target', 42195); opts('d2', 10000);
 const name = m => (DIST.find(d => d[1] === m) || [])[0];
 const paceStr = (sec, m) => fmt(sec / (m / (U === 'mi' ? 1609.344 : 1000))) + '/' + U;
 
 function setUnits(u) {
-  if (u !== U) { const v = parseFloat($('vol').value); if (v > 0) $('vol').value = Math.round(u === 'km' ? v*KM : v/KM); U = u; }
+  if (u !== U) { const mi = volMi(); if (mi > 0) { $('vol').value = Math.round(u === 'km' ? mi*KM : mi); elEx.vol = { v: $('vol').value, m: mi }; }
+    for (const f of ['gain', 'loss', 'gain1', 'loss1', 'alt1', 'alt2']) { const m = elM(f); if (m > 0) { $(f).value = Math.round(u === 'km' ? m : m/0.3048); elEx[f] = { v: $(f).value, m }; } }
+    U = u; }
   document.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === U));
   document.querySelector('.u-vol').textContent = (U === 'mi' ? 'mi' : 'km') + ' / week';
+  document.querySelectorAll('.u-el').forEach(e => e.textContent = U === 'mi' ? 'ft' : 'm');
   calc();
 }
+// Course factor: equivalent flat distance ÷ real distance, middle of the two hill models (see notes in calc).
+const hillF = (D, G, L) => (((D + 4.26*G - 3.19*L) / D) + ((D + 5.91*G - 2.96*L) / D)) / 2;
 function calc() {
-  const d1 = +$('d1').value, t1 = parseT($('t1').value), tg = +$('target').value;
+  const d1 = +$('d1').value, tg = +$('target').value; let t1 = parseT($('t1').value);
   const d2 = +$('d2').value, t2 = parseT($('t2').value), vol = parseFloat($('vol').value);
   if (!(t1 > 0)) { $('err').textContent = 'Enter your finish time.'; last = null; $('rbig').textContent = '–'; $('models').innerHTML = ''; return; }
-  const V = vdot(d1, t1);
+  const G1 = elM('gain1'), L1 = elM('loss1'), steep1 = Math.max(G1, L1) > d1 * 0.08;
+  const f1 = (G1 > 0 || L1 > 0) && !steep1 ? hillF(d1, G1, L1) : 1;
+  const t1r = t1; t1 = t1 / f1;                       // flat-course equivalent of the recent race
+  // Altitude: ~2.7% slower per 1,000 m (Guttormsen NCAA analysis); range 2.0–3.5% for individual variation.
+  const A = [0.020, 0.027, 0.035], h1 = elM('alt1') / 1000, h2 = elM('alt2') / 1000, atAlt = h1 > 0 || h2 > 0;
+  const aR = p => (1 + p*h2) / (1 + p*h1);            // altitude ratio: target race vs recent race
+  const t1s = t1 / (1 + A[1]*h1);                     // sea-level, flat-course equivalent (VDOT and table)
+  const V = vdot(d1, t1s), Vr = vdot(d1, t1);         // Vr: fitness as raced, used for the target prediction
   if (!(V > 15 && V < 90)) { $('err').textContent = 'That time looks off for this distance. Check the format (h:mm:ss).'; return; }
   $('err').textContent = '';
   let k = null;
   if (t2 > 0 && d2 !== d1) { k = Math.log(t2/t1) / Math.log(d2/d1); if (!(k > 0.95 && k < 1.3)) k = null; }
-  const miles = vol > 0 ? (U === 'mi' ? vol : vol / KM) : null;
+  const miles = vol > 0 ? volMi() : null;
   // Vickers & Vertosick 2016, model 1: anchor on the longest non-marathon race
   let vick = null;
   if (miles && tg === 42195) {
@@ -284,31 +354,61 @@ function calc() {
     const [dl, tl] = races.filter(r => r[0] < 42195).sort((a, b) => b[0] - a[0])[0] || [];
     if (dl) { const vR = 42195 / riegel(tl, dl, 42195, 1.07); const v = 0.16018617 + 0.83076202*vR + 0.06423826*(miles/10); vick = 42195 / v; }
   }
-  const out = { riegel: riegel(t1, d1, tg), vdot: timeFor(tg, V) };
+  const out = { riegel: riegel(t1, d1, tg), vdot: timeFor(tg, Vr) };
   if (k) out.personal = riegel(t1, d1, tg, k);
   if (vick) out.vick = vick;
-  const best = vick || out.vdot;
-  last = { out, tg, best, V };
-  $('rk').textContent = `Predicted ${name(tg).toLowerCase()} from your ${fmt(t1, t1 >= 3600)} ${name(d1).toLowerCase()}`;
-  $('rbig').textContent = fmt(best, best >= 3600);
-  $('rsub').textContent = `${paceStr(best, tg)} · VDOT ${V.toFixed(1)}` + (vick ? ' · mileage-adjusted' : '');
+  // Course hills: equivalent flat distance = D + a·climb − b·descent (meters).
+  // Fast end: Kellogg's field numbers (10 ft up costs 2.4 s, 10 ft down saves 1.8 s at elite pace → a 4.26, b 3.19).
+  // Slow end: Minetti 2002 climb cost at ~4% (a 5.91), with descents giving back half (common field rule) → b 2.96.
+  const G = elM('gain'), Ls = elM('loss'), hilly = G > 0 || Ls > 0;
+  const fF = (tg + 4.26*G - 3.19*Ls) / tg, fS = (tg + 5.91*G - 2.96*Ls) / tg, fM = (fF + fS) / 2;
+  const steep = Math.max(G, Ls) > tg * 0.08;
+  const cf = (hilly && !steep ? fM : 1) * aR(A[1]);
+  const xt = parseFloat($('xt').value) || 0;
+  const range = xt > 0 && vick && tg === 42195 && Math.abs(vick - out.vdot) > 30;
+  const best = (vick || out.vdot) * cf;
+  const lo = Math.min(vick || 0, out.vdot) * cf, hi = Math.max(vick || 0, out.vdot) * cf;
+  last = { out, tg, best, V, cf, range, lo, hi };
+  $('rk').textContent = `Predicted ${name(tg).toLowerCase()}${hilly && !steep ? ' on this course' : ''}${h2 > 0 ? ' at altitude' : ''}, from your ${fmt(t1r, t1r >= 3600)} ${name(d1).toLowerCase()}` + (f1 !== 1 || h1 > 0 ? ` (${fmt(t1s, t1s >= 3600)} on a flat course at sea level)` : '');
+  $('rbig').classList.toggle('rng', range);
+  $('rbig').textContent = range ? `${fmt(lo, true)}–${fmt(hi, true)}` : fmt(best, best >= 3600);
+  $('rsub').textContent = range ? `${paceStr(lo, tg)} to ${paceStr(hi, tg)} · VDOT ${V.toFixed(1)}`
+    : `${paceStr(best, tg)} · VDOT ${V.toFixed(1)}` + (vick ? ' · mileage-adjusted' : '');
   const L = [['riegel', 'Riegel 1.06'], ['vdot', 'Daniels VDOT'], ['personal', `Your curve (${k ? k.toFixed(3) : ''})`], ['vick', 'Mileage-adjusted']];
-  $('models').innerHTML = L.filter(([x]) => out[x]).map(([x, l]) =>
-    `<div class="${out[x] === best ? 'best' : ''}"><b>${fmt(out[x], out[x] >= 3600)}</b><span>${l}</span></div>`).join('');
-  $('vnote').textContent = tg === 42195 && !vick ? 'Add your weekly volume for the mileage-adjusted marathon model, usually the most realistic for recreational runners.'
-    : vick && vick - out.riegel > 300 ? `Your volume suggests the marathon will be about ${Math.round((vick - out.riegel)/60)} minutes slower than the pure race-based prediction.` : '';
+  const hl = range ? null : (vick ? 'vick' : 'vdot');
+  $('models').innerHTML = L.filter(([x]) => out[x]).map(([x, l]) => { const v = out[x] * cf;
+    return `<div class="${x === hl || (range && (x === 'vick' || x === 'vdot')) ? 'best' : ''}"><b>${fmt(v, v >= 3600)}</b><span>${l}</span></div>`; }).join('');
+  const sgn = d => Math.abs(d) < 0.5 ? '±0:00' : (d >= 0 ? '+' : '−') + fmt(Math.abs(d));
+  const base = vick || out.vdot;                       // flat-course prediction, altitude ignored
+  const noAlt = base;
+  const fM0 = hilly && !steep ? fM : 1;
+  const altTxt = atAlt && Math.abs(h1 - h2) < 0.01 ? ' · Altitude effect: none, both races are at the same altitude' : atAlt ? ` · Altitude effect: ${sgn(noAlt*fM0*(aR(A[1]) - 1))} (likely ${sgn(noAlt*fM0*(aR(A[0]) - 1))} to ${sgn(noAlt*fM0*(aR(A[2]) - 1))})` : '';
+  $('course').textContent = (steep ? '' : hilly ? `Course effect: ${sgn(base*(fM - 1))} vs a flat course (likely ${sgn(base*(fF - 1))} to ${sgn(base*(fS - 1))})` : '') + altTxt;
+  if ($('course').textContent.startsWith(' · ')) $('course').textContent = $('course').textContent.slice(3);
+  const notes = [];
+  if (steep1) notes.push('Your recent race had trail-level climbing, so it isn\'t adjusted. Road-based hill estimates don\'t hold up there, and predictions from a trail race are rough at best.');
+  if (steep) notes.push('That much climbing or descent is trail-race territory. Road-based hill estimates don\'t hold up there, so the course adjustment is switched off.');
+  if (hilly && !steep && Ls >= 300) notes.push('Long descents beat up the quads, and that shows up late in the race. These numbers don\'t include it, so expect to be slower than this.');
+  if (atAlt) notes.push('Altitude affects people very differently. If you live at the altitude of a race, expect the smaller end of the altitude effect; if you arrive from sea level shortly before, expect the bigger end.');
+  if (range) notes.push('Your cross-training builds aerobic fitness, which moves you toward the faster time. It does less for leg durability, which is what the slower, mileage-adjusted time reflects. Where you land in this range depends on how well your legs hold up over 26.2 miles.');
+  else if (xt > 0 && tg !== 42195) notes.push('Cross-training is already reflected in your race time, so it doesn\'t change predictions up to the half marathon.');
+  else if (xt > 0 && tg === 42195 && !vick) notes.push('Add your weekly running volume to see how cross-training affects the marathon estimate.');
+  if (tg === 42195 && !vick) notes.push('Add your weekly volume for the mileage-adjusted marathon model, usually the most realistic for recreational runners.');
+  else if (vick && !range && vick - out.riegel > 300) notes.push(`Your volume suggests the marathon will be about ${Math.round((vick - out.riegel)/60)} minutes slower than the pure race-based prediction.`);
+  $('vnote').innerHTML = notes.map(n => `<p>${n}</p>`).join('');
   $('th-p').style.display = k ? '' : 'none';
-  $('tbody').innerHTML = DIST.map(([l, m]) => { const r = riegel(t1, d1, m), v = timeFor(m, V), p = k ? riegel(t1, d1, m, k) : 0;
-    return `<tr class="${m === tg ? 'key' : ''}"><td>${l}${m === d1 ? ' (your race)' : ''}</td><td>${fmt(r, r >= 3600)}</td><td>${fmt(v, v >= 3600)}</td>${k ? `<td>${fmt(p, p >= 3600)}</td>` : ''}<td>${paceStr(v, m)}</td></tr>`; }).join('')
+  $('tbody').innerHTML = DIST.map(([l, m]) => { const r = riegel(t1s, d1, m), v = timeFor(m, V), p = k ? riegel(t1s, d1, m, k) : 0;
+    return `<tr class="${m === tg ? 'key' : ''}"><td>${l}${m === d1 ? (f1 !== 1 || h1 > 0 ? ' (your race, flat sea-level equivalent)' : ' (your race)') : ''}</td><td>${fmt(r, r >= 3600)}</td><td>${fmt(v, v >= 3600)}</td>${k ? `<td>${fmt(p, p >= 3600)}</td>` : ''}<td>${paceStr(v, m)}</td></tr>`; }).join('')
     + `<tr><td colspan="${k ? 5 : 4}" class="mini" style="text-align:left">Your VDOT: ${V.toFixed(1)}</td></tr>`;
-  store('ab-pred', { d1, t: $('t1').value, tg, vol: $('vol').value, U });
+  store('ab-pred', { d1, t: $('t1').value, tg, vol: $('vol').value, xt: $('xt').value, gain: $('gain').value, loss: $('loss').value, gain1: $('gain1').value, loss1: $('loss1').value, alt1: $('alt1').value, alt2: $('alt2').value, U });
 }
 const s = store('ab-pred');
-if (s) { $('d1').value = s.d1; $('t1').value = s.t; $('target').value = s.tg; $('vol').value = s.vol || ''; U = s.U || 'mi'; } else { $('t1').value = '1:27:00'; $('vol').value = '45'; }
-['d1', 't1', 'target', 'vol', 'd2', 't2'].forEach(k => { $(k).addEventListener('input', calc); $(k).addEventListener('change', calc); });
+if (s) { $('d1').value = s.d1; $('t1').value = s.t; $('target').value = s.tg; $('vol').value = s.vol || ''; $('xt').value = s.xt || ''; $('gain').value = s.gain || ''; $('loss').value = s.loss || ''; U = s.U || 'mi'; if (s.gain || s.loss) $('hills').open = true; $('gain1').value = s.gain1 || ''; $('loss1').value = s.loss1 || ''; if (s.gain1 || s.loss1) $('hills1').open = true; $('alt1').value = s.alt1 || ''; $('alt2').value = s.alt2 || ''; if (s.alt1) $('hills1').open = true; if (s.alt2) $('hills').open = true; } else { $('t1').value = '1:27:00'; $('vol').value = '45'; }
+['d1', 't1', 'target', 'vol', 'd2', 't2', 'xt', 'gain', 'loss', 'gain1', 'loss1', 'alt1', 'alt2'].forEach(k => { $(k).addEventListener('input', calc); $(k).addEventListener('change', calc); });
 document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => setUnits(b.dataset.u)));
 $('copy').addEventListener('click', e => { if (!last) return;
-  copyText(DIST.map(([l, m]) => `${l}: ${fmt(timeFor(m, last.V), m > 21000)}`).join('\n') + `\nVDOT ${last.V.toFixed(1)} · achedbody race time predictor`, e.currentTarget); });
+  const head = last.range ? `${name(last.tg)}: ${fmt(last.lo, true)}–${fmt(last.hi, true)}` : `${name(last.tg)}${last.cf !== 1 ? ' (this course)' : ''}: ${fmt(last.best, last.best >= 3600)}`;
+  copyText(head + '\n\nFlat-course equivalents\n' + DIST.map(([l, m]) => `${l}: ${fmt(timeFor(m, last.V), m > 21000)}`).join('\n') + `\nVDOT ${last.V.toFixed(1)} · achedbody race time predictor`, e.currentTarget); });
 setUnits(U);
 
 }
