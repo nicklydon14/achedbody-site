@@ -129,12 +129,30 @@ const ok = (name, pass, info = '') => { results.push({ name, pass, info }); cons
 
   // ---------- Split planner ----------
   {
-    const { ctx, page: p } = await fresh();
+    const { ctx, page: p } = await fresh({ acceptDownloads: true });
     await p.goto(BASE + '/tools/split-planner/');
     await p.selectOption('#dist', '42.195'); await p.fill('#goal', '2:59:30'); await p.click('[data-u="mi"]'); await p.selectOption('#strat', 'neg'); await p.fill('#neg', '1');
     const big = await txt(p, '#rbig'), sub = await txt(p, '#rsub'), halves = (await txt(p, '#halves')).replace(/\s+/g, ' ');
     ok('Split planner: marathon 2:59:30, negative 1%, miles → start 6:53/mi, finish 6:49/mi; halves 1:30:12 / 1:29:18',
       big.startsWith('6:53') && sub.includes('6:49/mi') && halves.includes('1:30:12') && halves.includes('1:29:18'), `${big.replace(/\n/g, '')} | ${sub} | ${halves}`);
+
+    await p.locator('#prof').scrollIntoViewIfNeeded();
+    const bar = await p.locator('#prof i').nth(20).boundingBox();
+    await p.mouse.move(bar.x + bar.width / 2, bar.y + bar.height - 3);
+    const tip = (await txt(p, '.ptip')).replace(/\s+/g, ' ');
+    ok('Split planner: hovering the 21st bar shows mi 21, 6:49 pace, split 6:49, elapsed 2:23:57',
+      tip.includes('mi 21') && tip.includes('6:49 /mi pace') && tip.includes('Split 6:49') && tip.includes('Elapsed 2:23:57'), tip);
+    await p.mouse.move(0, 0);
+
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#csv')]);
+    const csv = require('fs').readFileSync(await dl.path(), 'utf8').trim().split(/\r\n/);
+    ok('Split planner: Download CSV → header + 27 rows, mi 21 row matches the table',
+      dl.suggestedFilename() === 'splits-marathon-2-59-30.csv' && csv[0] === 'Split,Pace,Split time,Elapsed' && csv.length === 28 && csv[21] === 'mi 21,6:49,6:49,2:23:57',
+      `${dl.suggestedFilename()} | ${csv.length} lines | ${csv[21]}`);
+
+    await p.$eval('.scroll', s => { s.scrollTop = 300; });
+    const offs = await p.$eval('.scroll', s => s.querySelector('thead th').getBoundingClientRect().top - s.getBoundingClientRect().top);
+    ok('Split planner: table header stays at the top while the table scrolls', Math.abs(offs) < 1, `offset ${offs}`);
     ok('Split planner: no console errors', !p.errors.length, p.errors.join(' | '));
     await ctx.close();
   }

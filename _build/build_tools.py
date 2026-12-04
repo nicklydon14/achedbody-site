@@ -16,7 +16,8 @@ What it does:
 - The helper block the race time predictor, heart rate zones and split planner share (time parsing and formatting,
   Daniels VDOT, Riegel, copy, localStorage) goes to assets/js/tools/core.js as window.abCore; each page loads it
   before its own script. The build stops if a reference's helper block ever differs from the others.
-- COPY_FIXES and MAIN_FIXES list the small copy and markup changes made on top of the reference files (never the math).
+- COPY_FIXES and MAIN_FIXES list the small copy and markup changes made on top of the reference files (never the math);
+  EXTRA_CSS and EXTRA_JS add page features (split planner: CSV download, sticky table header, chart hover) that only read the page.
 - Each tool's own extra CSS rules (beyond the shared tool CSS) are inlined on its page.
 
 Going live with a tool: set "live": true in tools.json and give it page title/desc/ogLabel, add it to sitemap.xml
@@ -261,10 +262,57 @@ MAIN_FIXES = {
     "split-planner": [('''    <div class="bandwrap">
       <div><h2>Splits</h2>''', '''    <div>
       <div><h2>Splits</h2>'''),
+                      # Download CSV button next to the Splits heading (Nick, 2026-12-04).
+                      ('''      <div><h2>Splits</h2><div class="scroll"''',
+                       '''      <div><div class="tblhead"><h2>Splits</h2><button type="button" class="btn" id="csv">Download CSV</button></div><div class="scroll"'''),
                       ('''      <div><h2>Pace band</h2><div class="band" id="band"></div></div>
 ''', '''      <div class="band" id="band" hidden></div>
 ''')],
 }
+# Page additions on top of the reference files (Nick, 2026-12-04): the splits table header stays put while the
+# table scrolls, a CSV download, and a hover readout on the pace chart. Like TRACK_JS, they only read the page.
+EXTRA_CSS = {"split-planner": (
+    ".tblhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}"
+    ".tblhead h2{margin:0}.tblhead .btn{color:var(--head);border-color:currentColor;padding:10px 14px;min-height:40px;font-size:14px}"
+    ".scroll thead th{position:sticky;top:0;z-index:1;background:var(--card);box-shadow:inset 0 -1px var(--line)}"
+    ".res{position:relative}.prof{cursor:crosshair}.prof i.on{background:var(--chalk)}"
+    ".ptip{position:absolute;z-index:2;pointer-events:none;background:var(--chalk);color:#1F3A33;border-radius:6px;"
+    "padding:8px 10px;font:500 13px/1.45 var(--body-f);font-variant-numeric:tabular-nums;white-space:nowrap;"
+    "box-shadow:0 4px 14px rgba(0,0,0,.25);transform:translate(-50%,-100%)}.ptip b{display:block;font-weight:600}"
+    ".ptip span{color:#5A5D62}")}
+EXTRA_JS = {"split-planner": r"""{
+const $ = id => document.getElementById(id), prof = $('prof'), res = prof.closest('.res');
+const rows = () => [...$('tbody').rows].map(r => [...r.cells].map(c => c.textContent.trim()));
+// Hover (or tap) readout on the pace chart: the matching row of the splits table.
+const tip = document.createElement('div'); tip.className = 'ptip'; tip.hidden = true; res.appendChild(tip);
+let on = null;
+const hide = () => { tip.hidden = true; if (on) on.classList.remove('on'); on = null; };
+const show = e => {
+  const bars = prof.children, data = rows(); if (!bars.length || bars.length !== data.length) return hide();
+  const b = prof.getBoundingClientRect(), i = Math.min(bars.length - 1, Math.max(0, Math.floor((e.clientX - b.left) / b.width * bars.length)));
+  const bar = bars[i], [n, pace, split, el] = data[i], unit = n.split(' ')[0];
+  if (on !== bar) { if (on) on.classList.remove('on'); bar.classList.add('on'); on = bar; }
+  tip.innerHTML = `<b>${n}</b>${pace} /${unit} pace<br><span>Split</span> ${split} · <span>Elapsed</span> ${el}`;
+  tip.hidden = false;
+  const r = res.getBoundingClientRect(), bb = bar.getBoundingClientRect(), w = tip.offsetWidth / 2;
+  tip.style.left = Math.min(r.width - w - 8, Math.max(w + 8, bb.left + bb.width / 2 - r.left)) + 'px';
+  tip.style.top = (b.top - r.top - 8) + 'px';
+};
+prof.addEventListener('pointermove', show); prof.addEventListener('pointerdown', show);
+prof.addEventListener('pointerleave', hide);
+new MutationObserver(hide).observe(prof, { childList: true });
+// Download the splits table as CSV.
+$('csv').addEventListener('click', () => {
+  const data = rows(); if (!data.length || $('err').textContent) return;
+  const head = [...document.querySelectorAll('.tbl thead th')].map(th => th.textContent.trim());
+  const q = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  const csv = [head, ...data].map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
+  const name = ('splits ' + $('dist').selectedOptions[0].text + ' ' + $('goal').value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '') + '.csv';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  if (window.abTrack) abTrack('tool_export', { tool: 'splits', format: 'csv' });
+});
+}"""}
 DROP_CSS = {"split-planner": (".bandwrap", "@media(max-width:700px){.bandwrap", ".band")}
 
 
@@ -304,11 +352,12 @@ def build_tool(t, page_css, css_ver, core_ver):
     faq = faq_ld(main)
     if faq:
         ld.append(faq)
-    css = page_css.get(t["slug"], "")
+    css = page_css.get(t["slug"], "") + EXTRA_CSS.get(t["slug"], "")
     out = (head(p["title"], p["desc"], page, og_image(t["slug"]), p["ogLabel"] + " · achedbody", css_ver, css, ld)
            + shell(main, toggle_js, crumbs)
            + (f'<script src="/assets/js/tools/core.js?v={core_ver}"></script>\n' if core else "")
            + f"<script>\n{tool_js}\n</script>\n"
+           + (f"<script>\n{EXTRA_JS[t['slug']]}\n</script>\n" if t["slug"] in EXTRA_JS else "")
            + (f"<script>\n{TRACK_JS[t['slug']]}\n</script>\n" if t["slug"] in TRACK_JS else "")
            + "</body>\n</html>\n")
     out = relative_links(out)
