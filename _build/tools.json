@@ -41,7 +41,7 @@
       "kw": "split splits planner pace band wristband negative split even progressive race day marathon",
       "icon": "<path d=\"M8 3v18M16 3v18M4 7h16M4 12h16M4 17h16\"/>",
       "page": { "ref": "split-planner.html", "title": "Split planner and pace band \u00b7 achedbody",
-        "desc": "Plan even, negative or progressive race splits for any distance and goal time, then copy a pace band for race day.",
+        "desc": "Plan even, negative or progressive race splits for any distance and goal time, with every mile or kilometer split, then copy a pace band for race day.",
         "ogLabel": "Split planner and pace band" } },
     { "slug": "mileage-ramp-checker", "name": "Mileage ramp checker", "live": false, "cats": ["body", "running"],
       "text": "Check whether your weekly mileage is climbing too fast, and which body areas to look after.",
