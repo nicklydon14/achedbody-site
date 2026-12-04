@@ -4,7 +4,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8787';
 const PALETTE = { Pine: '#1F3A33', Ember: '#E2632B', 'Ember Deep': '#2A1309', Sage: '#A8BFA3', White: '#FFFFFF', Chalk: '#F4F1EA', Asphalt: '#2B2E33',
   'Asphalt Muted': '#5A5D62', 'Ember Tint': '#F5C9B3', 'Ember Hover': '#CC5520', 'Pine Card': '#28483F', 'Pine Line': '#3D6157', 'Pine Deep': '#14271F',
   Mist: '#E6E3DB', 'Sage Light': '#B9C9BC', 'Light line': '#DCD7CB', 'Warning bg': '#FBEFE8', 'Warning bg dark': '#2A1F1A' };
-const pages = ['/tools/', '/tools/pace-calculator/', '/tools/treadmill-incline-calculator/', '/sitemap/'];
+const pages = ['/tools/', '/tools/pace-calculator/', '/tools/treadmill-incline-calculator/', '/tools/race-time-predictor/', '/tools/heart-rate-zone-calculator/', '/tools/split-planner/', '/sitemap/', '/'];
 
 (async () => {
   const browser = await chromium.launch();
@@ -40,6 +40,7 @@ const pages = ['/tools/', '/tools/pace-calculator/', '/tools/treadmill-incline-c
         fonts.add(cs.fontFamily.split(',')[0].replace(/["']/g, '').trim());
         note(cs.color, where + ' text');
         let op = 1; for (let e = el; e; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity);
+        if (op === 0) continue;  // invisible until hovered (e.g. homepage body-map tooltips)
         const fg = parse(cs.color), bg = bgOf(el), size = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 700;
         const fgb = blend([fg[0], fg[1], fg[2], fg[3] * op], bg);
         const large = size >= 24 || (bold && size >= 18.66), cr = ratio(fgb, bg), need = large ? 3 : 4.5;

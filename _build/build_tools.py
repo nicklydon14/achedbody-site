@@ -13,8 +13,13 @@ What it does:
 - /tools/ cards are written into the HTML (works without JS); assets/js/ab-tools-index.js filters them.
 - Shared CSS goes to assets/css/ab-tools.css. The pace calculator's few extra rules stay inline on its page.
 
-Going live with a phase 2 tool: set "live": true in tools.json and give it page title/desc/ogLabel,
-rebuild, add its URL to sitemap.xml, then run its test cases.
+- The helper block the race time predictor, heart rate zones and split planner share (time parsing and formatting,
+  Daniels VDOT, Riegel, copy, localStorage) goes to assets/js/tools/core.js as window.abCore; each page loads it
+  before its own script. The build stops if a reference's helper block ever differs from the others.
+- COPY_FIXES lists the small copy corrections made on top of the reference files (never the math).
+
+Going live with a tool: set "live": true in tools.json and give it page title/desc/ogLabel, add it to sitemap.xml
+and the homepage toolkit, then run the site check (python3 _build/qa/site_check.py).
 """
 import hashlib, html, json, os, re, subprocess, sys
 
@@ -164,16 +169,102 @@ const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => {
 document.querySelector('main').addEventListener('click', e => { if (e.target.closest('button')) fire(); });
 $('copy').addEventListener('click', () => abTrack('tool_copy', { tool: 'treadmill' }));
 }""",
+    "race-time-predictor": """{
+const $ = id => document.getElementById(id), num = id => parseFloat($(id).value) || 0;
+const on = s => { const b = document.querySelector(s + '[aria-pressed="true"]'); return b ? b.dataset[s.slice(6, -1)] : ''; };
+let tmr, sent = '';
+const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => {
+  if ($('err').textContent || $('rbig').textContent === '–') return;
+  const p = { tool: 'predictor', units: on('[data-u]'), from_km: +$('d1').value / 1000, target_km: +$('target').value / 1000,
+    hills: !!(num('gain') || num('loss') || num('gain1') || num('loss1')), altitude: !!(num('alt1') || num('alt2')),
+    weekly_volume: !!num('vol'), cross_training: !!num('xt'), second_race: !!$('t2').value.trim() };
+  const k = JSON.stringify(p); if (k !== sent) { sent = k; abTrack('tool_use', p); }
+}, 1500); };
+['input', 'change'].forEach(ev => document.querySelector('main').addEventListener(ev, fire));
+document.querySelector('main').addEventListener('click', e => { if (e.target.closest('button')) fire(); });
+$('copy').addEventListener('click', () => abTrack('tool_copy', { tool: 'predictor' }));
+}""",
+    "heart-rate-zone-calculator": """{
+const $ = id => document.getElementById(id);
+const on = s => { const b = document.querySelector(s + '[aria-pressed="true"]'); return b ? b.dataset[s.slice(6, -1)] : ''; };
+let tmr, sent = '';
+const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => {
+  if ($('err').textContent || $('rbig').textContent === '–') return;
+  const p = { tool: 'hr_zones', method: on('[data-m]'), measured_max: !!$('mx').value.trim() };
+  const k = JSON.stringify(p); if (k !== sent) { sent = k; abTrack('tool_use', p); }
+}, 1500); };
+['input', 'change'].forEach(ev => document.querySelector('main').addEventListener(ev, fire));
+document.querySelector('main').addEventListener('click', e => { if (e.target.closest('button')) fire(); });
+$('copy').addEventListener('click', () => abTrack('tool_copy', { tool: 'hr_zones' }));
+}""",
+    "split-planner": """{
+const $ = id => document.getElementById(id);
+const on = s => { const b = document.querySelector(s + '[aria-pressed="true"]'); return b ? b.dataset[s.slice(6, -1)] : ''; };
+let tmr, sent = '';
+const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => {
+  if ($('err').textContent || $('rbig').textContent === '–') return;
+  const d = +$('dist').value;
+  const p = { tool: 'splits', units: on('[data-u]'), distance_km: d || 'custom', strategy: $('strat').value };
+  const k = JSON.stringify(p); if (k !== sent) { sent = k; abTrack('tool_use', p); }
+}, 1500); };
+['input', 'change'].forEach(ev => document.querySelector('main').addEventListener(ev, fire));
+document.querySelector('main').addEventListener('click', e => { if (e.target.closest('button')) fire(); });
+$('copy').addEventListener('click', () => abTrack('tool_copy', { tool: 'splits' }));
+}""",
 }
+
+
+# ---- Shared helpers (assets/js/tools/core.js) ----
+
+CORE_NAMES = ["KM", "$", "parseT", "fmt", "DIST", "vo2", "pctMax", "vdot", "velAt", "timeFor", "riegel", "copyText", "store"]
+CORE_RX = re.compile(r"\{\n(const KM = 1\.609344.*?\nconst store = [^\n]*\n)", re.S)
+CORE = {}
+
+
+def use_core(tool_js):
+    """Swap a tool's inline copy of the shared helpers for a read from window.abCore. Same code, loaded once."""
+    m = CORE_RX.match(tool_js)
+    if not m:
+        return tool_js, False
+    helper = m.group(1)
+    if CORE.setdefault("helper", helper) != helper:
+        sys.exit("A reference file's shared helper block differs from the others: check before moving it into core.js")
+    return "{\nconst { " + ", ".join(CORE_NAMES) + " } = window.abCore;\n" + tool_js[m.end():], True
+
+
+def write_core():
+    if "helper" not in CORE:
+        return ""
+    out = ("/* achedbody tools: shared helpers for the race time predictor, heart rate zones and split planner.\n"
+           "   Generated by _build/build_tools.py from the reference files. Don't edit by hand. */\n"
+           "window.abCore = (() => {\n" + CORE["helper"] + "return { " + ", ".join(CORE_NAMES) + " };\n})();\n")
+    write("assets/js/tools/core.js", out)
+    return hashlib.md5(out.encode()).hexdigest()[:8]
+
+
+# Copy corrections on top of the reference files: (old, new, expected count). Never the math.
+COPY_FIXES = {
+    # "Predicted 10k" -> "Predicted 10K": lowercase only a leading capital word ("Half marathon"), not "5K"/"10K"
+    "race-time-predictor": [(".toLowerCase()}", ".replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())}", 2)],
+}
+
+
+def copy_fixes(slug, js):
+    for old, new, n in COPY_FIXES.get(slug, []):
+        if js.count(old) != n:
+            sys.exit(f"{slug}: copy fix {old!r} expected {n} times, found {js.count(old)}: check the reference file")
+        js = js.replace(old, new)
+    return js
 
 
 def og_image(name):
     return f"{B}assets/tools/og/{name}.jpg"
 
 
-def build_tool(t, page_css, css_ver):
+def build_tool(t, page_css, css_ver, core_ver):
     p = t["page"]
     _, main, toggle_js, tool_js = parts(read_ref(p["ref"]))
+    tool_js, core = use_core(copy_fixes(t["slug"], tool_js))
     main = link_live_only(main)
     page = f"{TOOLS_URL}{t['slug']}/"
     crumbs = [("Home", B), ("Tools", TOOLS_URL), (t["name"], None)]
@@ -189,6 +280,7 @@ def build_tool(t, page_css, css_ver):
     css = page_css if t["slug"] == "pace-calculator" else ""
     out = (head(p["title"], p["desc"], page, og_image(t["slug"]), p["ogLabel"] + " · achedbody", css_ver, css, ld)
            + shell(main, toggle_js, crumbs)
+           + (f'<script src="/assets/js/tools/core.js?v={core_ver}"></script>\n' if core else "")
            + f"<script>\n{tool_js}\n</script>\n"
            + (f"<script>\n{TRACK_JS[t['slug']]}\n</script>\n" if t["slug"] in TRACK_JS else "")
            + "</body>\n</html>\n")
@@ -271,7 +363,11 @@ if __name__ == "__main__":
     page_css, ver = build_css()
     for t in TOOLS:
         if t["live"]:
-            build_tool(t, page_css, ver)
+            use_core(parts(read_ref(t["page"]["ref"]))[3])
+    core_ver = write_core()
+    for t in TOOLS:
+        if t["live"]:
+            build_tool(t, page_css, ver, core_ver)
     build_index(ver)
     if "--images" in sys.argv:
         render_images()

@@ -52,7 +52,7 @@ Shared header, footer and body figure live in `ab_site.py`, so the homepage and 
 - `old-pages/` holds the previous guide pages and `/body-guides/` for a quick restore.
 
 ## Tools pages (`/tools/`)
-`/tools/`, `/tools/pace-calculator/` and `/tools/treadmill-incline-calculator/` are generated. Edit the files here and rebuild:
+`/tools/` and the five live tools (pace calculator, treadmill incline calculator, race time predictor, heart rate zone calculator, split planner) are generated. Edit the files here and rebuild:
 
 ```bash
 python3 _build/build_tools.py            # rebuild /tools/ and every live tool page
@@ -62,22 +62,19 @@ python3 _build/build_tools.py --images   # also re-render the share images in as
 | File | What it controls |
 |---|---|
 | `tools-reference/*.html` | The tested tool files from the handoff. Each page's `<main>` and tool script are copied from here unchanged |
-| `tools-reference/TOOLS_HANDOFF.md`, `BRAND_GUIDE.md` | The spec and brand guide v1.1 |
-| `tools.json` | Index cards (name, text, icon, categories, keywords), which tools are live, page titles/descriptions, `gaId` |
-| `ab-tools-shell.css` | Header/footer/toggle styles for the tools pages (merged into `assets/css/ab-tools.css`) |
+| `tools-reference/shelved/` | Tools Nick shelved (the training pace calculator, 2026-12-03). Not built, listed or linked |
+| `tools-reference/TOOLS_HANDOFF.md`, `BRAND_GUIDE.md` | The spec (2026-12-03 update) and brand guide v1.1 |
+| `tools.json` | Index cards (name, text, icon, categories, keywords), which tools are live, page titles/descriptions |
+| `build_tools.py` → `COPY_FIXES` | Small copy corrections on top of the reference files (never the math), e.g. "Predicted 10K" |
+| `../assets/js/tools/core.js` | Generated: the helpers the predictor, heart rate and split planner share (`window.abCore`) |
+| `ab-tools-shell.css` | Header/footer styles for the tools pages (merged into `assets/css/ab-tools.css`) |
 | `../assets/js/ab-tools-index.js` | Search and category filter on `/tools/` (cards are in the HTML, so it works without JS) |
 | `qa/test-tools.js` | Playwright acceptance tests from the handoff (5.4) plus widths, themes, console and no-JS checks |
 | `qa/brand-check.js` | Checks the rendered pages against the brand guide: palette, fonts, contrast, Ember use |
 
-- **Dark mode** exists only on the tools pages for now (toggle in the header, saved as `ab-theme`). Other pages ignore it until they're rebuilt.
 - **Links to tools that aren't live** are written as plain text automatically, so nothing 404s.
-- **Ship a phase 2 tool:** set `"live": true` in `tools.json` and add `title`, `desc` and `ogLabel` to its `page`, run the build with `--images`, add its URL to `sitemap.xml`, flip the homepage toolkit card, then run the tests:
-  ```bash
-  npx wrangler dev --port 8787          # serve the site like Cloudflare does
-  node _build/qa/test-tools.js http://127.0.0.1:8787
-  node _build/qa/brand-check.js http://127.0.0.1:8787
-  ```
-- **Analytics:** set `gaId` in `tools.json` to the GA4 measurement ID and rebuild. The pages already send `tool_use`, `tool_copy`, `tools_search` and `tools_filter` events through `window.abTrack` (GA4, Zaraz or Plausible, whichever is installed).
+- **Put a coming-soon tool live:** add its reference file, set `"live": true` in `tools.json` with `title`, `desc` and `ogLabel` under `page`, add its analytics hook to `TRACK_JS` in `build_tools.py`, run the build with `--images`, add its URL to `sitemap.xml`, add it to the homepage toolkit (`tools` and `toolkitOrder` in `home.json`), add its test cases to `qa/test-tools.js`, then run the site check.
+- **Analytics:** each tool sends `tool_use` (debounced, once a result is valid) and `tool_copy`; `/tools/` sends `tools_search` and `tools_filter`. See Analytics above.
 
 ## Site-wide pages and fixes
 ```bash

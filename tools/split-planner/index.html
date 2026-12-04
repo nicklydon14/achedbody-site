@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split planner and pace band · achedbody</title>
+<meta name="description" content="Plan even, negative or progressive race splits for any distance and goal time, then copy a pace band for race day.">
+<link rel="canonical" href="https://achedbody.com/tools/split-planner/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ached Body">
+<meta property="og:title" content="Split planner and pace band · achedbody">
+<meta property="og:description" content="Plan even, negative or progressive race splits for any distance and goal time, then copy a pace band for race day.">
+<meta property="og:url" content="https://achedbody.com/tools/split-planner/">
+<meta property="og:image" content="https://achedbody.com/assets/tools/og/split-planner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Split planner and pace band · achedbody">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<script>try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.abTrack=function(n,p){try{gtag('event',n,p)}catch(e){}};if(/(^|\.)achedbody\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-N31V4D8FBY';document.head.appendChild(g);gtag('js',new Date());gtag('config','G-N31V4D8FBY')}</script>
+<meta name="theme-color" content="#1F3A33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/ab-tools.css?v=f64445c5">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://achedbody.com/#org","name":"Ached Body","url":"https://achedbody.com/","logo":{"@type":"ImageObject","url":"https://achedbody.com/assets/brand/logo-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g","https://www.instagram.com/theachedbody/","https://www.facebook.com/people/The-Ached-Body/61567178751418/"]},{"@type":"WebApplication","@id":"https://achedbody.com/tools/split-planner/#app","name":"Split planner and pace band","url":"https://achedbody.com/tools/split-planner/","description":"Plan even, negative or progressive race splits for any distance and goal time, then copy a pace band for race day.","applicationCategory":"SportsApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://achedbody.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://achedbody.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://achedbody.com/tools/"},{"@type":"ListItem","position":3,"name":"Split planner and pace band"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What pace do I need for a sub-3 marathon?","acceptedAnswer":{"@type":"Answer","text":"Exactly 3:00:00 is 6:51.9 per mile, or 4:15.9 per kilometer. Run a flat 6:52/mi and you finish at 3:00:02, so you need 6:51/mi (4:15/km) or faster. Because GPS usually measures long, many runners aim for 6:45–6:48 on the watch."}},{"@type":"Question","name":"Is a negative split always better?","acceptedAnswer":{"@type":"Answer","text":"Not always. On a course with a hard second half, such as late hills or a headwind home, even effort can mean a slightly positive split on the clock. What you want to avoid is spending effort early that you can't afford."}},{"@type":"Question","name":"Why does my watch show more distance than the course?","acceptedAnswer":{"@type":"Answer","text":"Courses are measured along the shortest legal line, and almost nobody runs it perfectly. Add GPS error and watches often record 0.5–1% extra. Over a marathon, that's 0.1–0.3 miles."}}]}]}</script>
+</head>
+<body>
+<a class="ab-skip" href="#main">Skip to content</a>
+<header class="ab-header ab-dark">
+<div class="ab-wrap">
+<div class="ab-brand"><button type="button" class="ab-switch" id="ab-theme" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="knob" aria-hidden="true"></span></button><a class="ab-logo" href="/" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>
+</div>
+<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>
+<nav class="ab-nav" id="ab-nav" aria-label="Main">
+<a href="/ultimate-stretch/">How to stretch</a>
+<a href="/ultimate-guide-to-trigger-point-therapy/">How to trigger point</a>
+<div class="ab-drop"><a href="/body-guides/">Body guides</a><ul class="ab-drop-menu" aria-label="Body guides"><li><a href="/fix-your-feet/">Feet</a></li><li><a href="/fix-your-anterior-tibialis/">Shins</a></li><li><a href="/fix-your-calves/">Calves</a></li><li><a href="/fix-your-quads/">Quads</a></li><li><a href="/fix-your-hamstrings/">Hamstrings</a></li><li><a href="/fix-your-adductors/">Adductors</a></li><li><a href="/fix-your-hip-flexors/">Hip flexors</a></li><li><a href="/fix-your-glutes/">Glutes</a></li><li><a href="/fix-your-abs/">Abs</a></li><li class="ab-drop-all"><a href="/body-guides/">All body guides</a></li></ul></div>
+<a href="/tools/" aria-current="page" class="is-current">Tools</a>
+<a href="https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g/videos">Videos</a>
+<a href="/products-and-services/">Work with me</a>
+</nav>
+</div>
+</header>
+<main id="main">
+  <nav class="ab-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><span aria-current="page">Split planner and pace band</span></li></ol></nav>
+
+  <h1>Split planner and pace band</h1>
+  <p class="lede">Pick a goal time and a pacing strategy, and get every split plus a pace band to copy, print or tape to your wrist.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <div class="field"><label for="dist">Race</label><select id="dist"></select></div>
+      <div class="field" id="f-custom" hidden><label for="cust">Custom distance</label><div class="inp"><input id="cust" inputmode="decimal" autocomplete="off"><em class="u-d">mi</em></div></div>
+      <div class="field"><label for="goal">Goal time</label><div class="inp"><input id="goal" inputmode="numeric" autocomplete="off" placeholder="h:mm:ss"><em>h:mm:ss</em></div></div>
+      <div class="row"><span class="mini">Splits every</span><div class="units" role="group" aria-label="Units"><button type="button" data-u="mi">Mile</button><button type="button" data-u="km">Km</button></div></div>
+      <div class="field"><label for="strat">Strategy</label><select id="strat">
+        <option value="even">Even pace</option><option value="neg">Negative split (faster second half)</option><option value="prog">Progressive (gradually faster)</option></select></div>
+      <div class="field" id="f-neg"><label for="neg">Second half faster by</label><div class="inp"><input id="neg" inputmode="decimal" autocomplete="off"><em>%</em></div><p class="hint">1–2% is a common target for a well-paced marathon.</p></div>
+      <div class="field" id="f-prog"><label for="prog">Pace change from first to last split</label><div class="inp"><input id="prog" inputmode="numeric" autocomplete="off"><em class="u-s">sec per mi</em></div></div>
+      <p class="err" id="err" role="status"></p>
+    </section>
+    <section class="res" aria-live="polite" aria-label="Result">
+      <p class="k" id="rk">Start at</p>
+      <div class="big" id="rbig">–</div>
+      <p class="k" id="rsub"></p>
+      <div class="prof" id="prof" aria-hidden="true"></div>
+      <p class="k2">Pace per split, start to finish (taller = faster)</p>
+      <div class="halves" id="halves"></div>
+      <div class="acts"><button type="button" class="btn" id="copy">Copy pace band</button></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:20px">
+    <div class="bandwrap">
+      <div><h2>Splits</h2><div class="scroll" style="max-height:520px"><table class="tbl"><thead><tr><th>Split</th><th>Pace</th><th>Split time</th><th>Elapsed</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+      <div><h2>Pace band</h2><div class="band" id="band"></div></div>
+    </div>
+  </section>
+
+  <aside class="fix">
+    <h3>The last 10K is where pacing and your legs meet</h3>
+    <p>A well-paced race leaves enough in your calves and hamstrings to hold form late. If they cramp or lock up in the final miles of long runs, it's worth working on them before race day, not just on the pacing.</p>
+    <a class="cta" href="/fix-your-calves/">Fix tight calves</a>
+    <a class="ghost" href="/fix-your-hamstrings/">Hamstring guide</a>
+  </aside>
+
+  <article class="article">
+    <h2>How to pace a race</h2>
+    <p>Almost every distance record of the last few decades was set with even or slightly negative splits. That's no accident. Going out too fast burns stored carbohydrate early, and it raises the oxygen cost of everything after. In the marathon, the bill comes due after mile 20. Positive splitting, running the second half slower than the first, is the most common pacing mistake, and the slowdown is often far bigger than planned.</p>
+
+    <h3>Even pace</h3>
+    <p>The same pace from start to finish. It's the simplest plan to execute and close to the most efficient. On a flat course in steady conditions, it's the right default.</p>
+
+    <h3>Negative split</h3>
+    <p>Run the second half slightly faster than the first. A 2% negative split on a 3:00 marathon means a first half of about 1:30:55 and a second of about 1:29:05. That's only about 8 seconds per mile different, but it protects you against the typical early rush, and passing people late feels a lot better than being passed.</p>
+
+    <h3>Progressive</h3>
+    <p>Pace speeds up a little with every split, from controlled to fast. It's the easiest way to stop yourself banking time early, and it suits runners who need a few miles to warm into the race. Keep the total change modest: 10–20 seconds per mile across a marathon is plenty.</p>
+
+    <h2>Using a pace band</h2>
+    <p>A pace band lists the elapsed time you should see at each mile or kilometer marker. Check it against the race clock or your watch's total time, not just the lap pace. GPS distance drifts in cities and under trees, but course markers don't. If you're 20–30 seconds behind, don't try to win it back in one mile. Spread it over the next three or four.</p>
+    <p>Copy the band above into a notes app, or print it in small type and cover it with clear tape around your wrist.</p>
+
+    <h2>Adjusting for the course and conditions</h2>
+    <ul>
+      <li><strong>Hills:</strong> hold effort, not pace, on climbs, and let gravity give some time back on descents. The <a href="/tools/treadmill-incline-calculator/">treadmill incline calculator</a> shows how much effort different grades cost.</li>
+      <li><strong>Heat:</strong> expect to lose time once temperatures climb above about 60°F (15°C), more so with high humidity. Adjust your goal before the start, not at halfway.</li>
+      <li><strong>Crowded starts:</strong> the first mile is often 10–20 seconds slow. Don't sprint to recover it.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details><summary>What pace do I need for a sub-3 marathon?</summary><p>Exactly 3:00:00 is 6:51.9 per mile, or 4:15.9 per kilometer. Run a flat 6:52/mi and you finish at 3:00:02, so you need 6:51/mi (4:15/km) or faster. Because GPS usually measures long, many runners aim for 6:45–6:48 on the watch.</p></details>
+    <details><summary>Is a negative split always better?</summary><p>Not always. On a course with a hard second half, such as late hills or a headwind home, even effort can mean a slightly positive split on the clock. What you want to avoid is spending effort early that you can't afford.</p></details>
+    <details><summary>Why does my watch show more distance than the course?</summary><p>Courses are measured along the shortest legal line, and almost nobody runs it perfectly. Add GPS error and watches often record 0.5–1% extra. Over a marathon, that's 0.1–0.3 miles.</p></details>
+
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li>Abbiss CR, Laursen PB. Describing and understanding pacing strategies during athletic competition. Sports Med. 2008;38(3):239–252.</li>
+      <li>Díaz JJ, Fernández-Ozcorta EJ, Santos-Concejero J. The influence of pacing strategy on marathon world records. Eur J Sport Sci. 2018;18(6):781–786.</li>
+    </ol>
+  </article>
+
+</main>
+<footer class="ab-footer ab-dark">
+<div class="ab-wrap">
+<div class="ab-fcols">
+<div class="ab-fbrand">
+<a class="ab-logo" href="/" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>
+<p class="ab-sage-text" style="font-size:15px;max-width:300px">Find it. Fix it. Keep training.</p>
+</div>
+<nav class="ab-fcol" aria-label="Body guides">
+<p class="ab-fcol-title">Body guides</p>
+<a href="/fix-your-feet/">Feet</a>
+<a href="/fix-your-calves/">Calves</a>
+<a href="/fix-your-hamstrings/">Hamstrings</a>
+<a href="/fix-your-glutes/">Glutes</a>
+<a href="/body-guides/">All body guides</a>
+</nav>
+<nav class="ab-fcol" aria-label="achedbody">
+<p class="ab-fcol-title">achedbody</p>
+<a href="/tools/">Tools</a>
+<a href="/blog/">Blog</a>
+<a href="/products-and-services/">Work with me</a>
+<a href="/about/">About</a>
+</nav>
+<nav class="ab-fcol" aria-label="Follow">
+<p class="ab-fcol-title">Follow</p>
+<a href="https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g">YouTube</a>
+<a href="https://www.instagram.com/theachedbody/">Instagram</a>
+<a href="https://www.facebook.com/people/The-Ached-Body/61567178751418/">Facebook</a>
+</nav>
+</div>
+<p class="ab-disclaimer">achedbody content is for education, not medical advice. See a doctor for sudden, severe or worsening pain, numbness, swelling, or pain after a fall.</p>
+<p class="ab-fbottom"><a href="/sitemap/">Sitemap</a></p>
+</div>
+</footer>
+<script>(function(){var b=document.querySelector('.ab-menu-btn'),n=document.getElementById('ab-nav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
+<script>{ const r = document.documentElement, b = document.getElementById('ab-theme');
+  const sync = () => b.setAttribute('aria-checked', r.dataset.theme === 'dark');
+  b.addEventListener('click', () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('ab-theme', r.dataset.theme); } catch (e) {} sync(); });
+  sync(); }</script>
+<script src="/assets/js/tools/core.js?v=f3500bb5"></script>
+<script>
+{
+const { KM, $, parseT, fmt, DIST, vo2, pctMax, vdot, velAt, timeFor, riegel, copyText, store } = window.abCore;
+
+let U = 'mi', last = null;
+const RACES = [['5K', 5], ['10K', 10], ['Half marathon', 21.0975], ['Marathon', 42.195], ['Custom', 0]];
+$('dist').innerHTML = RACES.map(([l, k]) => `<option value="${k}" ${k === 42.195 ? 'selected' : ''}>${l}</option>`).join('');
+const toU = km => U === 'mi' ? km / KM : km;
+function setUnits(u) {
+  if (u !== U) { const c = parseFloat($('cust').value), p = parseFloat($('prog').value);
+    if (c > 0) $('cust').value = (Math.round((u === 'km' ? c*KM : c/KM)*100)/100).toString();
+    if (p > 0) $('prog').value = Math.round(u === 'km' ? p/KM : p*KM); U = u; }
+  document.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === U));
+  document.querySelector('.u-d').textContent = U; document.querySelector('.u-s').textContent = 'sec per ' + U;
+  calc();
+}
+function calc() {
+  const st = $('strat').value; $('f-neg').hidden = st !== 'neg'; $('f-prog').hidden = st !== 'prog';
+  $('f-custom').hidden = $('dist').value !== '0';
+  const km = +$('dist').value || (U === 'mi' ? parseFloat($('cust').value)*KM : parseFloat($('cust').value));
+  const T = parseT($('goal').value), D = toU(km);
+  if (!(km > 0) || !(T > 0)) { $('err').textContent = !(km > 0) ? 'Enter a distance.' : 'Enter a goal time.'; $('rbig').textContent = '–'; last = null; return; }
+  let x = st === 'neg' ? (parseFloat($('neg').value) || 0)/100 : 0, dP = st === 'prog' ? (parseFloat($('prog').value) || 0) : 0;
+  if (x < 0 || x > 0.1) { $('err').textContent = 'Keep the negative split between 0 and 10%.'; return; }
+  if (dP < 0 || dP > T/D*0.3) { $('err').textContent = 'That pace change is too large for this goal.'; return; }
+  $('err').textContent = '';
+  // pace (s per unit) as a function of distance d (units)
+  let pace;
+  if (st === 'neg') { const p1 = 2*T/(D*(2 - x)), p2 = p1*(1 - x); pace = d => d < D/2 ? p1 : p2; }
+  else if (st === 'prog') { const ps = T/D + dP/2; pace = d => ps - dP*d/D; }
+  else pace = () => T/D;
+  // exact time across [a,b]
+  const seg = (a, b) => { if (st === 'prog') { const ps = T/D + dP/2; return ps*(b - a) - dP*(b*b - a*a)/(2*D); }
+    if (st === 'neg') { const h = D/2, p1 = pace(0), p2 = pace(D); return p1*Math.max(0, Math.min(b, h) - a) + p2*Math.max(0, b - Math.max(a, h)); }
+    return (b - a)*T/D; };
+  const rows = []; let el = 0;
+  for (let i = 1; i <= Math.ceil(D - 1e-9); i++) { const a = i - 1, b = Math.min(i, D), t = seg(a, b); el += t;
+    rows.push({ n: b < i ? 'Finish' : `${U} ${i}`, d: b - a, t, el, p: t/(b - a) }); }
+  const h1 = seg(0, D/2), h2 = T - h1, hrs = T >= 3600;
+  last = { rows, T };
+  $('rk').textContent = st === 'even' ? 'Run every split at' : 'Start at';
+  $('rbig').innerHTML = `${fmt(rows[0].p)}<small>/${U}</small>`;
+  $('rsub').textContent = st === 'even' ? `${fmt(T, hrs)} goal · ${rows.length} splits` : `Finish at ${fmt(rows[rows.length - 1].p)}/${U} · ${fmt(T, hrs)} goal`;
+  const ps = rows.map(r => r.p), mn = Math.min(...ps), mx = Math.max(...ps), rng = (mx - mn) || 1;
+  $('prof').innerHTML = rows.map((r, i) => `<i class="${(i + 0.5) > D/2 ? 'h2' : ''}" style="height:${st === 'even' ? 60 : 30 + (mx - r.p)/rng*70}%"></i>`).join('');
+  $('halves').innerHTML = `<div><b>${fmt(h1, hrs)}</b><span>First half</span></div><div><b>${fmt(h2, hrs)}</b><span>Second half</span></div>`;
+  $('tbody').innerHTML = rows.map((r, i) => `<tr class="${i < D/2 && i + 1 >= D/2 ? 'key' : ''}"><td>${r.n}</td><td>${fmt(r.p)}</td><td>${fmt(r.t)}</td><td>${fmt(r.el, hrs)}</td></tr>`).join('');
+  $('band').innerHTML = `<p>${fmt(T, hrs)} · ${$('dist').selectedOptions[0].text}</p>` + rows.map(r => `<div><span>${r.n.replace(U + ' ', '')}</span>${fmt(r.el, hrs)}</div>`).join('');
+  store('ab-splits', { d: $('dist').value, c: $('cust').value, g: $('goal').value, st, n: $('neg').value, p: $('prog').value, U });
+}
+const s = store('ab-splits');
+if (s) { $('dist').value = s.d; $('cust').value = s.c || ''; $('goal').value = s.g; $('strat').value = s.st; $('neg').value = s.n; $('prog').value = s.p; U = s.U || 'mi'; }
+else { $('goal').value = '2:59:30'; $('strat').value = 'neg'; $('neg').value = '1'; $('prog').value = '15'; }
+['dist', 'cust', 'goal', 'strat', 'neg', 'prog'].forEach(k => { $(k).addEventListener('input', calc); $(k).addEventListener('change', calc); });
+document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => setUnits(b.dataset.u)));
+$('copy').addEventListener('click', e => { if (!last) return; const hrs = last.T >= 3600;
+  copyText(`Pace band · ${fmt(last.T, hrs)}\n` + last.rows.map(r => `${r.n}  ${fmt(r.p)}  ${fmt(r.el, hrs)}`).join('\n') + '\nachedbody split planner', e.currentTarget); });
+setUnits(U);
+
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const on = s => { const b = document.querySelector(s + '[aria-pressed="true"]'); return b ? b.dataset[s.slice(6, -1)] : ''; };
+let tmr, sent = '';
+const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => {
+  if ($('err').textContent || $('rbig').textContent === '–') return;
+  const d = +$('dist').value;
+  const p = { tool: 'splits', units: on('[data-u]'), distance_km: d || 'custom', strategy: $('strat').value };
+  const k = JSON.stringify(p); if (k !== sent) { sent = k; abTrack('tool_use', p); }
+}, 1500); };
+['input', 'change'].forEach(ev => document.querySelector('main').addEventListener(ev, fire));
+document.querySelector('main').addEventListener('click', e => { if (e.target.closest('button')) fire(); });
+$('copy').addEventListener('click', () => abTrack('tool_copy', { tool: 'splits' }));
+}
+</script>
+</body>
+</html>

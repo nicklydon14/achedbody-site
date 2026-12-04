@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart rate zone calculator · achedbody</title>
+<meta name="description" content="Work out your running heart rate zones from max heart rate, heart rate reserve (Karvonen) or lactate threshold (Friel), and compare max HR formulas.">
+<link rel="canonical" href="https://achedbody.com/tools/heart-rate-zone-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ached Body">
+<meta property="og:title" content="Heart rate zone calculator · achedbody">
+<meta property="og:description" content="Work out your running heart rate zones from max heart rate, heart rate reserve (Karvonen) or lactate threshold (Friel), and compare max HR formulas.">
+<meta property="og:url" content="https://achedbody.com/tools/heart-rate-zone-calculator/">
+<meta property="og:image" content="https://achedbody.com/assets/tools/og/heart-rate-zone-calculator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heart rate zone calculator · achedbody">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
+<script>try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.abTrack=function(n,p){try{gtag('event',n,p)}catch(e){}};if(/(^|\.)achedbody\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-N31V4D8FBY';document.head.appendChild(g);gtag('js',new Date());gtag('config','G-N31V4D8FBY')}</script>
+<meta name="theme-color" content="#1F3A33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/ab-tools.css?v=f64445c5">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://achedbody.com/#org","name":"Ached Body","url":"https://achedbody.com/","logo":{"@type":"ImageObject","url":"https://achedbody.com/assets/brand/logo-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g","https://www.instagram.com/theachedbody/","https://www.facebook.com/people/The-Ached-Body/61567178751418/"]},{"@type":"WebApplication","@id":"https://achedbody.com/tools/heart-rate-zone-calculator/#app","name":"Heart rate zone calculator","url":"https://achedbody.com/tools/heart-rate-zone-calculator/","description":"Work out your running heart rate zones from max heart rate, heart rate reserve (Karvonen) or lactate threshold (Friel), and compare max HR formulas.","applicationCategory":"SportsApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://achedbody.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://achedbody.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://achedbody.com/tools/"},{"@type":"ListItem","position":3,"name":"Heart rate zone calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What heart rate is zone 2 for running?","acceptedAnswer":{"@type":"Answer","text":"On a % of max scale, zone 2 is 60–70% of max. With the Karvonen method it's usually a little higher, and on Friel's threshold scale it's 85–89% of LTHR. It should feel easy enough to hold a full conversation."}},{"@type":"Question","name":"Which method is most accurate?","acceptedAnswer":{"@type":"Answer","text":"Threshold-based zones from a proper field test, then heart rate reserve with a measured max, then % of a measured max. Anything built on an age formula is a rough starting point."}},{"@type":"Question","name":"Why is my heart rate higher on hot days?","acceptedAnswer":{"@type":"Answer","text":"In heat your heart beats faster to send blood to the skin for cooling, as well as to your muscles. Expect easy runs to read 5–10 beats higher in summer. Slow down to stay in the zone rather than chasing pace."}},{"@type":"Question","name":"Are running and cycling zones the same?","acceptedAnswer":{"@type":"Answer","text":"No. Heart rate usually runs about 5–10 beats lower on the bike at the same effort, which is why Friel publishes separate cycling zones. Test each sport separately if you train for triathlon."}}]}]}</script>
+</head>
+<body>
+<a class="ab-skip" href="#main">Skip to content</a>
+<header class="ab-header ab-dark">
+<div class="ab-wrap">
+<div class="ab-brand"><button type="button" class="ab-switch" id="ab-theme" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="knob" aria-hidden="true"></span></button><a class="ab-logo" href="/" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>
+</div>
+<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>
+<nav class="ab-nav" id="ab-nav" aria-label="Main">
+<a href="/ultimate-stretch/">How to stretch</a>
+<a href="/ultimate-guide-to-trigger-point-therapy/">How to trigger point</a>
+<div class="ab-drop"><a href="/body-guides/">Body guides</a><ul class="ab-drop-menu" aria-label="Body guides"><li><a href="/fix-your-feet/">Feet</a></li><li><a href="/fix-your-anterior-tibialis/">Shins</a></li><li><a href="/fix-your-calves/">Calves</a></li><li><a href="/fix-your-quads/">Quads</a></li><li><a href="/fix-your-hamstrings/">Hamstrings</a></li><li><a href="/fix-your-adductors/">Adductors</a></li><li><a href="/fix-your-hip-flexors/">Hip flexors</a></li><li><a href="/fix-your-glutes/">Glutes</a></li><li><a href="/fix-your-abs/">Abs</a></li><li class="ab-drop-all"><a href="/body-guides/">All body guides</a></li></ul></div>
+<a href="/tools/" aria-current="page" class="is-current">Tools</a>
+<a href="https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g/videos">Videos</a>
+<a href="/products-and-services/">Work with me</a>
+</nav>
+</div>
+</header>
+<main id="main">
+  <nav class="ab-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><span aria-current="page">Heart rate zone calculator</span></li></ol></nav>
+
+  <h1>Heart rate zone calculator</h1>
+  <p class="lede">Your zones are only as good as the number they're built on. Pick a method, add what you know, and see your zones in beats per minute, with every max heart rate formula compared.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <div class="seg" role="group" aria-label="Method">
+        <button type="button" data-m="max">% of max</button><button type="button" data-m="hrr">Heart rate reserve</button><button type="button" data-m="lthr">Threshold</button>
+      </div>
+      <div class="two">
+        <div class="field"><label for="age">Age</label><div class="inp"><input id="age" inputmode="numeric" autocomplete="off"><em>yrs</em></div></div>
+        <div class="field"><label for="sex">Formula set</label><select id="sex"><option value="m">Male</option><option value="f">Female</option><option value="x">Not specified</option></select></div>
+      </div>
+      <div class="field"><label for="mx">Measured max heart rate (optional)</label><div class="inp"><input id="mx" inputmode="numeric" autocomplete="off"><em>bpm</em></div><p class="hint">Beats any formula. Leave blank to use the Tanaka estimate.</p></div>
+      <div class="field" id="f-rest"><label for="rest">Resting heart rate</label><div class="inp"><input id="rest" inputmode="numeric" autocomplete="off"><em>bpm</em></div><p class="hint">Lowest reading on waking, averaged over a few days.</p></div>
+      <div class="field" id="f-lthr"><label for="lthr">Lactate threshold heart rate</label><div class="inp"><input id="lthr" inputmode="numeric" autocomplete="off"><em>bpm</em></div><p class="hint">Average heart rate for the last 20 minutes of a solo 30-minute all-out run.</p></div>
+      <p class="err" id="err" role="status"></p>
+    </section>
+    <section class="res" aria-live="polite" aria-label="Result">
+      <p class="k" id="rk">Max heart rate</p>
+      <div class="big" id="rbig">–</div>
+      <p class="k" id="rsub"></p>
+      <div class="zl" id="zl"></div>
+      <div class="acts"><button type="button" class="btn" id="copy">Copy zones</button></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:20px">
+    <h2>Max heart rate formulas compared</h2>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Formula</th><th>Equation</th><th>Your estimate</th></tr></thead><tbody id="fx"></tbody></table></div>
+    <p class="note">Any formula can be 10 or more beats off for an individual. A measured max always wins.</p>
+  </section>
+
+  <aside class="fix">
+    <h3>Zone 2 builds the engine. Your legs still have to survive the mileage.</h3>
+    <p>Easy, low-zone running lets you stack volume without wrecking your cardio system. Your calves, shins and hips still feel every one of those miles, though, so give them a little attention each week.</p>
+    <a class="cta" href="/fix-your-calves/">Fix tight calves</a>
+    <a class="ghost" href="/ultimate-guides-to-fix-your-body/">All body guides</a>
+  </aside>
+
+  <article class="article">
+    <h2>Three ways to set heart rate zones</h2>
+    <h3>Percent of max heart rate</h3>
+    <p>This is the simplest method and the default on most watches. Each zone is a slice of your maximum: zone 1 is 50–60%, zone 2 is 60–70%, up to zone 5 at 90–100%. It's only as accurate as your max heart rate, and that's where zones usually go wrong.</p>
+    <h3>Heart rate reserve (Karvonen)</h3>
+    <p>Heart rate reserve is your max minus your resting heart rate. The Karvonen method puts the zone percentages on that reserve, then adds your resting rate back. Two runners with the same max but different resting rates get different zones, and fitter runners with lower resting rates get higher easy zones that feel more natural.</p>
+    <h3>Lactate threshold heart rate (Friel)</h3>
+    <p>Coach Joe Friel's method anchors zones to your lactate threshold heart rate (LTHR), the highest effort you can hold for about an hour. Threshold is tied to what you can actually sustain, so these zones line up best with how hard training feels. The field test: run 30 minutes solo and all-out, and take your average heart rate over the final 20 minutes. Friel's running zones are below 85% of LTHR for zone 1, 85–89% for zone 2, 90–94% for zone 3 and 95–99% for zone 4. Zone 5 splits into 5a (100–102%), 5b (103–106%) and 5c (above 106%).</p>
+
+    <h2>Why "220 minus your age" is off</h2>
+    <p>The 220 − age formula was never derived from a proper study. It was a rough line drawn through early data, and it underestimates max heart rate in older adults. Better options exist:</p>
+    <ul>
+      <li><strong>Tanaka (2001):</strong> 208 − 0.7 × age, from a meta-analysis of 351 studies. It's the best general default.</li>
+      <li><strong>Gulati (2010):</strong> 206 − 0.88 × age, derived from more than 5,000 women.</li>
+      <li><strong>HUNT (Nes 2013):</strong> 211 − 0.64 × age, from a Norwegian study of more than 3,000 healthy adults, many of them active.</li>
+    </ul>
+    <p>Even the best formula describes the average person of your age. The real spread is large, with many people 10–15 beats above or below the estimate. If your "easy" zone 2 feels like a jog where you can't talk, your max is probably higher than the formula says.</p>
+
+    <h2>Finding your real max heart rate</h2>
+    <p>The most practical field method: after a thorough warm-up, run 3 × 3 minutes uphill, each one harder than the last, with an easy jog back down between them. Finish the last one all-out. The highest reading you see is close to your max. Only do this if you're healthy and used to hard efforts. Your highest reading from a hard 5K finish is a good second option.</p>
+
+    <div class="warn"><p>If you have a heart condition, take medication that affects heart rate (such as beta blockers), or get chest pain, dizziness or unusual breathlessness, don't do max-effort testing. Talk to a doctor first.</p></div>
+
+    <h2>Frequently asked questions</h2>
+    <details><summary>What heart rate is zone 2 for running?</summary><p>On a % of max scale, zone 2 is 60–70% of max. With the Karvonen method it's usually a little higher, and on Friel's threshold scale it's 85–89% of LTHR. It should feel easy enough to hold a full conversation.</p></details>
+    <details><summary>Which method is most accurate?</summary><p>Threshold-based zones from a proper field test, then heart rate reserve with a measured max, then % of a measured max. Anything built on an age formula is a rough starting point.</p></details>
+    <details><summary>Why is my heart rate higher on hot days?</summary><p>In heat your heart beats faster to send blood to the skin for cooling, as well as to your muscles. Expect easy runs to read 5–10 beats higher in summer. Slow down to stay in the zone rather than chasing pace.</p></details>
+    <details><summary>Are running and cycling zones the same?</summary><p>No. Heart rate usually runs about 5–10 beats lower on the bike at the same effort, which is why Friel publishes separate cycling zones. Test each sport separately if you train for triathlon.</p></details>
+
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li>Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. J Am Coll Cardiol. 2001;37(1):153–156.</li>
+      <li>Gulati M, et al. Heart rate response to exercise stress testing in asymptomatic women. Circulation. 2010;122(2):130–137.</li>
+      <li>Nes BM, et al. Age-predicted maximal heart rate in healthy subjects: the HUNT Fitness Study. Scand J Med Sci Sports. 2013;23(6):697–704.</li>
+      <li>Karvonen MJ, Kentala E, Mustala O. The effects of training on heart rate. Ann Med Exp Biol Fenn. 1957;35(3):307–315.</li>
+      <li>Friel J. Quick guide to setting zones. TrainingPeaks.</li>
+    </ol>
+  </article>
+
+</main>
+<footer class="ab-footer ab-dark">
+<div class="ab-wrap">
+<div class="ab-fcols">
+<div class="ab-fbrand">
+<a class="ab-logo" href="/" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>
+<p class="ab-sage-text" style="font-size:15px;max-width:300px">Find it. Fix it. Keep training.</p>
+</div>
+<nav class="ab-fcol" aria-label="Body guides">
+<p class="ab-fcol-title">Body guides</p>
+<a href="/fix-your-feet/">Feet</a>
+<a href="/fix-your-calves/">Calves</a>
+<a href="/fix-your-hamstrings/">Hamstrings</a>
+<a href="/fix-your-glutes/">Glutes</a>
+<a href="/body-guides/">All body guides</a>
+</nav>
+<nav class="ab-fcol" aria-label="achedbody">
+<p class="ab-fcol-title">achedbody</p>
+<a href="/tools/">Tools</a>
+<a href="/blog/">Blog</a>
+<a href="/products-and-services/">Work with me</a>
+<a href="/about/">About</a>
+</nav>
+<nav class="ab-fcol" aria-label="Follow">
+<p class="ab-fcol-title">Follow</p>
+<a href="https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g">YouTube</a>
+<a href="https://www.instagram.com/theachedbody/">Instagram</a>
+<a href="https://www.facebook.com/people/The-Ached-Body/61567178751418/">Facebook</a>
+</nav>
+</div>
+<p class="ab-disclaimer">achedbody content is for education, not medical advice. See a doctor for sudden, severe or worsening pain, numbness, swelling, or pain after a fall.</p>
+<p class="ab-fbottom"><a href="/sitemap/">Sitemap</a></p>
+</div>
+</footer>
+<script>(function(){var b=document.querySelector('.ab-menu-btn'),n=document.getElementById('ab-nav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
+<script>{ const r = document.documentElement, b = document.getElementById('ab-theme');
+  const sync = () => b.setAttribute('aria-checked', r.dataset.theme === 'dark');
+  b.addEventListener('click', () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('ab-theme', r.dataset.theme); } catch (e) {} sync(); });
+  sync(); }</script>
+<script src="/assets/js/tools/core.js?v=f3500bb5"></script>
+<script>
+{
+const { KM, $, parseT, fmt, DIST, vo2, pctMax, vdot, velAt, timeFor, riegel, copyText, store } = window.abCore;
+
+let M = 'max', last = null;
+const FX = [
+  ['Tanaka (2001)', '208 − 0.7 × age', a => 208 - 0.7*a, 'all'],
+  ['Gulati (2010), women', '206 − 0.88 × age', a => 206 - 0.88*a, 'f'],
+  ['HUNT (Nes 2013)', '211 − 0.64 × age', a => 211 - 0.64*a, 'all'],
+  ['Fox ("220 − age")', '220 − age', a => 220 - a, 'all'],
+];
+const FIVE = [['Z1','Recovery','Warm-ups, cool-downs, recovery jogs',0.5,0.6],['Z2','Aerobic','Easy and long runs, the bulk of training',0.6,0.7],
+  ['Z3','Tempo','Steady and marathon-effort running',0.7,0.8],['Z4','Threshold','Tempo runs and cruise intervals',0.8,0.9],['Z5','VO2max','Hard intervals and race finishes',0.9,1.0]];
+const FRIEL = [['Z1','Recovery','Easy recovery',0,0.85],['Z2','Aerobic','Easy and long runs',0.85,0.89],['Z3','Tempo','Steady, marathon effort',0.90,0.94],
+  ['Z4','Sub-threshold','Tempo, just under threshold',0.95,0.99],['Z5a','Threshold','About one-hour race effort',1.0,1.02],['Z5b','Aerobic capacity','3–8 min intervals',1.03,1.06],['Z5c','Anaerobic','Short, very fast reps',1.06,null]];
+function setM(m) { M = m; document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  $('f-rest').hidden = m !== 'hrr'; $('f-lthr').hidden = m !== 'lthr'; calc(); }
+function calc() {
+  const age = parseFloat($('age').value), sex = $('sex').value, mx = parseFloat($('mx').value), rest = parseFloat($('rest').value), lt = parseFloat($('lthr').value);
+  $('fx').innerHTML = FX.filter(f => f[3] === 'all' || f[3] === sex).map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td><td>${age > 0 ? Math.round(f[2](age)) + ' bpm' : '–'}</td></tr>`).join('');
+  let err = '';
+  if (M !== 'lthr' && !(mx > 120) && !(age >= 10 && age <= 100)) err = 'Enter your age or a measured max heart rate.';
+  if (M === 'hrr' && !(rest >= 30 && rest <= 100)) err = err || 'Enter your resting heart rate.';
+  if (M === 'lthr' && !(lt >= 100 && lt <= 210)) err = 'Enter your lactate threshold heart rate.';
+  $('err').textContent = err;
+  if (err) { $('rbig').textContent = '–'; $('zl').innerHTML = ''; last = null; return; }
+  const est = sex === 'f' ? 206 - 0.88*age : 208 - 0.7*age, max = mx > 120 ? mx : Math.round(est);
+  let rows, top;
+  if (M === 'lthr') {
+    $('rk').textContent = 'Lactate threshold heart rate'; $('rbig').innerHTML = `${Math.round(lt)}<small>bpm</small>`;
+    $('rsub').textContent = 'Friel running zones, as % of LTHR';
+    const st = [0, 0.85, 0.90, 0.95, 1.0, 1.03, 1.065].map(x => Math.round(lt*x));
+    rows = FRIEL.map((z, i) => [z[0], z[1], z[2], i ? st[i] : null, i < 6 ? st[i+1] - 1 : null]);
+    top = Math.round(lt*1.12);
+  } else {
+    const base = M === 'hrr' ? rest : 0, span = max - base;
+    $('rk').textContent = mx > 120 ? 'Your measured max heart rate' : `Estimated max heart rate (${sex === 'f' ? 'Gulati' : 'Tanaka'})`;
+    $('rbig').innerHTML = `${max}<small>bpm</small>`;
+    $('rsub').textContent = M === 'hrr' ? `Heart rate reserve ${span} bpm (max ${max} − resting ${rest})` : 'Zones as % of max heart rate';
+    rows = FIVE.map((z, i) => [z[0], z[1], z[2], Math.round(base + span*z[3]) + (i ? 1 : 0), Math.round(base + span*z[4])]);
+    top = max;
+  }
+  const lo = Math.min(...rows.map(r => r[3] || r[4] - 15)) - 5;
+  last = rows;
+  $('zl').innerHTML = rows.map(r => { const a = r[3] ?? lo, b = r[4] ?? top, L = (a - lo)/(top - lo)*100, W = (b - a)/(top - lo)*100;
+    const txt = r[3] == null ? `< ${r[4] + 1}` : r[4] == null ? `${r[3]}+` : `${r[3]}–${r[4]}`;
+    return `<div class="zr ${/5|Z4/.test(r[0]) ? 'hot' : ''}"><div class="z">${r[0]}</div><div class="t">${r[1]}<span>${r[2]}</span></div><div class="b">${txt}</div><div class="z"></div><div class="track"><b style="left:${L}%;width:${Math.max(W, 2)}%"></b></div></div>`; }).join('');
+  store('ab-hr', { M, age: $('age').value, sex, mx: $('mx').value, rest: $('rest').value, lt: $('lthr').value });
+}
+const s = store('ab-hr');
+if (s) { M = s.M || 'max'; $('age').value = s.age || ''; $('sex').value = s.sex || 'm'; $('mx').value = s.mx || ''; $('rest').value = s.rest || ''; $('lthr').value = s.lt || ''; }
+else { $('age').value = '30'; $('rest').value = '50'; $('lthr').value = '172'; }
+['age', 'sex', 'mx', 'rest', 'lthr'].forEach(k => { $(k).addEventListener('input', calc); $(k).addEventListener('change', calc); });
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => setM(b.dataset.m)));
+$('copy').addEventListener('click', e => { if (!last) return;
+  copyText(last.map(r => `${r[0]} ${r[1]}: ${r[3] == null ? '< ' + (r[4] + 1) : r[4] == null ? r[3] + '+' : r[3] + '–' + r[4]} bpm`).join('\n') + '\nachedbody heart rate zone calculator', e.currentTarget); });
+setM(M);
+
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const on = s => { const b = document.querySelector(s + '[aria-pressed="true"]'); return b ? b.dataset[s.slice(6, -1)] : ''; };
+let tmr, sent = '';
+const fire = () => { clearTimeout(tmr); tmr = setTimeout(() => {
+  if ($('err').textContent || $('rbig').textContent === '–') return;
+  const p = { tool: 'hr_zones', method: on('[data-m]'), measured_max: !!$('mx').value.trim() };
+  const k = JSON.stringify(p); if (k !== sent) { sent = k; abTrack('tool_use', p); }
+}, 1500); };
+['input', 'change'].forEach(ev => document.querySelector('main').addEventListener(ev, fire));
+document.querySelector('main').addEventListener('click', e => { if (e.target.closest('button')) fire(); });
+$('copy').addEventListener('click', () => abTrack('tool_copy', { tool: 'hr_zones' }));
+}
+</script>
+</body>
+</html>

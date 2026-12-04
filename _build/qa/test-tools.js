@@ -1,4 +1,5 @@
-// Phase 1 acceptance tests from TOOLS_HANDOFF.md section 5.4, plus widths/themes/console/no-JS checks.
+// Acceptance tests from TOOLS_HANDOFF.md section 5.4 (2026-12-03 update), plus widths/themes/console/no-JS checks.
+// Run by _build/qa/site_check.py, or on its own: node _build/qa/test-tools.js http://127.0.0.1:8787
 const { chromium } = require('playwright');
 const BASE = process.argv[2] || 'http://127.0.0.1:8787';
 const SHOTS = process.argv[3];
@@ -74,34 +75,106 @@ const ok = (name, pass, info = '') => { results.push({ name, pass, info }); cons
     await ctx.close();
   }
 
+  // ---------- Race time predictor ----------
+  {
+    const set = (id, v) => `(e=>{e.value='${v}';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))})(document.getElementById('${id}'))`;
+    const unit = u => `document.querySelector('[data-u="${u}"]').click()`;
+    const read = () => ({ big: document.getElementById('rbig').innerText, sub: document.getElementById('rsub').innerText, k: document.getElementById('rk').innerText,
+      course: document.getElementById('course').innerText, vnote: document.getElementById('vnote').innerText, gain: document.getElementById('gain').value, loss: document.getElementById('loss').value });
+    const run = async steps => { const { ctx, page: p } = await fresh(); await p.goto(BASE + '/tools/race-time-predictor/');
+      for (const s of steps) await p.evaluate(s); const r = await p.evaluate(read); const e = p.errors; await ctx.close(); return { ...r, e }; };
+    let a = await run([set('vol', '')]), b = await run([]);
+    ok('Predictor: half 1:27:00 → marathon, no volume / 45 mi/week → 3:01:29 / 3:12:47', a.big === '3:01:29' && b.big === '3:12:47', `${a.big} / ${b.big}`);
+    a = await run([set('gain', '815'), set('loss', '1275')]);
+    ok('Predictor: Boston (815 ft up, 1275 down) → 3:13:06; course effect +0:19 (−0:50 to +1:27); long-descent warning',
+      a.big === '3:13:06' && a.course.includes('+0:19') && a.course.includes('−0:50 to +1:27') && /descents/i.test(a.vnote), `${a.big} | ${a.course}`);
+    a = await run([set('gain', '2182'), set('loss', '2528'), set('xt', '6')]);
+    ok('Predictor: Big Sur + 6 h other cardio → 3:05:50–3:17:25; course effect +4:38; cross-training note',
+      a.big === '3:05:50–3:17:25' && a.course.includes('+4:38') && /cross-training/i.test(a.vnote), `${a.big} | ${a.course}`);
+    b = await run([set('gain', '2182'), set('loss', '2528'), set('xt', '6'), unit('km'), unit('mi'), unit('km')]);
+    ok('Predictor: Big Sur, flip units 3× → range unchanged; 665 / 771 m', b.big === a.big && b.gain === '665' && b.loss === '771', `${b.big} | ${b.gain} / ${b.loss}`);
+    a = await run([unit('km'), set('target', '10000'), set('gain', '30000')]);
+    ok('Predictor: 10K target, 30000 m climb → course adjustment off with the trail note; "Predicted 10K"',
+      !a.course && /trail-race/.test(a.vnote) && a.k.startsWith('Predicted 10K,'), `${a.k} | ${a.vnote.slice(0, 60)}`);
+    a = await run([set('alt1', '5280')]);
+    ok('Predictor: recent race at 5,280 ft → 3:04:45; 1:23:23 flat at sea level; VDOT 55.7; altitude −8:02 (−6:01 to −10:17)',
+      a.big === '3:04:45' && a.k.includes('(1:23:23 on a flat course at sea level)') && a.sub.includes('VDOT 55.7') && a.course.includes('−8:02 (likely −6:01 to −10:17)'), `${a.big} | ${a.sub} | ${a.course}`);
+    a = await run([set('alt2', '5280')]);
+    ok('Predictor: target at 5,280 ft → 3:21:10; altitude +8:23', a.big === '3:21:10' && a.course.includes('+8:23'), `${a.big} | ${a.course}`);
+    a = await run([set('alt1', '5280'), set('alt2', '5280')]);
+    ok('Predictor: both races at 5,280 ft → 3:12:47; altitude effect none', a.big === '3:12:47' && a.course.includes('none, both races are at the same altitude'), `${a.big} | ${a.course}`);
+    a = await run([set('gain1', '1000'), set('loss1', '1000')]);
+    ok('Predictor: recent race 1000 ft up/down → 1:24:33 flat equivalent; 3:08:00; VDOT 54.8',
+      a.big === '3:08:00' && a.k.includes('(1:24:33 on a flat course at sea level)') && a.sub.includes('VDOT 54.8'), `${a.big} | ${a.k}`);
+    ok('Predictor: no console errors', !a.e.length && !b.e.length, [...a.e, ...b.e].join(' | '));
+  }
+
+  // ---------- Heart rate zones ----------
+  {
+    const { ctx, page: p } = await fresh();
+    await p.goto(BASE + '/tools/heart-rate-zone-calculator/');
+    const zones = () => p.$$eval('#zl .zr', rows => rows.map(r => r.querySelector('.z').textContent + ' ' + r.querySelector('.b').textContent).join(', '));
+    await p.fill('#age', '30'); await p.selectOption('#sex', 'm'); await p.click('[data-m="max"]');
+    let z = await zones(), big = await txt(p, '#rbig');
+    ok('HR zones: age 30, male, % of max → max 187; Z1 94–112 … Z5 169–187', big.startsWith('187') && z === 'Z1 94–112, Z2 113–131, Z3 132–150, Z4 151–168, Z5 169–187', `${big.replace(/\n/g, '')} | ${z}`);
+    await p.click('[data-m="hrr"]'); await p.fill('#rest', '50');
+    z = await zones();
+    ok('HR zones: heart rate reserve, rest 50 → Z1 119–132 … Z5 174–187', z === 'Z1 119–132, Z2 133–146, Z3 147–160, Z4 161–173, Z5 174–187', z);
+    await p.click('[data-m="lthr"]'); await p.fill('#lthr', '172');
+    z = await zones();
+    ok('HR zones: threshold, LTHR 172 → Z1 < 146 … Z5c 183+', z === 'Z1 < 146, Z2 146–154, Z3 155–162, Z4 163–171, Z5a 172–176, Z5b 177–182, Z5c 183+', z);
+    ok('HR zones: no console errors', !p.errors.length, p.errors.join(' | '));
+    await ctx.close();
+  }
+
+  // ---------- Split planner ----------
+  {
+    const { ctx, page: p } = await fresh();
+    await p.goto(BASE + '/tools/split-planner/');
+    await p.selectOption('#dist', '42.195'); await p.fill('#goal', '2:59:30'); await p.click('[data-u="mi"]'); await p.selectOption('#strat', 'neg'); await p.fill('#neg', '1');
+    const big = await txt(p, '#rbig'), sub = await txt(p, '#rsub'), halves = (await txt(p, '#halves')).replace(/\s+/g, ' ');
+    ok('Split planner: marathon 2:59:30, negative 1%, miles → start 6:53/mi, finish 6:49/mi; halves 1:30:12 / 1:29:18',
+      big.startsWith('6:53') && sub.includes('6:49/mi') && halves.includes('1:30:12') && halves.includes('1:29:18'), `${big.replace(/\n/g, '')} | ${sub} | ${halves}`);
+    ok('Split planner: no console errors', !p.errors.length, p.errors.join(' | '));
+    await ctx.close();
+  }
+
   // ---------- Index ----------
   {
     const { ctx, page: p } = await fresh();
     await p.goto(BASE + '/tools/');
-    const vis = () => p.$$eval('#tools .tool:not([hidden])', a => a.map(e => e.querySelector('.nm').textContent));
+    const vis = () => p.$$eval('#tools .tool:not([hidden])', a => a.map(e => e.querySelector('.nm').textContent + (e.tagName === 'A' ? '' : ' (soon)')));
+    const LIVE5 = ['Pace calculator', 'Treadmill incline calculator', 'Race time predictor', 'Heart rate zone calculator', 'Split planner and pace band'];
     const count = await txt(p, '#count');
     const info = await p.$$eval('#tools .tool', a => a.map(e => ({ n: e.querySelector('.nm').textContent, link: e.tagName === 'A', soon: e.classList.contains('soon'), innerLinks: e.querySelectorAll('a').length })));
-    ok('Index: load → "9 tools · 2 live"; pace + treadmill first as links; 7 coming soon, no links',
-      count === '9 tools · 2 live' && info[0].n === 'Pace calculator' && info[0].link && info[1].n === 'Treadmill incline calculator' && info[1].link
-      && info.filter(x => x.soon && !x.link && !x.innerLinks).length === 7, count);
+    ok('Index: load → "8 tools · 5 live"; the five live tools first as links; 3 coming soon, no links',
+      count === '8 tools · 5 live' && JSON.stringify(info.slice(0, 5).map(x => x.link && x.n)) === JSON.stringify(LIVE5)
+      && info.filter(x => x.soon && !x.link && !x.innerLinks).length === 3 && info.length === 8, `${count} | ${info.map(x => x.n)}`);
+    ok('Index: no training pace calculator', !info.some(x => /training pace/i.test(x.n)), '');
     await p.click('#cats [data-c="body"]');
     const body = await vis(), hash = new URL(p.url()).hash;
-    ok('Index: chip "Fixing the body" → ramp, mobility, benchmark; #body', JSON.stringify(body) === JSON.stringify(['Mileage ramp checker', 'Mobility planner', 'Body benchmark tracker']) && hash === '#body', `${body} ${hash}`);
+    ok('Index: chip "Fixing the body" → ramp, mobility, benchmark; #body', JSON.stringify(body) === JSON.stringify(['Mileage ramp checker (soon)', 'Mobility planner (soon)', 'Body benchmark tracker (soon)']) && hash === '#body', `${body} ${hash}`);
+    await p.click('#cats [data-c="cycling"]');
+    const cyc = await vis();
+    ok('Index: chip "Cycling" → heart rate zones (live), mobility planner (coming soon)', JSON.stringify(cyc) === JSON.stringify(['Heart rate zone calculator', 'Mobility planner (soon)']), `${cyc}`);
     await p.goto(BASE + '/tools/#triathlon'); await p.reload();
     const tri = await vis(), pressed = await p.getAttribute('#cats [data-c="triathlon"]', 'aria-pressed');
-    ok('Index: /tools/#triathlon → chip selected; 5 tools, pace first', pressed === 'true' && tri.length === 5 && tri[0] === 'Pace calculator', `${tri}`);
+    ok('Index: /tools/#triathlon → chip selected; 5 tools, 4 live, pace first', pressed === 'true' && tri.length === 5 && tri.filter(x => !x.endsWith('(soon)')).length === 4 && tri[0] === 'Pace calculator', `${tri}`);
     await p.click('#cats [data-c="all"]');
-    for (const q of ['treadmill', 'hill']) { await p.fill('#q', q); await p.waitForTimeout(250); const v = await vis();
-      ok(`Index: search "${q}" → treadmill only`, v.length === 1 && v[0] === 'Treadmill incline calculator', `${v}`); }
-    await p.fill('#q', 'marathon pace'); await p.waitForTimeout(250); const mp = await vis();
-    ok('Index: search "marathon pace" → pace, training pace, split planner',
-      JSON.stringify([...mp].sort()) === JSON.stringify(['Pace calculator', 'Split planner and pace band', 'Training pace calculator']) && mp[0] === 'Pace calculator', `${mp}`);
+    const search = async q => { await p.fill('#q', q); await p.waitForTimeout(250); return vis(); };
+    let v = await search('treadmill');
+    ok('Index: search "treadmill" → treadmill only', JSON.stringify(v) === JSON.stringify(['Treadmill incline calculator']), `${v}`);
+    for (const q of ['hill', 'altitude']) { v = await search(q);
+      const want = q === 'hill' ? ['Treadmill incline calculator', 'Race time predictor'] : ['Race time predictor'];
+      ok(`Index: search "${q}" → ${want.join(' + ')} (predictor keywords added 2026-12-04)`, JSON.stringify([...v].sort()) === JSON.stringify([...want].sort()), `${v}`); }
+    v = await search('marathon pace');
+    ok('Index: search "marathon pace" → pace calculator, split planner', JSON.stringify(v) === JSON.stringify(['Pace calculator', 'Split planner and pace band']), `${v}`);
     const marks = await p.locator('#tools mark').count();
     ok('Index: matches highlighted with <mark>', marks > 0, `${marks} marks`);
     await p.fill('#q', 'swim'); await p.waitForTimeout(250);
     const emptyShown = await p.isVisible('#empty'), none = (await vis()).length;
     await p.click('#reset'); await p.waitForTimeout(100); const all = (await vis()).length;
-    ok('Index: search "swim" → empty state; "Show all tools" → 9', emptyShown && none === 0 && all === 9, `empty=${emptyShown} after reset=${all}`);
+    ok('Index: search "swim" → empty state; "Show all tools" → 8', emptyShown && none === 0 && all === 8, `empty=${emptyShown} after reset=${all}`);
     ok('Index: no console errors', !p.errors.length, p.errors.join(' | '));
     await ctx.close();
   }
@@ -111,7 +184,7 @@ const ok = (name, pass, info = '') => { results.push({ name, pass, info }); cons
     const n = await p.$$eval('#tools .tool', a => a.filter(e => e.offsetParent).length);
     const links = await p.$$eval('#tools a.tool', a => a.map(e => e.getAttribute('href')));
     const finder = await p.isVisible('#finder');
-    ok('Index without JS: 9 cards visible, live ones are links, dead search box hidden', n === 9 && links.length === 2 && !finder, `${n} cards, links ${links}, finder visible=${finder}`);
+    ok('Index without JS: 8 cards visible, the 5 live ones are links, dead search box hidden', n === 8 && links.length === 5 && !finder, `${n} cards, links ${links}, finder visible=${finder}`);
     await ctx.close();
   }
 
@@ -134,7 +207,7 @@ const ok = (name, pass, info = '') => { results.push({ name, pass, info }); cons
   }
 
   // ---------- Every page × width × theme: no horizontal scroll, no console errors ----------
-  const pages = ['/tools/', '/tools/pace-calculator/', '/tools/treadmill-incline-calculator/'];
+  const pages = ['/tools/', '/tools/pace-calculator/', '/tools/treadmill-incline-calculator/', '/tools/race-time-predictor/', '/tools/heart-rate-zone-calculator/', '/tools/split-planner/'];
   const widths = [1440, 1024, 768, 390, 360];
   const bad = [];
   for (const theme of ['light', 'dark']) for (const w of widths) {
