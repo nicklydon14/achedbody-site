@@ -85,17 +85,6 @@ def link_live_only(markup):
     return markup.replace('href="https://achedbody.com/', 'href="/')
 
 
-def ga_snippet():
-    gid = DATA.get("gaId", "").strip()
-    track = ("<script>window.abTrack=function(n,p){try{if(window.gtag)gtag('event',n,p);"
-             "else if(window.zaraz&&zaraz.track)zaraz.track(n,p);else if(window.plausible)plausible(n,{props:p})}catch(e){}};</script>")
-    if not gid:
-        return track
-    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(gid)}"></script>\n'
-            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{esc(gid)}');</script>\n"
-            + track)
-
-
 def head(title, desc, canonical, og_image, og_alt, css_ver, page_css="", ld=None):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -120,7 +109,6 @@ def head(title, desc, canonical, og_image, og_alt, css_ver, page_css="", ld=None
 {head_common()}
 <link rel="stylesheet" href="/assets/css/ab-tools.css?v={css_ver}">
 {f"<style>{page_css}</style>" if page_css else ""}
-{ga_snippet()}
 <script type="application/ld+json">{jsonld(ld or [])}</script>
 </head>'''
 

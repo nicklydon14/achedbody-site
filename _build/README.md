@@ -36,7 +36,7 @@ Add an object to `body-areas.json` with an `id`, `label`, `x`/`y` (in the 360×4
 - `series.photo`: swap the series photo by replacing `assets/home/nick-still.jpg` (keep 4:3).
 
 ## Analytics
-`ab-home.js` sends `pain_search {query, matched_area}` and `pain_spot {area}` to GA4, Plausible or Cloudflare Zaraz if one is installed. Nothing is installed yet.
+Google Analytics 4 (`G-N31V4D8FBY`, set as `GA_ID` in `ab_site.py`) is on every page through `head_common()`. It loads only on achedbody.com, so Cloudflare previews and local tests don't send data. Pages send events with `window.abTrack(name, params)`: the homepage `pain_search {query, matched_area}` and `pain_spot {area}`; the tools `tool_use`, `tool_copy`, `tools_search` and `tools_filter`.
 
 ## Body guide pages
 All nine "Fix your…" pages come from one template (`guide.template.html` + `ab-guide.css`) and one data file, `body-guides.json`.

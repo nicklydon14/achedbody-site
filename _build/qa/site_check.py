@@ -11,7 +11,8 @@ Steps:
   1. Build: every build script, in release order (README "Release order").
   2. Audit: reads every page's HTML. Title, meta description, canonical, Open Graph, JSON-LD, H1, lang, image alt,
      sitemap.xml against the page folders, internal links (missing pages, links that hit a redirect, links to tools
-     that aren't live), the shared header (theme switch, no-flash script) and footer (Sitemap link).
+     that aren't live), the shared header (theme switch, no-flash script), footer (Sitemap link) and GA4 tag, and
+     any live URL (sitemap.xml on main) that was removed or renamed, which needs Nick's approval.
   3. Serve: `npx wrangler dev` on 127.0.0.1:8787, the same files and _redirects Cloudflare serves.
   4. HTTP: every sitemap URL returns 200; the slashless version 301s to it; private files (CLAUDE.md, _build/) 404.
   5. LibreCrawl: full crawl from the homepage. Fails on any internal link or page that isn't 200 (a link that hits a
@@ -144,6 +145,17 @@ def audit():
     for u in smap:
         if u not in pages and not os.path.exists(os.path.join(ROOT, u.strip("/"))):
             err("audit", "In sitemap.xml but no page", u)
+    # URLs that are live now (sitemap.xml on main) but gone from this branch: a removed or renamed page loses its
+    # search ranking unless it 301s to its new URL, so every one needs Nick's approval.
+    live = subprocess.run(["git", "-C", ROOT, "show", "origin/main:sitemap.xml"], capture_output=True, text=True)
+    if live.returncode:
+        warn("audit", "Couldn't read sitemap.xml on main to check for renamed pages", "/sitemap.xml", "run git fetch origin main")
+    else:
+        for u in [x.replace(SITE, "") for x in re.findall(r"<loc>([^<]+)</loc>", live.stdout)]:
+            if u not in smap:
+                to = rules.get(u, (None,))[0]
+                err("audit", "Live URL removed or renamed: get Nick's approval first", u,
+                    f"301s to {to}" if to else "and it has no 301 redirect (add it to MOVED in build_redirects.py)")
     if len(set(smap)) != len(smap):
         err("audit", "Duplicate URL in sitemap.xml", "/sitemap.xml")
     for u, f in pages.items():
@@ -200,6 +212,8 @@ def audit():
         # shared header and footer
         if 'id="ab-theme"' not in src or "localStorage.getItem('ab-theme')" not in src:
             err("audit", "Shared header without the theme switch or no-flash script", u)
+        if "googletagmanager.com/gtag/js?id=G-" not in src:
+            err("audit", "Page without the Google Analytics tag", u, "it comes from head_common() in ab_site.py")
         if u != "/sitemap/" and 'href="/sitemap/"' not in src:
             err("audit", "Footer without the Sitemap link", u)
         # links

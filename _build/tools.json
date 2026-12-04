@@ -1,6 +1,5 @@
 {
-  "_readme": "Tools pages. Flip a tool's 'live' to true when its page ships (phase 2), rebuild, then add its URL to sitemap.xml. gaId: the GA4 measurement ID (G-...), empty until Nick supplies it.",
-  "gaId": "",
+  "_readme": "Tools pages. Flip a tool's 'live' to true when its page ships (phase 2), rebuild, then add its URL to sitemap.xml.",
   "index": {
     "title": "Tools for endurance athletes · achedbody",
     "desc": "Free achedbody tools for endurance athletes: training and race-day calculators for running, cycling and triathlon, plus tools for keeping your body healthy.",
