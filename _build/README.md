@@ -90,9 +90,24 @@ python3 _build/build_redirects.py    # rewrite _redirects (301s for trailing sla
 - **Dark mode switch:** the sun/moon switch sits left of the logo on every page (`TOGGLE`, `TOGGLE_JS` and `THEME_HEAD` in `ab_site.py`; styles in `ab-theme.css`). Dark colors: tools in their own CSS, homepage and guides in `ab-dark.css`, older articles in `apply_site_shell.py` (`ab-site.css`). A new page style needs dark colors before it ships.
 - **`sitemap.xml`** is the list search engines read (linked from `robots.txt`). Add new pages there; `/sitemap/` and `_redirects` are built from it and from the page folders.
 - **Renamed a page?** Add the old → new URL to `MOVED` in `build_redirects.py` and rebuild `_redirects`.
-- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `build_redirects.py`.
+- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `apply_meta.py`, `build_redirects.py`. The site check below runs them all.
 
 ## Deploys and previews
 
 - **Production:** Cloudflare Workers Builds deploys the `main` branch (`wrangler.jsonc`; `.assetsignore` keeps `_build/` and `.github/` off the site).
 - **Previews:** every push to another branch gets a preview build (`npx wrangler preview`). The link shows in the Worker's **Previews** tab in Cloudflare, and on the pull request when there is one. Check a preview before merging to `main`.
+
+## Site check (run before every push)
+
+```bash
+python3 _build/qa/site_check.py                  # build, audit, LibreCrawl crawl, browser tests
+python3 _build/qa/site_check.py --skip-browser   # quicker while iterating
+```
+
+1. Rebuilds every page in release order.
+2. Audits every page's HTML: title, description, canonical, Open Graph, JSON-LD, H1, `lang`, image alt, `sitemap.xml` against the page folders, internal links (missing pages, links that hit a redirect, links to tools that aren't live), the shared header and footer.
+3. Serves the site with `wrangler dev` (the same files and `_redirects` Cloudflare serves) and checks every sitemap URL returns 200 and its slashless version 301s to it.
+4. Crawls it with LibreCrawl (installed into `_build/.cache/` on first run): any internal link or page that isn't 200, links to redirects, orphan pages, and LibreCrawl's SEO checks.
+5. Runs `qa/test-tools.js`.
+
+It passes on **0 errors and 0 new warnings**. `qa/seo-baseline.json` holds the known warnings on older pages (long WordPress titles, two H1s, no structured data); new or changed pages must be clean. After fixing some of those, run with `--update-baseline` so the list shrinks. The full report is `qa/reports/site-check.md` (not committed). External links and images can't all be checked from the build sandbox, so the report says so; spot-check them on the Cloudflare preview.

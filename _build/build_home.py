@@ -134,7 +134,6 @@ def main():
     out = new_tabs(out, B)
     check(out, "index.html")
     write("index.html", out)
-    touch_sitemap([B])
     print(f"index.html built ({len(out) // 1024} KB), {len(areas)} areas, {len(videos)} videos")
 
 

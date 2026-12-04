@@ -238,14 +238,22 @@ def check(out, name):
 
 
 def write(rel_path, out):
+    """Write a generated file. When a page's HTML actually changes, its sitemap.xml lastmod becomes today."""
     p = os.path.join(ROOT, rel_path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
+    if old == out:
+        return False
     with open(p, "w", encoding="utf-8") as f:
         f.write(out)
+    if rel_path.endswith("index.html"):
+        d = os.path.dirname(rel_path)
+        touch_sitemap([B + (d + "/" if d else "")])
+    return True
 
 
 def touch_sitemap(locs):
-    """Set lastmod to today for these absolute URLs."""
+    """Set lastmod to today for these absolute URLs (write() calls this for pages whose HTML changed)."""
     sm = os.path.join(ROOT, "sitemap.xml")
     with open(sm, encoding="utf-8") as f:
         xml = f.read()

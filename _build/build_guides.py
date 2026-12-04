@@ -190,7 +190,6 @@ def main():
         pages.append(url(g["url"]))
         print(f"{rel:42} videos: {nv}  groups: {', '.join(groups)}")
     pages.append(build_index(data, areas, videos, style, load("home.json").get("areaOrder", [])))
-    touch_sitemap(pages)
 
 
 if __name__ == "__main__":

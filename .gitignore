@@ -5,3 +5,7 @@
 .env*
 !.env.example
 __pycache__/
+
+# site check: LibreCrawl install and reports
+_build/.cache/
+_build/qa/reports/
