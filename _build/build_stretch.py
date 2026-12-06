@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 from ab_site import (B, ORG, ROOT, css, esc, footer, head_common, header, body_sprite, guide_menu, jsonld, load,
                      check, write, touch_sitemap, HALF)
 from stretch_parse import parse, text_of
+import tech_anims
 
 # One builder, two pillar guides. --page picks the settings; the stretching guide is the default.
 PAGES = {
@@ -422,7 +423,9 @@ def lead_html(a, vmeta):
         cards = []
         for c in a["cards"]:
             c["id"] = a["id"] + "-" + slug(c["title"])
+            anim = CFG.get("leadAnims", {}).get(slug(c["title"]))
             cards.append(f'<section class="ab-lead-card" id="{c["id"]}" aria-labelledby="h-{c["id"]}"><h3 id="h-{c["id"]}">{esc(c["title"])}</h3>'
+                         f'{tech_anims.svg(anim) if anim else ""}'
                          f'<div class="ab-flow">{flow(c["blocks"], vmeta)}</div></section>')
         out.append(f'<div class="ab-lead-grid">{"".join(cards)}</div>')
     out.append('</section>')

@@ -224,5 +224,11 @@
         44
       ]
     }
+  },
+  "leadAnims": {
+    "pressure-pin": "pin",
+    "pin-and-stretch": "pin-stretch",
+    "roll-with-the-belly": "roll-with",
+    "roll-across-the-belly": "roll-across"
   }
 }

@@ -226,3 +226,39 @@ html[data-theme=dark] .ab-closing{background:#1F3A33;border:1px solid var(--s-li
 .ab-lb-nav{display:flex;gap:10px;justify-content:center}
 .ab-lb-nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid rgba(244,241,234,.5);background:rgba(20,39,31,.7);color:var(--ab-chalk);font-size:20px;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Technique diagrams on the trigger point "How to" cards (_build/tech_anims.py) */
+.ab-tech{margin:0;background:var(--s-panel);border-radius:var(--ab-radius-card);padding:10px 12px;--t-belly:#F2C3AC;--t-fiber:rgba(184,74,26,.45);--t-ball:var(--ab-pine);--t-seam:rgba(255,255,255,.55);--t-knot:var(--ab-ember);--t-guide:var(--s-muted)}
+html[data-theme=dark] .ab-tech{--t-belly:#C98468;--t-fiber:rgba(58,22,8,.5);--t-ball:var(--ab-chalk);--t-seam:rgba(31,58,51,.5)}
+.ab-tech svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto;overflow:visible}
+.ab-tech .t-belly{fill:var(--t-belly)}
+.ab-tech .t-fibers path{fill:none;stroke:var(--t-fiber);stroke-width:1.6;stroke-linecap:round}
+.ab-tech .t-ball circle{fill:var(--t-ball)}
+.ab-tech .t-seam{fill:none;stroke:var(--t-seam);stroke-width:2;stroke-linecap:round}
+.ab-tech .t-knot{fill:var(--t-knot);opacity:.55}
+.ab-tech .t-ring{fill:none;stroke:var(--t-knot);stroke-width:2;opacity:0}
+.ab-tech .t-arrow{fill:none;stroke:var(--t-guide);stroke-width:2;stroke-linecap:round}
+.ab-tech marker path{fill:var(--t-guide)}
+.ab-tech .t-ball,.ab-tech .t-seam,.ab-tech .t-muscle,.ab-tech .t-ring,.ab-tech .t-knot,.ab-tech .t-fibers,.ab-tech .t-arrow{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .ab-tech .t-press{animation:t-press 4s ease-in-out infinite}
+  .ab-tech-pin .t-knot{animation:t-knot 4s ease-in-out infinite}
+  .ab-tech-pin .t-ring{animation:t-ring 4s ease-out infinite}
+  .ab-tech-pin .t-ring2{animation-delay:.6s}
+  .ab-tech .t-stretch{animation:t-stretch 4s ease-in-out infinite}
+  .ab-tech .t-arr-l{animation:t-arr-l 4s ease-in-out infinite}
+  .ab-tech .t-arr-r{animation:t-arr-r 4s ease-in-out infinite}
+  .ab-tech .t-along{animation:t-along 3.2s ease-in-out infinite alternate}
+  .ab-tech .t-along .t-seam{animation:t-spin 3.2s ease-in-out infinite alternate}
+  .ab-tech .t-across{animation:t-across 1.6s ease-in-out infinite alternate}
+  .ab-tech .t-strum .t-fibers{animation:t-strum .2s linear infinite alternate}
+}
+@keyframes t-press{0%,100%{transform:scale(1.12)}20%,80%{transform:scale(.94)}}
+@keyframes t-knot{0%,15%{opacity:.6;transform:scale(1)}75%{opacity:.08;transform:scale(.55)}100%{opacity:.6;transform:scale(1)}}
+@keyframes t-ring{0%,15%{opacity:0;transform:scale(1)}30%{opacity:.7}70%,100%{opacity:0;transform:scale(2.3)}}
+@keyframes t-stretch{0%,25%{transform:scaleX(.84)}65%,85%{transform:scaleX(1.04)}100%{transform:scaleX(.84)}}
+@keyframes t-arr-l{0%,25%{transform:translateX(14px);opacity:.3}65%,85%{transform:translateX(0);opacity:1}100%{transform:translateX(14px);opacity:.3}}
+@keyframes t-arr-r{0%,25%{transform:translateX(-14px);opacity:.3}65%,85%{transform:translateX(0);opacity:1}100%{transform:translateX(-14px);opacity:.3}}
+@keyframes t-along{from{transform:translateX(-72px)}to{transform:translateX(72px)}}
+@keyframes t-spin{from{transform:rotate(-200deg)}to{transform:rotate(200deg)}}
+@keyframes t-across{from{transform:translateY(-34px)}to{transform:translateY(34px)}}
+@keyframes t-strum{from{transform:translateY(-.8px)}to{transform:translateY(.8px)}}
