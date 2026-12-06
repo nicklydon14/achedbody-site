@@ -1,0 +1,234 @@
+{
+  "_comment": "Settings for /ultimate-guide-to-trigger-point-therapy/. Nick's copy lives in trigger-source.html. Rebuild: python3 _build/build_stretch.py --page trigger",
+  "url": "ultimate-guide-to-trigger-point-therapy/",
+  "h1": "Ultimate Guide to Trigger Pointing",
+  "author": "Nick Lydon",
+  "authorInitials": "NL",
+  "updated": "2026-12-06",
+  "_updated": "Change only for significant edits to the page. Typos and link fixes don't count.",
+  "datePublished": null,
+  "seo": {
+    "title": "Ultimate guide to Trigger Point Therapy - The Ached Body",
+    "description": "Master trigger point therapy with the ultimate guide. Learn how to find and release muscle knots in every area of your body."
+  },
+  "hero": {
+    "image": "assets/trigger/hero.jpg",
+    "alt": "Ached Body line drawing of the body with trigger point spots marked, titled Ultimate Guide to Trigger Pointing",
+    "spots": [
+      [
+        112,
+        402
+      ],
+      [
+        68,
+        330
+      ],
+      [
+        118,
+        234
+      ],
+      [
+        253,
+        252
+      ],
+      [
+        292,
+        208
+      ],
+      [
+        270,
+        172
+      ],
+      [
+        254,
+        80
+      ],
+      [
+        300,
+        112
+      ]
+    ],
+    "_note": "Placeholder until Nick shoots a hero photo. Swap the file (1200x630) and the alt text here."
+  },
+  "labels": {
+    "one": "technique",
+    "many": "techniques",
+    "eyebrow": "Technique",
+    "chips": "Techniques in this section",
+    "crumb": "Trigger point therapy"
+  },
+  "related": {
+    "label": "Pillar guide",
+    "title": "The Ultimate Guide To Stretching",
+    "url": "ultimate-stretch/"
+  },
+  "kit": {
+    "show": false,
+    "embed": "",
+    "tag": "trigger-guide"
+  },
+  "closing": null,
+  "leadSections": {
+    "General Trigger Pointing How To (READ FIRST)": {
+      "id": "how-to",
+      "short": "How to trigger point"
+    },
+    "Bare Essentials (tools for trigger point)": {
+      "id": "tools",
+      "short": "Tools"
+    }
+  },
+  "areas": {
+    "Trigger Point Your Foot": {
+      "id": "feet",
+      "short": "Feet",
+      "guide": "fix-your-feet/",
+      "spot": [
+        112,
+        402
+      ]
+    },
+    "Trigger Pointing Your Calves": {
+      "id": "calves",
+      "short": "Calves",
+      "guide": "fix-your-calves/",
+      "spot": [
+        292,
+        322
+      ]
+    },
+    "Tibialis Anterior Trigger Point": {
+      "id": "shins",
+      "short": "Shins",
+      "guide": "fix-your-anterior-tibialis/",
+      "spot": [
+        68,
+        330
+      ]
+    },
+    "Hamstring Muscle Trigger Point": {
+      "id": "hamstrings",
+      "short": "Hamstrings",
+      "guide": "fix-your-hamstrings/",
+      "spot": [
+        253,
+        252
+      ],
+      "opener": "/images/Hamstrings-2.jpg"
+    },
+    "Trigger Point in Your Quad": {
+      "id": "quads",
+      "short": "Quads",
+      "guide": "fix-your-quads/",
+      "spot": [
+        118,
+        234
+      ]
+    },
+    "How To Trigger Point Your Vastus Lateralis": {
+      "id": "vastus-lateralis",
+      "short": "Vastus Lateralis",
+      "spot": [
+        134,
+        232
+      ]
+    },
+    "Trigger Pointing For Your Glutes - Piriformis Release, External Rotators": {
+      "id": "glutes",
+      "short": "Glutes",
+      "guide": "fix-your-glutes/",
+      "spot": [
+        292,
+        208
+      ]
+    },
+    "Trigger Pointing Your Hip Flexors": {
+      "id": "hip-flexors",
+      "short": "Hip Flexors",
+      "guide": "fix-your-hip-flexors/",
+      "spot": [
+        73,
+        196
+      ]
+    },
+    "Get Rid Of Your Lower Back Pain": {
+      "id": "lower-back",
+      "short": "Lower Back",
+      "spot": [
+        270,
+        172
+      ]
+    },
+    "Abdominal Trigger Points": {
+      "id": "abs",
+      "short": "Abs",
+      "guide": "fix-your-abs/",
+      "spot": [
+        98,
+        148
+      ]
+    },
+    "Opening Up Your Chest With Trigger Pointing": {
+      "id": "chest",
+      "short": "Chest",
+      "spot": [
+        104,
+        98
+      ]
+    },
+    "How To Trigger Point Your Rotator Cuff": {
+      "id": "rotator-cuff",
+      "short": "Rotator Cuff",
+      "spot": [
+        300,
+        112
+      ]
+    },
+    "Trigger Pointing Your Trapezius Muscle": {
+      "id": "traps",
+      "short": "Traps",
+      "spot": [
+        254,
+        80
+      ]
+    },
+    "Deltoid Trigger Point Therapy": {
+      "id": "deltoids",
+      "short": "Deltoids",
+      "spot": [
+        132,
+        86
+      ]
+    },
+    "Triceps Trigger Point": {
+      "id": "triceps",
+      "short": "Triceps",
+      "spot": [
+        322,
+        128
+      ]
+    },
+    "Fixing Your Neck": {
+      "id": "neck",
+      "short": "Neck",
+      "spot": [
+        254,
+        62
+      ]
+    },
+    "Paying Attention To Your Jaw": {
+      "id": "jaw",
+      "short": "Jaw",
+      "spot": [
+        98,
+        44
+      ]
+    }
+  },
+  "leadAnims": {
+    "pressure-pin": "pin",
+    "pin-and-stretch": "pin-stretch",
+    "roll-with-the-belly": "roll-with",
+    "roll-across-the-belly": "roll-across"
+  }
+}
