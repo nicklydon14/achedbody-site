@@ -500,9 +500,7 @@ def main():
     hero = (f'<figure class="ab-s-hero-fig"><picture><source type="image/avif" srcset="/{hero_img[:-4]}.avif">'
             f'<img src="/{hero_img}" width="1200" height="630" alt="{esc(CFG["hero"]["alt"])}" fetchpriority="high" decoding="async"></picture></figure>')
 
-    head = header()
-    toggle = (f'<button class="ab-theme" type="button" aria-pressed="false">{ICON_MOON}<span class="ab-theme-label">Dark mode</span></button>\n')
-    head = head.replace('<button class="ab-menu-btn"', toggle + '<button class="ab-menu-btn"', 1)
+    head = header()   # shared header, with the site's sun/moon theme switch
 
     og = B + hero_img
     crumbs = [("Home", B), ("Guides", B + "body-guides/"), ("Stretching", PAGE)]
@@ -547,7 +545,7 @@ def main():
 {head_common("/")}
 <link rel="preload" as="image" href="/{hero_img[:-4]}.avif" type="image/avif">
 <style>{style}</style>
-<script>(function(d){{d.className+=' js';try{{var t=localStorage.getItem('ab-theme')}}catch(e){{}}if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.setAttribute('data-theme',t||'light')}})(document.documentElement)</script>
+<script>document.documentElement.className+=' js'</script>
 <script type="application/ld+json">{jsonld(graph)}</script>
 </head>
 <body class="ab-home ab-pg">
@@ -592,7 +590,9 @@ def main():
 </body>
 </html>
 '''
-    out = out.replace(f'href="{B}', 'href="/')
+    # Site links in the page body become root-relative; the head keeps absolute canonical/og URLs
+    head_part, body_part = out.split("<body", 1)
+    out = head_part + "<body" + body_part.replace(f'href="{B}', 'href="/')
     check(out, "ultimate-stretch/index.html")
     write("ultimate-stretch/index.html", out)
     touch_sitemap([PAGE])

@@ -22,7 +22,7 @@ NAV = [
     ("ultimate-stretch/", "How to stretch", None),
     ("ultimate-guide-to-trigger-point-therapy/", "How to trigger point", None),
     ("body-guides/", "Body guides", "guides"),
-    ("#tools", "Tools", None),
+    ("tools/", "Tools", "tools"),
     (CHANNEL + "/videos", "Videos", None),
     ("products-and-services/", "Work with me", None),
 ]
@@ -107,9 +107,33 @@ def css(*names):
     return out
 
 
+# Theme: a sun/moon switch left of the logo on every page. THEME_HEAD sets the saved theme before the first paint.
+THEME_HEAD = "<script>try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>"
+# Sun/moon switch left of the logo. Sun on the left (light), moon on the right (dark); the knob slides to the active one.
+TOGGLE = ('<button type="button" class="ab-switch" id="ab-theme" role="switch" aria-checked="false" aria-label="Dark mode">'
+          '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+          '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+          '<span class="knob" aria-hidden="true"></span></button>')
+TOGGLE_JS = """{ const r = document.documentElement, b = document.getElementById('ab-theme');
+  const sync = () => b.setAttribute('aria-checked', r.dataset.theme === 'dark');
+  b.addEventListener('click', () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('ab-theme', r.dataset.theme); } catch (e) {} sync(); });
+  sync(); }"""
+
+
+# Google Analytics 4 (stream "Ached Body"). Loads only on achedbody.com, so Cloudflare previews and local tests
+# don't send data. window.abTrack(name, params) sends the tool and pain-finder events.
+GA_ID = "G-N31V4D8FBY"
+GA_HEAD = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+           "window.abTrack=function(n,p){try{gtag('event',n,p)}catch(e){}};"
+           "if(/(^|\\.)achedbody\\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;"
+           f"g.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(g);"
+           f"gtag('js',new Date());gtag('config','{GA_ID}')}}</script>")
+
+
 def head_common(prefix="/"):
     """Favicons, theme colour and fonts. prefix is '' for the homepage (relative paths), '/' elsewhere."""
-    return (f'<meta name="theme-color" content="#1F3A33">\n'
+    return (THEME_HEAD + '\n' + GA_HEAD + '\n' + f'<meta name="theme-color" content="#1F3A33">\n'
             f'<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">\n'
             f'<link rel="icon" href="{prefix}favicon-32.png" sizes="32x32" type="image/png">\n'
             f'<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">\n'
@@ -126,9 +150,12 @@ def guide_menu():
     return [(g["url"], g["label"]) for g in guides]
 
 
-def header(current=None):
+def header(current=None, tools_href=None):
+    """tools_href: where 'Tools' points (default: the homepage toolkit). The theme switch sits just left of the logo."""
     links = []
     for href, label, key in NAV:
+        if label == "Tools" and tools_href:
+            href, key = tools_href, "tools"
         cur = ' aria-current="page" class="is-current"' if key and key == current else ""
         link = f'<a href="{esc(url(href) if not href.startswith("#") else B + href)}"{cur}>{esc(label)}</a>'
         if key == "guides":
@@ -136,14 +163,17 @@ def header(current=None):
             link = (f'<div class="ab-drop">{link}<ul class="ab-drop-menu" aria-label="Body guides">{items}'
                     f'<li class="ab-drop-all"><a href="{B}body-guides/">All body guides</a></li></ul></div>')
         links.append(link)
+    menu = '<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>\n'
+    nav = '<nav class="ab-nav" id="ab-nav" aria-label="Main">\n' + "\n".join(links) + '\n</nav>\n'
+    logo = f'<a class="ab-logo" href="{B}" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>\n'
+    logo = f'<div class="ab-brand">{TOGGLE}{logo}</div>\n'
+    inner = logo + menu + nav
     return ('<a class="ab-skip" href="#main">Skip to content</a>\n'
-            '<header class="ab-header ab-dark">\n<div class="ab-wrap">\n'
-            f'<a class="ab-logo" href="{B}" aria-label="achedbody home">ached<i aria-hidden="true"></i>body</a>\n'
-            '<button class="ab-menu-btn" type="button" aria-expanded="false" aria-controls="ab-nav">Menu</button>\n'
-            '<nav class="ab-nav" id="ab-nav" aria-label="Main">\n' + "\n".join(links) + '\n</nav>\n</div>\n</header>')
+            '<header class="ab-header ab-dark">\n<div class="ab-wrap">\n' + inner + '</div>\n</header>')
 
 
-def footer():
+def footer(tools_href=None):
+    tools = tools_href or B + "tools/"
     return f'''<footer class="ab-footer ab-dark">
 <div class="ab-wrap">
 <div class="ab-fcols">
@@ -161,7 +191,7 @@ def footer():
 </nav>
 <nav class="ab-fcol" aria-label="achedbody">
 <p class="ab-fcol-title">achedbody</p>
-<a href="{B}#tools">Tools</a>
+<a href="{tools}">Tools</a>
 <a href="{B}blog/">Blog</a>
 <a href="{B}products-and-services/">Work with me</a>
 <a href="{B}about/">About</a>
@@ -174,9 +204,11 @@ def footer():
 </nav>
 </div>
 <p class="ab-disclaimer">achedbody content is for education, not medical advice. See a doctor for sudden, severe or worsening pain, numbness, swelling, or pain after a fall.</p>
+<p class="ab-fbottom"><a href="{B}sitemap/">Sitemap</a></p>
 </div>
 </footer>
-<script>(function(){{var b=document.querySelector('.ab-menu-btn'),n=document.getElementById('ab-nav');if(b&&n)b.addEventListener('click',function(){{var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')}})}})();</script>'''
+<script>(function(){{var b=document.querySelector('.ab-menu-btn'),n=document.getElementById('ab-nav');if(b&&n)b.addEventListener('click',function(){{var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')}})}})();</script>
+<script>{TOGGLE_JS}</script>'''
 
 
 def body_sprite():
@@ -216,14 +248,22 @@ def check(out, name):
 
 
 def write(rel_path, out):
+    """Write a generated file. When a page's HTML actually changes, its sitemap.xml lastmod becomes today."""
     p = os.path.join(ROOT, rel_path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
+    if old == out:
+        return False
     with open(p, "w", encoding="utf-8") as f:
         f.write(out)
+    if rel_path.endswith("index.html"):
+        d = os.path.dirname(rel_path)
+        touch_sitemap([B + (d + "/" if d else "")])
+    return True
 
 
 def touch_sitemap(locs):
-    """Set lastmod to today for these absolute URLs."""
+    """Set lastmod to today for these absolute URLs (write() calls this for pages whose HTML changed)."""
     sm = os.path.join(ROOT, "sitemap.xml")
     with open(sm, encoding="utf-8") as f:
         xml = f.read()

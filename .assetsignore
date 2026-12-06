@@ -7,3 +7,4 @@ _build
 wrangler.jsonc
 *.py
 .DS_Store
+CLAUDE.md

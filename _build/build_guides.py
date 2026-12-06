@@ -183,14 +183,13 @@ def main():
     videos = load_videos()
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guide.template.html"), encoding="utf-8") as f:
         tpl = f.read()
-    style = css("ab-home.css", "ab-guide.css")
+    style = css("ab-home.css", "ab-guide.css", "ab-theme.css", "ab-dark.css")
     pages = []
     for g in data["guides"]:
         rel, nv, groups = build(g, areas, videos, tpl, style)
         pages.append(url(g["url"]))
         print(f"{rel:42} videos: {nv}  groups: {', '.join(groups)}")
     pages.append(build_index(data, areas, videos, style, load("home.json").get("areaOrder", [])))
-    touch_sitemap(pages)
 
 
 if __name__ == "__main__":

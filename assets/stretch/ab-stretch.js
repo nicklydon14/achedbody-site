@@ -1,22 +1,10 @@
-/* /ultimate-stretch/: theme toggle, reading progress, current-area highlight, mobile jump sheet,
+/* /ultimate-stretch/: reading progress, current-area highlight, mobile jump sheet,
    gallery counters, lightbox, click-to-load videos. No network calls until a video is clicked. */
 (function () {
   var d = document, root = d.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Theme toggle (the page sets data-theme before paint; see the inline script in <head>)
-  var tb = d.querySelector('.ab-theme');
-  function syncTheme() {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    if (tb) { tb.setAttribute('aria-pressed', dark ? 'true' : 'false'); }
-  }
-  if (tb) tb.addEventListener('click', function () {
-    var dark = root.getAttribute('data-theme') !== 'dark';
-    root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    try { localStorage.setItem('ab-theme', dark ? 'dark' : 'light'); } catch (e) {}
-    syncTheme();
-  });
-  syncTheme();
+  // Dark mode: the site-wide sun/moon switch in the shared header handles it.
 
   // Reading progress
   var bar = d.querySelector('.ab-progress span');
