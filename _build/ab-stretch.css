@@ -94,6 +94,15 @@ h2:hover .ab-anchor,h3:hover .ab-anchor,.ab-anchor:focus{opacity:1}
 @media (max-width:600px){.ab-opener{padding:18px}.ab-opener-fig{flex-basis:100%;height:180px}.ab-chips-s{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-right:-18px;padding-right:18px}.ab-chips-s li{flex:0 0 auto}.ab-chips-s a{min-height:44px}}
 
 /* Stretch card */
+/* Trigger point guide: sections that aren't body areas (basics, tools) and the tools line in openers */
+.ab-lead-sec>h2{font-size:clamp(30px,5vw,36px);line-height:1.1}
+.ab-lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ab-lead-card{background:var(--s-card);border-radius:var(--ab-radius-card);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.ab-lead-card h3{font-size:24px;line-height:1.15;margin:0}
+.ab-lead-card .ab-flow p{margin:0}
+@media (max-width:700px){.ab-lead-grid{grid-template-columns:1fr}.ab-lead-card{padding:18px}}
+.ab-tp-tools{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--s-text)}
+.ab-tp-tools strong{color:var(--s-head);font:inherit;font-weight:600}
 .ab-scard{display:flex;flex-direction:column;gap:16px;padding-top:8px;border-top:1px solid var(--s-line)}
 .ab-eyebrow-s{font:500 12px/1.2 var(--ab-font-body);letter-spacing:1px;text-transform:uppercase;color:var(--s-muted);padding-top:16px}
 .ab-scard h3{font-size:30px;line-height:1.15}

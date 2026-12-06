@@ -9,13 +9,16 @@ name from ultimate-stretch-images.json ("name"), else the original file's stem.
 Writes assets/stretch/img/manifest.json: {"/images/x.jpg": {"name", "w", "h", "widths"}}.
 Skips files that are already up to date.
 
-    python3 _build/stretch_images.py
+    python3 _build/stretch_images.py [--page trigger]
 """
 import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "assets", "stretch", "img")
+PAGES = {"stretch": ("stretch-source.html", "assets/stretch/img", "ultimate-stretch-images.json"),
+         "trigger": ("trigger-source.html", "assets/trigger/img", "ultimate-trigger-images.json")}
+SOURCE, IMG, NAMES = PAGES[sys.argv[sys.argv.index("--page") + 1] if "--page" in sys.argv else "stretch"]
+OUT = os.path.join(ROOT, IMG)
 WIDTHS = (400, 800, 1200)
 TMP = os.path.join(HERE, ".img-tmp")  # rotated copies; not served (.assetsignore excludes _build)
 sys.path.insert(0, HERE)
@@ -85,7 +88,7 @@ def stem(src):
 
 
 def main():
-    blocks = parse(open(os.path.join(HERE, "stretch-source.html"), encoding="utf-8").read())
+    blocks = parse(open(os.path.join(HERE, SOURCE), encoding="utf-8").read())
     srcs = []
     for b in blocks:
         if b["t"] == "img" and b["src"] not in srcs:
@@ -95,12 +98,14 @@ def main():
                 for m in re.findall(r'href="(/images/[^"]+\.(?:jpe?g|png|webp))"', h, re.I):
                     if m not in srcs:
                         srcs.append(m)
-    meta = json.load(open(os.path.join(HERE, "ultimate-stretch-images.json"), encoding="utf-8")) \
-        if os.path.exists(os.path.join(HERE, "ultimate-stretch-images.json")) else {}
+    meta = json.load(open(os.path.join(HERE, NAMES), encoding="utf-8")) \
+        if os.path.exists(os.path.join(HERE, NAMES)) else {}
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(TMP, exist_ok=True)
     manifest, made = {}, 0
     for src in srcs:
+        if src.lower().endswith(".gif"):          # animated: served as is (converting would freeze it)
+            continue
         orig = os.path.join(ROOT, src.lstrip("/"))
         path, rotated = upright(orig, TMP)
         name = (meta.get(src) or {}).get("name") or stem(src)

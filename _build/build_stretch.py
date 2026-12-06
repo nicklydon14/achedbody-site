@@ -21,12 +21,31 @@ from ab_site import (B, ORG, ROOT, css, esc, footer, head_common, header, body_s
                      check, write, touch_sitemap, HALF)
 from stretch_parse import parse, text_of
 
-CFG = load("stretch.json")
+# One builder, two pillar guides. --page picks the settings; the stretching guide is the default.
+PAGES = {
+    "stretch": {"cfg": "stretch.json", "source": "stretch-source.html", "img": "assets/stretch/img",
+                "images": "ultimate-stretch-images.json", "videos": "stretch-videos.json"},
+    "trigger": {"cfg": "trigger.json", "source": "trigger-source.html", "img": "assets/trigger/img",
+                "images": "ultimate-trigger-images.json", "videos": "trigger-videos.json"},
+}
+KEY = sys.argv[sys.argv.index("--page") + 1] if "--page" in sys.argv else "stretch"
+P = PAGES[KEY]
+CFG = load(P["cfg"])
 PAGE = B + CFG["url"]
-IMG_DIR = "/assets/stretch/img/"
-MANIFEST = json.load(open(os.path.join(ROOT, "assets/stretch/img/manifest.json"), encoding="utf-8"))
-META = load("ultimate-stretch-images.json")
-VIDEO_CACHE = os.path.join(HERE, "stretch-videos.json")
+OUT = CFG["url"] + "index.html"
+IMG_DIR = "/" + P["img"] + "/"
+MANIFEST = json.load(open(os.path.join(ROOT, P["img"], "manifest.json"), encoding="utf-8"))
+META = load(P["images"]) if os.path.exists(os.path.join(HERE, P["images"])) else {}
+VIDEO_CACHE = os.path.join(HERE, P["videos"])
+# Labels (the stretching guide's are the defaults)
+LBL = {"one": "stretch", "many": "stretches", "eyebrow": "Stretch", "chips": "Stretches in this section",
+       "crumb": "Stretching", **CFG.get("labels", {})}
+RELATED = CFG.get("related", {"label": "Pillar guide", "title": "The Ultimate Guide To Trigger Point Therapy",
+                              "url": "ultimate-guide-to-trigger-point-therapy/"})
+
+
+def count(n):
+    return f'{n} {LBL["one"] if n == 1 else LBL["many"]}'
 
 ICON_BULB = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
              '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>')
@@ -89,11 +108,12 @@ def structure(blocks):
         if b["t"] == "h" and b["level"] == 1:
             continue
         if b["t"] == "h" and b["level"] == 2:
-            if b["text"] == CFG["closing"]:
+            if b["text"] == CFG.get("closing"):
                 closing = {"title": b["text"], "blocks": []}
                 cur_area = cur_card = cur_sub = None
                 continue
-            cur_area = {"title": b["text"], "pre": [], "cards": [], **CFG["areas"][b["text"]]}
+            lead = CFG.get("leadSections", {}).get(b["text"])
+            cur_area = {"title": b["text"], "pre": [], "cards": [], "lead": bool(lead), **(lead or CFG["areas"][b["text"]])}
             areas.append(cur_area)
             cur_card = cur_sub = None
             continue
@@ -252,6 +272,8 @@ def lvl_num(label, k):
     return m.group(1) if m else k
 
 
+DASH = re.compile(r"^\s*[-–]\s?\S")
+DASH_HTML = re.compile(r"(?<=>)\s*[-–]\s?|^\s*[-–]\s?")
 LEVEL_ALONE = re.compile(r"^Level \d+( \(bonus\))?:?$")
 
 
@@ -324,6 +346,14 @@ def flow(blocks, vmeta):
             emit('<div class="ab-vids">' + "".join(video_facade(v, vmeta) for v in run) + '</div>')
         elif b["t"] == "list":
             emit(lightbox_links(lst(b)))
+        elif b["t"] == "p" and DASH.match(text_of(b["html"])) and i + 1 < len(blocks) \
+                and blocks[i + 1]["t"] == "p" and DASH.match(text_of(blocks[i + 1]["html"])):
+            # Lines typed as "-item" (the trigger point tools list) are a list: the dash becomes the bullet
+            items = [b["html"]]
+            while i + 1 < len(blocks) and blocks[i + 1]["t"] == "p" and DASH.match(text_of(blocks[i + 1]["html"])):
+                i += 1
+                items.append(blocks[i]["html"])
+            emit('<ul class="ab-ul">' + "".join(f"<li>{DASH_HTML.sub('', x, count=1)}</li>" for x in items) + '</ul>')
         elif b["t"] == "p":
             h = lightbox_links(b["html"])
             t = text_of(h)
@@ -352,6 +382,53 @@ def flow(blocks, vmeta):
     return "\n".join(out)
 
 
+TOOLS_RX = re.compile(r"^\s*Tools I like to use:?\s*", re.I)
+
+
+def take_tools(blocks):
+    """'Tools I like to use:' and its list (the next paragraph, or the same line) move into the area's opener card.
+    The words stay as they are; the '…' line that separated them from the copy is a divider and is dropped."""
+    out, tools, i = [], "", 0
+    while i < len(blocks):
+        b = blocks[i]
+        if not tools and b["t"] == "p" and TOOLS_RX.match(text_of(b["html"])):
+            rest = re.sub(r"^\s*(<(strong|b)>)?\s*Tools I like to use:?\s*(</(strong|b)>)?\s*", "", b["html"], flags=re.I).strip()
+            j = i + 1
+            if not text_of(rest):                     # the list is the next paragraph (an image may sit in between)
+                while j < len(blocks) and blocks[j]["t"] == "img":
+                    out.append(blocks[j])
+                    j += 1
+                if j < len(blocks) and blocks[j]["t"] == "p":
+                    rest = blocks[j]["html"]
+                    j += 1
+            while j < len(blocks) and blocks[j]["t"] == "p" and text_of(blocks[j]["html"]) in ("…", "...", ""):
+                j += 1
+            tools = f'<p class="ab-tp-tools"><strong>Tools I like to use:</strong> {rest.strip()}</p>'
+            i = j
+            continue
+        out.append(b)
+        i += 1
+    return tools, out
+
+
+def lead_html(a, vmeta):
+    """A guide section that isn't a body area (the trigger point basics and tools): heading, copy, then its parts as cards."""
+    hid = "h-" + a["id"]
+    out = [f'<section class="ab-sarea ab-lead-sec" id="{a["id"]}" data-short="{esc(a["short"])}" aria-labelledby="{hid}">',
+           f'<h2 id="{hid}">{esc(a["title"])}{anchor(a["id"], a["title"])}</h2>']
+    if a["pre"]:
+        out.append(f'<div class="ab-flow">{flow(a["pre"], vmeta)}</div>')
+    if a["cards"]:
+        cards = []
+        for c in a["cards"]:
+            c["id"] = a["id"] + "-" + slug(c["title"])
+            cards.append(f'<section class="ab-lead-card" id="{c["id"]}" aria-labelledby="h-{c["id"]}"><h3 id="h-{c["id"]}">{esc(c["title"])}</h3>'
+                         f'<div class="ab-flow">{flow(c["blocks"], vmeta)}</div></section>')
+        out.append(f'<div class="ab-lead-grid">{"".join(cards)}</div>')
+    out.append('</section>')
+    return "\n".join(out)
+
+
 def anchor(id_, label):
     return f'<a class="ab-anchor" href="#{id_}" aria-label="Link to {esc(label)}">#</a>'
 
@@ -367,10 +444,12 @@ def area_html(a, vmeta):
     cards = [c for c in a["cards"]]
     stretches = [c for c in cards if not is_video_card(c)]
     n = len(stretches)
-    count = f'{n} stretch{"es" if n != 1 else ""}'
-    # Opener image: the area's diagram (first photo above the first stretch), else the body figure
-    region = next((b for b in a["pre"] if b["t"] == "img"), None)
-    pre = [b for b in a["pre"] if b is not region]
+    if a.get("lead"):
+        return lead_html(a, vmeta), 0
+    tools, pre_blocks = take_tools(a["pre"])
+    # Opener image: the area's diagram (first photo above the first stretch, or the one set in the config), else the body figure
+    region = next((b for b in pre_blocks if b["t"] == "img" and (not a.get("opener") or b["src"] == a["opener"])), None)
+    pre = [b for b in pre_blocks if b is not region]
     if region:
         fig = f'<figure class="ab-opener-fig">{picture(region["src"], alt_for(region), "200px")}</figure>'
     else:
@@ -388,9 +467,10 @@ def area_html(a, vmeta):
     hid = "h-" + a["id"]
     out = [f'<section class="ab-sarea" id="{a["id"]}" data-short="{esc(a["short"])}" aria-labelledby="{hid}">',
            f'<div class="ab-opener">{fig}<div class="ab-opener-text">'
-           f'<div class="ab-opener-meta"><span class="ab-tag">{esc(a["short"])}</span><span>{count}</span></div>'
+           f'<div class="ab-opener-meta"><span class="ab-tag">{esc(a["short"])}</span>{f"<span>{count(n)}</span>" if n else ""}</div>'
            f'<h2 id="{hid}">{esc(a["title"])}{anchor(a["id"], a["title"])}</h2>'
-           f'<ul class="ab-chips-s" aria-label="Stretches in this section">{"".join(chips)}</ul>{guide}</div></div>']
+           + (f'<ul class="ab-chips-s" aria-label="{LBL["chips"]}">{"".join(chips)}</ul>' if chips else "")
+           + tools + f'{guide}</div></div>']
     if pre:
         out.append(f'<div class="ab-flow">{flow(pre, vmeta)}</div>')
     k = 0
@@ -398,7 +478,7 @@ def area_html(a, vmeta):
         eyebrow = ""
         if not is_video_card(c):
             k += 1
-            eyebrow = f'<p class="ab-eyebrow-s">Stretch {k} of {n} · {esc(a["short"])}</p>'
+            eyebrow = f'<p class="ab-eyebrow-s">{LBL["eyebrow"]} {k} of {n} · {esc(a["short"])}</p>'
         subs = "".join(
             f'<section class="ab-svar" id="{c["id"]}-{slug(s["title"])}" aria-labelledby="h-{c["id"]}-{slug(s["title"])}">'
             f'<h4 id="h-{c["id"]}-{slug(s["title"])}">{esc(s["title"])}</h4><div class="ab-flow">{flow(s["blocks"], vmeta)}</div></section>'
@@ -429,8 +509,8 @@ def related_html():
     items = "".join(f'<li><a href="{B}{u.lstrip("/")}">{esc(l.replace("Fix your ", "").capitalize() if l.lower().startswith("fix your") else l)}'
                     f'<small>Body guide</small></a></li>' for u, l in guide_menu())
     return ('<section class="ab-rel-s" aria-labelledby="h-related"><h2 id="h-related">Related guides</h2>'
-            f'<a class="ab-feature" href="{B}ultimate-guide-to-trigger-point-therapy/"><span><small>Pillar guide</small>'
-            '<strong>The Ultimate Guide To Trigger Point Therapy</strong></span><span aria-hidden="true">→</span></a>'
+            f'<a class="ab-feature" href="{B}{RELATED["url"]}"><span><small>{esc(RELATED["label"])}</small>'
+            f'<strong>{esc(RELATED["title"])}</strong></span><span aria-hidden="true">→</span></a>'
             f'<ul class="ab-rel-grid">{items}</ul></section>')
 
 
@@ -439,8 +519,9 @@ def render_hero():
     sys.path.insert(0, HERE)
     from render_images import shot, FONTS, BODY_CSS
     from ab_site import RINGS
+    spots = CFG["hero"].get("spots") or [(98, 148), (118, 234), (253, 252), (292, 208), (292, 322), (128, 84), (71, 386)]
     dots = "".join(f'<circle cx="{x}" cy="{y}" r="12" fill="#E2632B" opacity=".25"/><circle cx="{x}" cy="{y}" r="5" fill="#E2632B"/>'
-                   for x, y in [(98, 148), (118, 234), (253, 252), (292, 208), (292, 322), (128, 84), (71, 386)])
+                   for x, y in spots)
     page = f'''<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>
 html,body{{margin:0;width:1200px;height:630px;background:#1F3A33;overflow:hidden}}{BODY_CSS}
 svg.fig{{position:absolute;right:40px;top:20px;width:500px;height:590px;--b-fill:rgba(168,191,163,.12);--b-stroke:#A8BFA3;--b-sw:1.5;--b-lw:.9;--b-lo:.55}}
@@ -463,7 +544,7 @@ p{{position:absolute;left:72px;top:72px;margin:0;font:500 22px 'Inter';color:#A8
 def main():
     if "--hero" in sys.argv or not os.path.exists(os.path.join(ROOT, CFG["hero"]["image"])):
         render_hero()
-    src = open(os.path.join(HERE, "stretch-source.html"), encoding="utf-8").read()
+    src = open(os.path.join(HERE, P["source"]), encoding="utf-8").read()
     blocks = parse(src)
     intro, areas, closing = structure(blocks)
     for a in areas:
@@ -480,6 +561,8 @@ def main():
         area_parts.append(h)
         a["n"] = n
         total += n
+    leads = [a for a in areas if a.get("lead")]
+    areas = [a for a in areas if not a.get("lead")]
 
     # Intro: first line as the lead paragraph
     intro_html = ""
@@ -491,9 +574,9 @@ def main():
 
     tiles = "".join(
         f'<li><a class="ab-tile" href="#{a["id"]}">{body_icon(a["spot"])}<span class="ab-tile-name">{esc(a["short"])}</span>'
-        f'<span class="ab-tile-n">{a["n"]} stretch{"es" if a["n"] != 1 else ""}</span></a></li>' for a in areas)
-    toc = "".join(f'<a href="#{a["id"]}" data-area="{a["id"]}">{esc(a["short"])}</a>' for a in areas)
-    sheet = "".join(f'<li><a href="#{a["id"]}" data-area="{a["id"]}">{esc(a["short"])}<small>{a["n"]}</small></a></li>' for a in areas)
+        + (f'<span class="ab-tile-n">{count(a["n"])}</span>' if a["n"] else "") + '</a></li>' for a in areas)
+    toc = "".join(f'<a href="#{a["id"]}" data-area="{a["id"]}">{esc(a["short"])}</a>' for a in leads + areas)
+    sheet = "".join(f'<li><a href="#{a["id"]}" data-area="{a["id"]}">{esc(a["short"])}<small>{a["n"] or ""}</small></a></li>' for a in leads + areas)
 
     disclaimer = re.search(r'<p class="ab-disclaimer">(.*?)</p>', footer()).group(1)
     hero_img = CFG["hero"]["image"]
@@ -503,7 +586,7 @@ def main():
     head = header()   # shared header, with the site's sun/moon theme switch
 
     og = B + hero_img
-    crumbs = [("Home", B), ("Guides", B + "body-guides/"), ("Stretching", PAGE)]
+    crumbs = [("Home", B), ("Guides", B + "body-guides/"), (LBL["crumb"], PAGE)]
     graph = [ORG,
              {"@type": "Article", "@id": PAGE + "#article", "headline": CFG["h1"], "description": CFG["seo"]["description"],
               "author": {"@type": "Person", "name": CFG["author"], "url": B + "about/"}, "publisher": {"@id": B + "#org"},
@@ -555,11 +638,11 @@ def main():
 <main id="main">
 <div class="ab-wrap ab-s-top">
 <nav class="ab-crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="{B}">Home</a></li><li><a href="{B}body-guides/">Guides</a></li><li><span aria-current="page">Stretching</span></li>
+<li><a href="{B}">Home</a></li><li><a href="{B}body-guides/">Guides</a></li><li><span aria-current="page">{esc(LBL["crumb"])}</span></li>
 </ol></nav>
 <section class="ab-s-hero" aria-labelledby="ab-h1">
 <div class="ab-s-hero-text">
-<ul class="ab-tags" aria-label="In this guide"><li>{total} stretches</li><li>{len(areas)} body areas</li></ul>
+<ul class="ab-tags" aria-label="In this guide"><li>{count(total)}</li><li>{len(areas)} body areas</li></ul>
 <h1 id="ab-h1">{esc(CFG["h1"])}</h1>
 <div class="ab-byline"><span class="ab-byline-av" aria-hidden="true">{esc(CFG["authorInitials"])}</span><div><strong>By {esc(CFG["author"])}</strong><span>Updated <time datetime="{CFG["updated"]}">{upd_label}</time></span></div></div>
 <div class="ab-s-intro">{intro_html}</div>
@@ -576,7 +659,7 @@ def main():
 <nav class="ab-toc" aria-label="On this page"><p class="ab-toc-title">On this page</p>{toc}<a class="ab-top-link" href="#main">{ICON_UP}Back to top</a></nav>
 <article class="ab-s-article">
 {chr(10).join(area_parts)}
-{closing_html(closing)}
+{closing_html(closing) if closing else ""}
 {related_html()}
 </article>
 </div>
@@ -593,10 +676,10 @@ def main():
     # Site links in the page body become root-relative; the head keeps absolute canonical/og URLs
     head_part, body_part = out.split("<body", 1)
     out = head_part + "<body" + body_part.replace(f'href="{B}', 'href="/')
-    check(out, "ultimate-stretch/index.html")
-    write("ultimate-stretch/index.html", out)
+    check(out, OUT)
+    write(OUT, out)
     touch_sitemap([PAGE])
-    print(f"ultimate-stretch/index.html: {len(areas)} areas, {total} stretches, {len(vids)} videos, {len(out) // 1024} KB")
+    print(f"{OUT}: {len(areas)} areas, {count(total)}, {len(vids)} videos, {len(out) // 1024} KB")
 
 
 if __name__ == "__main__":

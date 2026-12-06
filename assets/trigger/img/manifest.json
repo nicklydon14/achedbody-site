@@ -1,0 +1,415 @@
+{
+ "/images/foot-reflexology-image-for-color-coded.webp": {
+  "name": "foot-reflexology-image-for-color-coded",
+  "w": 1280,
+  "h": 1708,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/foot-trigger-point-front-1.png": {
+  "name": "foot-trigger-point-front-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/foot-trigger-point-lateral-1.png": {
+  "name": "foot-trigger-point-lateral-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/foot-trigger-point-medial-view.png": {
+  "name": "foot-trigger-point-medial-view",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/calf-strain800white.jpg": {
+  "name": "calf-strain800white",
+  "w": 800,
+  "h": 426,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "/images/calf-trigger-point-pvc-roller-gastroc.jpg": {
+  "name": "calf-trigger-point-pvc-roller-gastroc",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/calf-trigger-point-lacrosse-ball-soleus.jpg": {
+  "name": "calf-trigger-point-lacrosse-ball-soleus",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/calf-trigger-medial-gastroc-relaxed-foot.png": {
+  "name": "calf-trigger-medial-gastroc-relaxed-foot",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/calf-trigger-medial-gastroc-dorsi-flex.png": {
+  "name": "calf-trigger-medial-gastroc-dorsi-flex",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/a-tibialis-location.jpg": {
+  "name": "a-tibialis-location",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/a-tibialis-trigger.jpg": {
+  "name": "a-tibialis-trigger",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hamstring-foam-trigger-point-leg-down.jpg": {
+  "name": "hamstring-foam-trigger-point-leg-down",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hamstring-foam-trigger-point-leg-extended.jpg": {
+  "name": "hamstring-foam-trigger-point-leg-extended",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/Hamstrings-2.jpg": {
+  "name": "hamstrings-2",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hamstring-foam-roll.jpg": {
+  "name": "hamstring-foam-roll",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/Biceps_femoris_image.jpg": {
+  "name": "biceps-femoris-image",
+  "w": 410,
+  "h": 500,
+  "widths": [
+   400,
+   410
+  ]
+ },
+ "/images/hamstring-foam-trigger-point-leg-relax.jpg": {
+  "name": "hamstring-foam-trigger-point-leg-relax",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/quad.jpg": {
+  "name": "quad",
+  "w": 2560,
+  "h": 2560,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/foam-roller.png": {
+  "name": "foam-roller",
+  "w": 1056,
+  "h": 712,
+  "widths": [
+   400,
+   800,
+   1056
+  ]
+ },
+ "/images/quad-foam-roll.jpg": {
+  "name": "quad-foam-roll",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/quad-foam-roll-leg-active-release.jpg": {
+  "name": "quad-foam-roll-leg-active-release",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/vastus-lateralis-quad-trigger-point.png": {
+  "name": "vastus-lateralis-quad-trigger-point",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/quad-trigger-point-mid-thigh.png": {
+  "name": "quad-trigger-point-mid-thigh",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/quad-trigger-point-flex-leg.png": {
+  "name": "quad-trigger-point-flex-leg",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/glute-diagram-for-overall-understanding.png": {
+  "name": "glute-diagram-for-overall-understanding",
+  "w": 644,
+  "h": 400,
+  "widths": [
+   400,
+   644
+  ]
+ },
+ "/images/glute-trigger-point-front-view.png": {
+  "name": "glute-trigger-point-front-view",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/glute-trigger-point-sit-lean-back.jpg": {
+  "name": "glute-trigger-point-sit-lean-back",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/Piriformis-muscle-diagram.jpg": {
+  "name": "piriformis-muscle-diagram",
+  "w": 450,
+  "h": 365,
+  "widths": [
+   400,
+   450
+  ]
+ },
+ "/images/Many-hipflexors.png": {
+  "name": "many-hipflexors",
+  "w": 650,
+  "h": 975,
+  "widths": [
+   400,
+   650
+  ]
+ },
+ "/images/ITBAND_TFL.jpg": {
+  "name": "itband-tfl",
+  "w": 944,
+  "h": 1024,
+  "widths": [
+   400,
+   800,
+   944
+  ]
+ },
+ "/images/Quadratus-lomborum-trigger-point-side-view-2.png": {
+  "name": "quadratus-lomborum-trigger-point-side-view-2",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/e73963_297079834ecc42d9a1af854d99e7c7c2mv2.jpg": {
+  "name": "e73963-297079834ecc42d9a1af854d99e7c7c2mv2",
+  "w": 490,
+  "h": 570,
+  "widths": [
+   400,
+   490
+  ]
+ },
+ "/images/abdominals.png": {
+  "name": "abdominals",
+  "w": 408,
+  "h": 285,
+  "widths": [
+   400,
+   408
+  ]
+ },
+ "/images/what-are-chest-muscles.jpg": {
+  "name": "what-are-chest-muscles",
+  "w": 929,
+  "h": 622,
+  "widths": [
+   400,
+   800,
+   929
+  ]
+ },
+ "/images/Anatomy-of-rotator-cuff-showing-tendon-and-muscles.png": {
+  "name": "anatomy-of-rotator-cuff-showing-tendon-and-muscles",
+  "w": 731,
+  "h": 338,
+  "widths": [
+   400,
+   731
+  ]
+ },
+ "/images/trapezius-muscles.png": {
+  "name": "trapezius-muscles",
+  "w": 350,
+  "h": 367,
+  "widths": [
+   350
+  ]
+ },
+ "/images/mid-trap.png": {
+  "name": "mid-trap",
+  "w": 450,
+  "h": 450,
+  "widths": [
+   400,
+   450
+  ]
+ },
+ "/images/anterior-delt.png": {
+  "name": "anterior-delt",
+  "w": 450,
+  "h": 450,
+  "widths": [
+   400,
+   450
+  ]
+ },
+ "/images/lateral-delt.png": {
+  "name": "lateral-delt",
+  "w": 450,
+  "h": 450,
+  "widths": [
+   400,
+   450
+  ]
+ },
+ "/images/C76-FF1-2.png": {
+  "name": "c76-ff1-2",
+  "w": 346,
+  "h": 500,
+  "widths": [
+   346
+  ]
+ },
+ "/images/tricep-trigger.png": {
+  "name": "tricep-trigger",
+  "w": 450,
+  "h": 450,
+  "widths": [
+   400,
+   450
+  ]
+ },
+ "/images/Posterior-neck-muscles-Activated-in-neck-extension-extensors-1.png": {
+  "name": "posterior-neck-muscles-activated-in-neck-extension-extensors-1",
+  "w": 850,
+  "h": 578,
+  "widths": [
+   400,
+   800,
+   850
+  ]
+ },
+ "/images/Masticatory_muscles.jpeg": {
+  "name": "masticatory-muscles",
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ }
+}
