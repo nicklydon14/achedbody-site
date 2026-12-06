@@ -1,0 +1,3727 @@
+{
+  "source": "ultimate-stretch/index.html",
+  "summary": {
+    "h1": [
+      "Ultimate Guide To Stretching",
+      "The Ultimate Guide To Stretching"
+    ],
+    "h2_count": 22,
+    "body_areas": [
+      {
+        "h2": "Stretching Your Feet",
+        "id": "stretching-your-feet",
+        "stretches": 2
+      },
+      {
+        "h2": "Stretching Your Ankle (the muscles around it)",
+        "id": "stretching-your-ankle-the-muscles-around-it",
+        "stretches": 2
+      },
+      {
+        "h2": "Stretching Your Calf",
+        "id": "stretching-your-calf",
+        "stretches": 2
+      },
+      {
+        "h2": "Stretching Your Hamstrings",
+        "id": "stretching-your-hamstrings",
+        "stretches": 5
+      },
+      {
+        "h2": "Stretching Your Quads",
+        "id": "stretching-your-quads",
+        "stretches": 3
+      },
+      {
+        "h2": "Stretching Your Glutes",
+        "id": "stretching-your-glutes",
+        "stretches": 5
+      },
+      {
+        "h2": "Stretching Your Hip Flexors",
+        "id": "stretching-your-hip-flexors",
+        "stretches": 4
+      },
+      {
+        "h2": "Stretching Your Adductors",
+        "id": "stretching-your-adductors",
+        "stretches": 3
+      },
+      {
+        "h2": "Stretching Your Quadratus Lumborum (lower back)",
+        "id": "stretching-your-quadratus-lumborum-lower-back",
+        "stretches": 1
+      },
+      {
+        "h2": "Stretching Your Back",
+        "id": "stretching-your-back",
+        "stretches": 4
+      },
+      {
+        "h2": "Stretching Your Abdominals",
+        "id": "stretching-your-abdominals",
+        "stretches": 4
+      },
+      {
+        "h2": "Stretching Your Obliques",
+        "id": "stretching-your-obliques",
+        "stretches": 3
+      },
+      {
+        "h2": "Stretching Your Diaphragm",
+        "id": "stretching-your-diaphragm",
+        "stretches": 2
+      },
+      {
+        "h2": "Stretching Your Intercostal Muscles",
+        "id": "stretching-your-intercostal-muscles",
+        "stretches": 1
+      },
+      {
+        "h2": "Stretching Your Chest (pecs)",
+        "id": "stretching-your-chest-pecs",
+        "stretches": 4
+      },
+      {
+        "h2": "Stretching Your Shoulders",
+        "id": "stretching-your-shoulders",
+        "stretches": 7
+      },
+      {
+        "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+        "id": "stretching-your-rotator-cuff-internal-and-external-rotation-of-arm",
+        "stretches": 2
+      },
+      {
+        "h2": "Stretching Your Neck",
+        "id": "stretching-your-neck",
+        "stretches": 4
+      },
+      {
+        "h2": "Stretching Your Triceps",
+        "id": "stretching-your-triceps",
+        "stretches": 2
+      },
+      {
+        "h2": "Stretching Your Biceps",
+        "id": "stretching-your-biceps",
+        "stretches": 1
+      },
+      {
+        "h2": "Stretching Your Forearms",
+        "id": "stretching-your-forearms",
+        "stretches": 2
+      }
+    ],
+    "h3_count": 63,
+    "h4_count": 7,
+    "image_count": 72,
+    "unique_images": 70,
+    "duplicate_images": {
+      "/images/hamstring-deep-lunge.jpg": 2,
+      "/images/side-bend-6.jpg": 2
+    },
+    "missing_image_files": [],
+    "empty_alt": [
+      "/images/basic-hamstring-lean-forward.png",
+      "/images/split-form-square-hips.png",
+      "/images/full-pigeon-elevated-leg-in-2.jpg",
+      "/images/full-pigeon-elevated-2.jpg",
+      "/images/hip-swivel-2.jpg",
+      "/images/hip-swivel-3.jpg",
+      "/images/hip-swivel-1.jpg",
+      "/images/deep-lunge-flat-back.jpg",
+      "/images/reverse-pigeon-1.jpg",
+      "/images/reverse-pigeon-2.jpg",
+      "/images/left-split-deep-hip-flexor-focus.jpg",
+      "/images/straddle-1.jpg",
+      "/images/straddle-2.jpg",
+      "/images/straddle-3.jpg",
+      "/images/1-leg-out-1.jpg",
+      "/images/1-leg-out-2.jpg",
+      "/images/side-bend-1.jpg",
+      "/images/side-bend-5.jpg",
+      "/images/side-bend-2.jpg",
+      "/images/side-bend-6.jpg",
+      "/images/side-bend-3.jpg",
+      "/images/side-bend-8.jpg",
+      "/images/side-bend-4.jpg",
+      "/images/side-bend-6.jpg",
+      "/images/side-bend-7.jpg"
+    ],
+    "video_embeds": 29,
+    "unique_videos": 23,
+    "video_repeats": {
+      "iLu-wnpd4XI": 2,
+      "cNMsvlNiG2k": 2,
+      "LnzPbmjlbDo": 3,
+      "GyhpYpZhiUw": 2,
+      "nRc2DGxEVhY": 2
+    },
+    "broken_links": [],
+    "unfulfilled_promises": [
+      {
+        "h2": "Stretching Your Abdominals",
+        "h3": null,
+        "h4": null,
+        "match": "Video Below"
+      },
+      {
+        "h2": "Stretching Your Abdominals",
+        "h3": "Upward Dog",
+        "h4": null,
+        "match": "video below"
+      },
+      {
+        "h2": "Stretching Your Intercostal Muscles",
+        "h3": "Seated Breath Twist",
+        "h4": null,
+        "match": "requires this video"
+      },
+      {
+        "h2": "Stretching Your Shoulders",
+        "h3": "Hand Behind Head",
+        "h4": null,
+        "match": "looks like this"
+      },
+      {
+        "h2": "Stretching Your Shoulders",
+        "h3": "Prisoner",
+        "h4": null,
+        "match": "look like this"
+      },
+      {
+        "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+        "h3": "Reverse Sleeper Stretch",
+        "h4": null,
+        "match": "Take a look at the pictures"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "h2": "Stretching Your Feet",
+      "h3": "Dorsi Kneels",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Feet",
+      "h3": "Toe Points",
+      "h4": null,
+      "images": [
+        "foot-curl-stretch.jpg",
+        "toe-point-stretch.jpg"
+      ],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Ankle Rolls For Flexibility",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "ipIsAWV2bno"
+      ],
+      "image_links": [],
+      "promises": [
+        "Watch the video"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null,
+      "images": [
+        "toe-curled-calf-stretch-1.jpg",
+        "toe-curled-calf-stretch-2.jpg",
+        "toe-curled-calf-stretch-3.jpg"
+      ],
+      "videos": [
+        "OUGyIAWRZHw"
+      ],
+      "image_links": [],
+      "promises": [
+        "watch the video"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Calf",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [
+        "read and watch above"
+      ],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null,
+      "images": [
+        "calf-stretch-gastroc.jpg",
+        "calf-stretch-soleus.jpg"
+      ],
+      "videos": [
+        "ROMxK6-f4-g"
+      ],
+      "image_links": [],
+      "promises": [
+        "see above"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Leg On Ledge (pick the right height for you)",
+      "h4": null,
+      "images": [
+        "hamstring-leg-on-ledge-low.jpg",
+        "hamstring-leg-on-ledge-foot-placement.jpg",
+        "hamstring-leg-on-ledge-round-back.jpg"
+      ],
+      "videos": [
+        "iLu-wnpd4XI"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null,
+      "images": [
+        "down-dog-1.png"
+      ],
+      "videos": [
+        "cNMsvlNiG2k"
+      ],
+      "image_links": [
+        "down-dog-pedal.png",
+        "three-legged-dog.png",
+        "straight-leg-3-leg-dog.png",
+        "down-dog-butt-up.png",
+        "high-hips-down-dog.png"
+      ],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null,
+      "images": [
+        "hamstring-deep-lunge.jpg",
+        "hamstring-deep-lunge.jpg",
+        "side-view-split.png"
+      ],
+      "videos": [
+        "LnzPbmjlbDo",
+        "5wAXkho3hYc"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Split",
+      "h4": null,
+      "images": [
+        "basic-hamstring-lean-forward.png",
+        "split-form-square-hips.png"
+      ],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Hamstring Stretch Videos",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "U94r_JudbFk",
+        "cNMsvlNiG2k",
+        "iLu-wnpd4XI"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Quads",
+      "h3": "Deep Lunge – Quad Focus",
+      "h4": null,
+      "images": [
+        "hip-flexor-and-quad-lunge.png"
+      ],
+      "videos": [
+        "GyhpYpZhiUw",
+        "LnzPbmjlbDo"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Quads",
+      "h3": "Couch Stretch",
+      "h4": null,
+      "images": [
+        "quad-couch-stretch-good-position.jpg"
+      ],
+      "videos": [
+        "nRc2DGxEVhY"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Quads",
+      "h3": "Balancing Quad Stretch",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "GyhpYpZhiUw",
+        "zZRkn6yKQSI"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Knee Hugs And Figure Fours",
+      "h4": null,
+      "images": [
+        "knee-hug-glute-stretch.jpg"
+      ],
+      "videos": [
+        "nRc2DGxEVhY"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Lying Back Figure Four",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Lying Back Figure Four",
+      "h4": "Seated Version",
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Half Pigeon",
+      "h4": null,
+      "images": [
+        "half-pigeon-bottom-position.jpg"
+      ],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "B"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Full Pigeon (with modifications)",
+      "h4": null,
+      "images": [
+        "full-pigeon-elevated-leg-in-2.jpg",
+        "full-pigeon-elevated-2.jpg",
+        "3_4-pigeon-arm-support.jpg"
+      ],
+      "videos": [
+        "KImvdz4l5wQ"
+      ],
+      "image_links": [],
+      "promises": [
+        "video below"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Deep Lunge (twisting version)",
+      "images": [
+        "deep-lunge-all-the-way-down.jpg",
+        "deep-lunge-chest-to-foot.jpg"
+      ],
+      "videos": [
+        "aJeRQ4RF-hg"
+      ],
+      "image_links": [
+        "deep-lunge-side-reach.jpg"
+      ],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Happy Baby",
+      "images": [
+        "happy-baby.jpeg"
+      ],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "B"
+    },
+    {
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Windshield Wiper Hip Swivels",
+      "images": [
+        "hip-swivel-2.jpg",
+        "hip-swivel-3.jpg",
+        "hip-swivel-1.jpg"
+      ],
+      "videos": [
+        "KGNMR8Z3Zcs"
+      ],
+      "image_links": [],
+      "promises": [
+        "Video below"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "One Knee Up, One Knee Down",
+      "h4": null,
+      "images": [
+        "closed-hip.png"
+      ],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "B"
+    },
+    {
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Deep Lunge",
+      "h4": null,
+      "images": [
+        "deep-lunge-flat-back.jpg"
+      ],
+      "videos": [
+        "LnzPbmjlbDo"
+      ],
+      "image_links": [],
+      "promises": [
+        "the pictures show"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Anti Full Pigeon (be careful with the knee)",
+      "h4": null,
+      "images": [
+        "reverse-pigeon-1.jpg",
+        "reverse-pigeon-2.jpg"
+      ],
+      "videos": [
+        "wTCDz2GMd6Q"
+      ],
+      "image_links": [],
+      "promises": [
+        "pictures below",
+        "watch this video"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Right And Left Split",
+      "h4": null,
+      "images": [
+        "right-split-upright.jpg",
+        "left-split-normal.jpg",
+        "left-split-deep-hip-flexor-focus.jpg",
+        "right-split-open-bad.jpg"
+      ],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Adductors",
+      "h3": "Straddle And Middle Split Progression",
+      "h4": null,
+      "images": [
+        "straddle-1.jpg",
+        "straddle-2.jpg",
+        "straddle-3.jpg"
+      ],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Adductors",
+      "h3": "Middle Split From Above",
+      "h4": null,
+      "images": [
+        "middle-split-from-above.png",
+        "gravity-wall-split.png"
+      ],
+      "videos": [],
+      "image_links": [],
+      "promises": [
+        "video below"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Adductors",
+      "h3": "On All 3’s (one leg out)",
+      "h4": null,
+      "images": [
+        "1-leg-out-1.jpg",
+        "1-leg-out-2.jpg"
+      ],
+      "videos": [
+        "rfEzXmAX5uo"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "images": [
+        "side-bend-1.jpg",
+        "side-bend-5.jpg",
+        "side-bend-2.jpg",
+        "side-bend-6.jpg",
+        "side-bend-3.jpg",
+        "side-bend-8.jpg",
+        "side-bend-4.jpg",
+        "side-bend-6.jpg",
+        "side-bend-7.jpg"
+      ],
+      "videos": [
+        "jsiI7epJx_E"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Back",
+      "h3": "Knee Hug Rotations",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Back",
+      "h3": "Plough Stretch",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Back",
+      "h3": "Hang From Bar (traction)",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "gCj1eaV9MGY"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Back",
+      "h3": "Lat Stretch (self love lat massage)",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "dnsU7RhTDiY"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Abdominals",
+      "h3": "Upward Dog",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [
+        "video below"
+      ],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Abdominals",
+      "h3": "Partial Bridge",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Abdominals",
+      "h3": "Lean Back Hang",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Abdominals",
+      "h3": "Full Bridge",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "vRGecShP7LY"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Obliques",
+      "h3": "Side Dog (upward dog, but turned to the side)",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Obliques",
+      "h3": "Side Hang",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Obliques",
+      "h3": "Standing Side Bend",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "RLpY8btBJJs"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Diaphragm",
+      "h3": "Deep Breaths With Core Extension",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Diaphragm",
+      "h3": "Deep Breaths With Rib Scoop",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Intercostal Muscles",
+      "h3": "Seated Breath Twist",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [
+        "requires this video"
+      ],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": "Door Way",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": "Arm Bent Pec Stretch",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": "Straight Arm Pec Stretch",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": "Arms Above Head On Wall",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Shoulders",
+      "h3": "Arms Above Head On Wall",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "SzKbzFSkMKI"
+      ],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Shoulders",
+      "h3": "Hand Behind Head",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [
+        "looks like this"
+      ],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Shoulders",
+      "h3": "Arm Across Body",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Shoulders",
+      "h3": "Arms Behind Body Sitting Down (for anterior deltoid)",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Shoulders",
+      "h3": "Partner Shoulder Stretches",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Shoulders",
+      "h3": "Partner Shoulder Stretches",
+      "h4": "Over Head",
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Shoulders",
+      "h3": "Prisoner",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [
+        "look like this"
+      ],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Shoulders",
+      "h3": "Behind The Back",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+      "h3": "The Sleeper Stretch",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+      "h3": "Reverse Sleeper Stretch",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [
+        "Take a look at the pictures"
+      ],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Neck",
+      "h3": "Neck Rolls",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Neck",
+      "h3": "Side Hold With Hand",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Neck",
+      "h3": "Anterior Neck Jaw Movements",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Neck",
+      "h3": "Chin Levered Posterior Neck Stretch",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Triceps",
+      "h3": "Arm Behind Head",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Triceps",
+      "h3": "Elbow On Wall With PNF Stretching",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Biceps",
+      "h3": "Corner Room Bicep Opener",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist Curl Holds And Rolls",
+      "h4": null,
+      "images": [],
+      "videos": [
+        "8E7gUXc17V8"
+      ],
+      "image_links": [],
+      "promises": [
+        "The pictures show"
+      ],
+      "suggested_layout": "A"
+    },
+    {
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist And Full Arm Traction Stretching",
+      "h4": null,
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist And Full Arm Traction Stretching",
+      "h4": "Resistance Band Version",
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    },
+    {
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist And Full Arm Traction Stretching",
+      "h4": "Partner Version (wrist traction)",
+      "images": [],
+      "videos": [],
+      "image_links": [],
+      "promises": [],
+      "suggested_layout": "C"
+    }
+  ],
+  "items": [
+    {
+      "kind": "heading",
+      "level": 1,
+      "text": "Ultimate Guide To Stretching",
+      "id": null,
+      "proposed_id": "ultimate-guide-to-stretching",
+      "h2": null,
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 1,
+      "text": "The Ultimate Guide To Stretching",
+      "id": null,
+      "proposed_id": "the-ultimate-guide-to-stretching",
+      "h2": null,
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "/ultimate-guide-to-trigger-point-therapy/",
+      "text": "trigger point therapy",
+      "h2": null,
+      "h3": null,
+      "h4": null,
+      "internal": true,
+      "points_to_image": false,
+      "status": 200
+    },
+    {
+      "kind": "link",
+      "href": "/what-happens-in-the-body-when-you-stretch/",
+      "text": "“What Happens in the Body When You Stretch.”",
+      "h2": null,
+      "h3": null,
+      "h4": null,
+      "internal": true,
+      "points_to_image": false,
+      "status": 200
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Feet",
+      "id": null,
+      "proposed_id": "stretching-your-feet",
+      "h2": "Stretching Your Feet",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/plantar-muscles.png",
+      "alt": "Plantar muscles to stretch",
+      "width": "282",
+      "height": "282",
+      "in_heading": false,
+      "h2": "Stretching Your Feet",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "link",
+      "href": "/understanding-the-muscles-of-the-foot/",
+      "text": "Foot muscles",
+      "h2": "Stretching Your Feet",
+      "h3": null,
+      "h4": null,
+      "internal": true,
+      "points_to_image": false,
+      "status": 200
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Dorsi Kneels",
+      "id": null,
+      "proposed_id": "dorsi-kneels",
+      "h2": "Stretching Your Feet",
+      "h3": "Dorsi Kneels",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Toe Points",
+      "id": null,
+      "proposed_id": "toe-points",
+      "h2": "Stretching Your Feet",
+      "h3": "Toe Points",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/foot-curl-stretch.jpg",
+      "alt": "dorsi kneels picture",
+      "width": "225",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Feet",
+      "h3": "Toe Points",
+      "h4": null,
+      "caption": "Dorsi kneels",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/toe-point-stretch.jpg",
+      "alt": "Toe point stretch picture",
+      "width": "225",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Feet",
+      "h3": "Toe Points",
+      "h4": null,
+      "caption": "Toe points",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Ankle (the muscles around it)",
+      "id": null,
+      "proposed_id": "stretching-your-ankle-the-muscles-around-it",
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Ankle Rolls For Flexibility",
+      "id": null,
+      "proposed_id": "ankle-rolls-for-flexibility",
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Ankle Rolls For Flexibility",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "Watch the video",
+      "context": "Watch the video here!",
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Ankle Rolls For Flexibility",
+      "h4": null,
+      "video_follows": true,
+      "image_follows": false
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/ipIsAWV2bno",
+      "text": "Watch the video here!",
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Ankle Rolls For Flexibility",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/ipIsAWV2bno",
+      "id": "ipIsAWV2bno",
+      "start": null,
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Ankle Rolls For Flexibility",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Curled Toe Calf Stretch Against A Wall",
+      "id": null,
+      "proposed_id": "curled-toe-calf-stretch-against-a-wall",
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "watch the video",
+      "context": "stretch—switch it up to work all the muscles and tissues! (watch the video below)",
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null,
+      "video_follows": true,
+      "image_follows": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/toe-curled-calf-stretch-1.jpg",
+      "alt": "best low ankle stretch deep calf picture 1",
+      "width": "800",
+      "height": "974",
+      "in_heading": false,
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/toe-curled-calf-stretch-2.jpg",
+      "alt": "best low ankle stretch deep calf picture 2",
+      "width": "800",
+      "height": "967",
+      "in_heading": false,
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/toe-curled-calf-stretch-3.jpg",
+      "alt": "best low ankle stretch deep calf picture 3",
+      "width": "800",
+      "height": "866",
+      "in_heading": false,
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/OUGyIAWRZHw",
+      "id": "OUGyIAWRZHw",
+      "start": null,
+      "h2": "Stretching Your Ankle (the muscles around it)",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Calf",
+      "id": null,
+      "proposed_id": "stretching-your-calf",
+      "h2": "Stretching Your Calf",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/how-to-stretch-and-strengthen-the-calf-muscles-gastrocnemius-and-soleus-muscles-.webp",
+      "alt": "how to stretch your calf",
+      "width": "300",
+      "height": "241",
+      "in_heading": true,
+      "h2": "Stretching Your Calf",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Curled Toe Calf Stretch Against A Wall",
+      "id": null,
+      "proposed_id": "curled-toe-calf-stretch-against-a-wall",
+      "h2": "Stretching Your Calf",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "read and watch above",
+      "context": "This stretch is not only good for your ankles (read and watch above), but it’s also a great stret",
+      "h2": "Stretching Your Calf",
+      "h3": "Curled Toe Calf Stretch Against A Wall",
+      "h4": null,
+      "video_follows": false,
+      "image_follows": false
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Gastrocnemius & Soleus Calf Stretch",
+      "id": null,
+      "proposed_id": "gastrocnemius-and-soleus-calf-stretch",
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "see above",
+      "context": "As you can see above, the Gastrocnemius, or “Gastr",
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null,
+      "video_follows": true,
+      "image_follows": true
+    },
+    {
+      "kind": "link",
+      "href": "/how-to-trigger-point-your-upper-calf-muscles-gastrocnemius-specific/",
+      "text": "stretch your gastroc",
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null,
+      "internal": true,
+      "points_to_image": false,
+      "status": 200
+    },
+    {
+      "kind": "image",
+      "src": "/images/calf-stretch-gastroc.jpg",
+      "alt": "Gastroc stretch",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null,
+      "caption": "Gastroc stretch. Notice how the leg is straightened and I am leaning forward to deepen the stretch.",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/ROMxK6-f4-g",
+      "text": "this video",
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/ROMxK6-f4-g",
+      "id": "ROMxK6-f4-g",
+      "start": null,
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "/how-to-trigger-point-your-lower-calf-muscles-soleus-specific/",
+      "text": "stretch your soleus",
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null,
+      "internal": true,
+      "points_to_image": false,
+      "status": 200
+    },
+    {
+      "kind": "image",
+      "src": "/images/calf-stretch-soleus.jpg",
+      "alt": "soleus stretch",
+      "width": "800",
+      "height": "800",
+      "in_heading": false,
+      "h2": "Stretching Your Calf",
+      "h3": "Gastrocnemius & Soleus Calf Stretch",
+      "h4": null,
+      "caption": "Soleus stretch! Pay attention to the knee bend. it actually lifted my heel off the board and targets that lower calf area.",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Hamstrings",
+      "id": null,
+      "proposed_id": "stretching-your-hamstrings",
+      "h2": "Stretching Your Hamstrings",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Leg On Ledge (pick the right height for you)",
+      "id": null,
+      "proposed_id": "leg-on-ledge-pick-the-right-height-for-you",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Leg On Ledge (pick the right height for you)",
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "/how-to-stretch-for-hamstring-relief/",
+      "text": "hamstring stretch",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Leg On Ledge (pick the right height for you)",
+      "h4": null,
+      "internal": true,
+      "points_to_image": false,
+      "status": 200
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/iLu-wnpd4XI",
+      "text": "a video",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Leg On Ledge (pick the right height for you)",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/iLu-wnpd4XI",
+      "id": "iLu-wnpd4XI",
+      "start": null,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Leg On Ledge (pick the right height for you)",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/hamstring-leg-on-ledge-low.jpg",
+      "alt": "leg on ledge stretch 1",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Leg On Ledge (pick the right height for you)",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/hamstring-leg-on-ledge-foot-placement.jpg",
+      "alt": "leg on ledge stretch foot placement",
+      "width": "300",
+      "height": "400",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Leg On Ledge (pick the right height for you)",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/hamstring-leg-on-ledge-round-back.jpg",
+      "alt": "leg on ledge stretch bad form",
+      "width": "800",
+      "height": "800",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Leg On Ledge (pick the right height for you)",
+      "h4": null,
+      "caption": "Make sure you don't round your back too much!",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Downward Dog",
+      "id": null,
+      "proposed_id": "downward-dog",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/cNMsvlNiG2k",
+      "text": "these variations",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/cNMsvlNiG2k",
+      "id": "cNMsvlNiG2k",
+      "start": null,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "/images/down-dog-pedal.png",
+      "text": "Pedal out",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null,
+      "internal": true,
+      "points_to_image": true,
+      "status": 200
+    },
+    {
+      "kind": "link",
+      "href": "/images/three-legged-dog.png",
+      "text": "1 leg up",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null,
+      "internal": true,
+      "points_to_image": true,
+      "status": 200
+    },
+    {
+      "kind": "link",
+      "href": "/images/straight-leg-3-leg-dog.png",
+      "text": "Far out",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null,
+      "internal": true,
+      "points_to_image": true,
+      "status": 200
+    },
+    {
+      "kind": "link",
+      "href": "/images/down-dog-butt-up.png",
+      "text": "More knee bend",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null,
+      "internal": true,
+      "points_to_image": true,
+      "status": 200
+    },
+    {
+      "kind": "link",
+      "href": "/images/high-hips-down-dog.png",
+      "text": "Hips pop up",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null,
+      "internal": true,
+      "points_to_image": true,
+      "status": 200
+    },
+    {
+      "kind": "image",
+      "src": "/images/down-dog-1.png",
+      "alt": "Downward dog main",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Downward Dog",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "id": null,
+      "proposed_id": "deep-lunge-with-hamstring-focus-slight-mobility-practice",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/hamstring-deep-lunge.jpg",
+      "alt": "deep lunge hamstring focus",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null,
+      "duplicate": true,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "link",
+      "href": "/what-causes-tight-hamstrings-and-why-do-they-feel-so-tight/",
+      "text": "hamstring tightness",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null,
+      "internal": true,
+      "points_to_image": false,
+      "status": 200
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/LnzPbmjlbDo",
+      "text": "Deep lunge for hip-flexors",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/LnzPbmjlbDo",
+      "id": "LnzPbmjlbDo",
+      "start": null,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/5wAXkho3hYc",
+      "id": "5wAXkho3hYc",
+      "start": null,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/hamstring-deep-lunge.jpg",
+      "alt": "deep lunge hamstring focus",
+      "width": "800",
+      "height": "800",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null,
+      "duplicate": true,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-view-split.png",
+      "alt": "deep lunge leads to split progression",
+      "width": "800",
+      "height": "800",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Deep Lunge With Hamstring Focus (slight mobility practice)",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Split",
+      "id": null,
+      "proposed_id": "split",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Split",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/basic-hamstring-lean-forward.png",
+      "alt": "",
+      "width": "343",
+      "height": "343",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Split",
+      "h4": null,
+      "caption": "Before doing a full split, you can target your hamstrings like this. Use blocks if you cannot touch the floor with a flat back.",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/split-form-square-hips.png",
+      "alt": "",
+      "width": "325",
+      "height": "325",
+      "in_heading": false,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Split",
+      "h4": null,
+      "caption": "Make sure your hips are square and you aren’t leaning to one side!",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Hamstring Stretch Videos",
+      "id": null,
+      "proposed_id": "hamstring-stretch-videos",
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Hamstring Stretch Videos",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/U94r_JudbFk",
+      "id": "U94r_JudbFk",
+      "start": null,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Hamstring Stretch Videos",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/cNMsvlNiG2k",
+      "id": "cNMsvlNiG2k",
+      "start": null,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Hamstring Stretch Videos",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/iLu-wnpd4XI",
+      "id": "iLu-wnpd4XI",
+      "start": null,
+      "h2": "Stretching Your Hamstrings",
+      "h3": "Hamstring Stretch Videos",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Quads",
+      "id": null,
+      "proposed_id": "stretching-your-quads",
+      "h2": "Stretching Your Quads",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/quad.jpg",
+      "alt": "quad muscles",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Quads",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Deep Lunge – Quad Focus",
+      "id": null,
+      "proposed_id": "deep-lunge-quad-focus",
+      "h2": "Stretching Your Quads",
+      "h3": "Deep Lunge – Quad Focus",
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/GyhpYpZhiUw",
+      "text": "basic stretch",
+      "h2": "Stretching Your Quads",
+      "h3": "Deep Lunge – Quad Focus",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/GyhpYpZhiUw",
+      "id": "GyhpYpZhiUw",
+      "start": null,
+      "h2": "Stretching Your Quads",
+      "h3": "Deep Lunge – Quad Focus",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/hip-flexor-and-quad-lunge.png",
+      "alt": "deep lunge for quad and hip flexor",
+      "width": "800",
+      "height": "800",
+      "in_heading": false,
+      "h2": "Stretching Your Quads",
+      "h3": "Deep Lunge – Quad Focus",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/LnzPbmjlbDo",
+      "id": "LnzPbmjlbDo",
+      "start": null,
+      "h2": "Stretching Your Quads",
+      "h3": "Deep Lunge – Quad Focus",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Couch Stretch",
+      "id": null,
+      "proposed_id": "couch-stretch",
+      "h2": "Stretching Your Quads",
+      "h3": "Couch Stretch",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/quad-couch-stretch-good-position.jpg",
+      "alt": "couch stretch",
+      "width": "225",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Quads",
+      "h3": "Couch Stretch",
+      "h4": null,
+      "caption": "Use the couch stretch to really deepen your quad range of motion and open up your hip flexor!",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/nRc2DGxEVhY",
+      "text": "this powerful stretch",
+      "h2": "Stretching Your Quads",
+      "h3": "Couch Stretch",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/nRc2DGxEVhY",
+      "id": "nRc2DGxEVhY",
+      "start": null,
+      "h2": "Stretching Your Quads",
+      "h3": "Couch Stretch",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Balancing Quad Stretch",
+      "id": null,
+      "proposed_id": "balancing-quad-stretch",
+      "h2": "Stretching Your Quads",
+      "h3": "Balancing Quad Stretch",
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/GyhpYpZhiUw",
+      "text": "this video",
+      "h2": "Stretching Your Quads",
+      "h3": "Balancing Quad Stretch",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/GyhpYpZhiUw",
+      "id": "GyhpYpZhiUw",
+      "start": null,
+      "h2": "Stretching Your Quads",
+      "h3": "Balancing Quad Stretch",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/zZRkn6yKQSI",
+      "id": "zZRkn6yKQSI",
+      "start": null,
+      "h2": "Stretching Your Quads",
+      "h3": "Balancing Quad Stretch",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Glutes",
+      "id": null,
+      "proposed_id": "stretching-your-glutes",
+      "h2": "Stretching Your Glutes",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/Glutes.jpg",
+      "alt": "glute pictures",
+      "width": "400",
+      "height": "223",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Knee Hugs And Figure Fours",
+      "id": null,
+      "proposed_id": "knee-hugs-and-figure-fours",
+      "h2": "Stretching Your Glutes",
+      "h3": "Knee Hugs And Figure Fours",
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/nRc2DGxEVhY",
+      "text": "This easy stretch",
+      "h2": "Stretching Your Glutes",
+      "h3": "Knee Hugs And Figure Fours",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/nRc2DGxEVhY",
+      "text": "this video",
+      "h2": "Stretching Your Glutes",
+      "h3": "Knee Hugs And Figure Fours",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/nRc2DGxEVhY",
+      "id": "nRc2DGxEVhY",
+      "start": null,
+      "h2": "Stretching Your Glutes",
+      "h3": "Knee Hugs And Figure Fours",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/knee-hug-glute-stretch.jpg",
+      "alt": "knee hug example image",
+      "width": "306",
+      "height": "171",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Knee Hugs And Figure Fours",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Lying Back Figure Four",
+      "id": null,
+      "proposed_id": "lying-back-figure-four",
+      "h2": "Stretching Your Glutes",
+      "h3": "Lying Back Figure Four",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 4,
+      "text": "Seated Version",
+      "id": null,
+      "proposed_id": "seated-version",
+      "h2": "Stretching Your Glutes",
+      "h3": "Lying Back Figure Four",
+      "h4": "Seated Version"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Half Pigeon",
+      "id": null,
+      "proposed_id": "half-pigeon",
+      "h2": "Stretching Your Glutes",
+      "h3": "Half Pigeon",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/half-pigeon-bottom-position.jpg",
+      "alt": "half pigeon",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Half Pigeon",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Full Pigeon (with modifications)",
+      "id": null,
+      "proposed_id": "full-pigeon-with-modifications",
+      "h2": "Stretching Your Glutes",
+      "h3": "Full Pigeon (with modifications)",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "video below",
+      "context": "Elevated full pigeon (video below)",
+      "h2": "Stretching Your Glutes",
+      "h3": "Full Pigeon (with modifications)",
+      "h4": null,
+      "video_follows": true,
+      "image_follows": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/full-pigeon-elevated-leg-in-2.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Full Pigeon (with modifications)",
+      "h4": null,
+      "caption": "level 3",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/full-pigeon-elevated-2.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Full Pigeon (with modifications)",
+      "h4": null,
+      "caption": "level 3",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/3_4-pigeon-arm-support.jpg",
+      "alt": "glute stretch 3/4 pigeon",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Full Pigeon (with modifications)",
+      "h4": null,
+      "caption": "level 4",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/KImvdz4l5wQ",
+      "id": "KImvdz4l5wQ",
+      "start": null,
+      "h2": "Stretching Your Glutes",
+      "h3": "Full Pigeon (with modifications)",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Extra Moves For Experts",
+      "id": null,
+      "proposed_id": "extra-moves-for-experts",
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 4,
+      "text": "Deep Lunge (twisting version)",
+      "id": null,
+      "proposed_id": "deep-lunge-twisting-version",
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Deep Lunge (twisting version)"
+    },
+    {
+      "kind": "link",
+      "href": "/images/deep-lunge-side-reach.jpg",
+      "text": "pressing out on your inner thigh",
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Deep Lunge (twisting version)",
+      "internal": true,
+      "points_to_image": true,
+      "status": 200
+    },
+    {
+      "kind": "image",
+      "src": "/images/deep-lunge-all-the-way-down.jpg",
+      "alt": "deep lunge all the way down to elbows",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Deep Lunge (twisting version)",
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/deep-lunge-chest-to-foot.jpg",
+      "alt": "deep lunge with twist to open hips",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Deep Lunge (twisting version)",
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/aJeRQ4RF-hg",
+      "id": "aJeRQ4RF-hg",
+      "start": null,
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Deep Lunge (twisting version)"
+    },
+    {
+      "kind": "heading",
+      "level": 4,
+      "text": "Happy Baby",
+      "id": null,
+      "proposed_id": "happy-baby",
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Happy Baby"
+    },
+    {
+      "kind": "image",
+      "src": "/images/happy-baby.jpeg",
+      "alt": "happy baby",
+      "width": "212",
+      "height": "265",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Happy Baby",
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 4,
+      "text": "Windshield Wiper Hip Swivels",
+      "id": null,
+      "proposed_id": "windshield-wiper-hip-swivels",
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Windshield Wiper Hip Swivels"
+    },
+    {
+      "kind": "phrase",
+      "match": "Video below",
+      "context": "s points if you do the internal rotator mobilization drill… Video below!",
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Windshield Wiper Hip Swivels",
+      "video_follows": true,
+      "image_follows": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/hip-swivel-2.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Windshield Wiper Hip Swivels",
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/hip-swivel-3.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Windshield Wiper Hip Swivels",
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/hip-swivel-1.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Windshield Wiper Hip Swivels",
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/KGNMR8Z3Zcs",
+      "id": "KGNMR8Z3Zcs",
+      "start": null,
+      "h2": "Stretching Your Glutes",
+      "h3": "Extra Moves For Experts",
+      "h4": "Windshield Wiper Hip Swivels"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Hip Flexors",
+      "id": null,
+      "proposed_id": "stretching-your-hip-flexors",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/hip_flexor_anatomy.jpg",
+      "alt": "hip flexors",
+      "width": "220",
+      "height": "254",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "One Knee Up, One Knee Down",
+      "id": null,
+      "proposed_id": "one-knee-up-one-knee-down",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "One Knee Up, One Knee Down",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/closed-hip.png",
+      "alt": "one leg up one knee down hip flexor",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "One Knee Up, One Knee Down",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Deep Lunge",
+      "id": null,
+      "proposed_id": "deep-lunge",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Deep Lunge",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/deep-lunge-flat-back.jpg",
+      "alt": "",
+      "width": "240",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Deep Lunge",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "phrase",
+      "match": "the pictures show",
+      "context": "Just like the pictures show.",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Deep Lunge",
+      "h4": null,
+      "video_follows": true,
+      "image_follows": false
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/LnzPbmjlbDo",
+      "text": "the video",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Deep Lunge",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/LnzPbmjlbDo",
+      "id": "LnzPbmjlbDo",
+      "start": null,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Deep Lunge",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Anti Full Pigeon (be careful with the knee)",
+      "id": null,
+      "proposed_id": "anti-full-pigeon-be-careful-with-the-knee",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Anti Full Pigeon (be careful with the knee)",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "pictures below",
+      "context": "Just follow along the pictures below or watch this video!",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Anti Full Pigeon (be careful with the knee)",
+      "h4": null,
+      "video_follows": true,
+      "image_follows": true
+    },
+    {
+      "kind": "phrase",
+      "match": "watch this video",
+      "context": "Just follow along the pictures below or watch this video!",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Anti Full Pigeon (be careful with the knee)",
+      "h4": null,
+      "video_follows": true,
+      "image_follows": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/reverse-pigeon-1.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Anti Full Pigeon (be careful with the knee)",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/reverse-pigeon-2.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Anti Full Pigeon (be careful with the knee)",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/wTCDz2GMd6Q",
+      "id": "wTCDz2GMd6Q",
+      "start": null,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Anti Full Pigeon (be careful with the knee)",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Right And Left Split",
+      "id": null,
+      "proposed_id": "right-and-left-split",
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Right And Left Split",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/right-split-upright.jpg",
+      "alt": "split upright body",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Right And Left Split",
+      "h4": null,
+      "caption": "I start with a little lift so I don't over stretch",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/left-split-normal.jpg",
+      "alt": "split for hamstring pin relief",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Right And Left Split",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/left-split-deep-hip-flexor-focus.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Right And Left Split",
+      "h4": null,
+      "caption": "By extending backwards, I am able to target my hip flexor a lot more!",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/right-split-open-bad.jpg",
+      "alt": "don't turn out for proper stretching",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Hip Flexors",
+      "h3": "Right And Left Split",
+      "h4": null,
+      "caption": "Don't let your hips open up!",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Adductors",
+      "id": null,
+      "proposed_id": "stretching-your-adductors",
+      "h2": "Stretching Your Adductors",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/adductor-anatomy.webp",
+      "alt": "adductor muscles",
+      "width": "357",
+      "height": "187",
+      "in_heading": false,
+      "h2": "Stretching Your Adductors",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Straddle And Middle Split Progression",
+      "id": null,
+      "proposed_id": "straddle-and-middle-split-progression",
+      "h2": "Stretching Your Adductors",
+      "h3": "Straddle And Middle Split Progression",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/straddle-1.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Adductors",
+      "h3": "Straddle And Middle Split Progression",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/straddle-2.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Adductors",
+      "h3": "Straddle And Middle Split Progression",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/straddle-3.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Adductors",
+      "h3": "Straddle And Middle Split Progression",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Middle Split From Above",
+      "id": null,
+      "proposed_id": "middle-split-from-above",
+      "h2": "Stretching Your Adductors",
+      "h3": "Middle Split From Above",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "video below",
+      "context": "oller, but you can use whatever you have at your disposal. (video below!)",
+      "h2": "Stretching Your Adductors",
+      "h3": "Middle Split From Above",
+      "h4": null,
+      "video_follows": false,
+      "image_follows": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/middle-split-from-above.png",
+      "alt": "middle split from above",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Adductors",
+      "h3": "Middle Split From Above",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/gravity-wall-split.png",
+      "alt": "middle split gravity version",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Adductors",
+      "h3": "Middle Split From Above",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "On All 3’s (one leg out)",
+      "id": null,
+      "proposed_id": "on-all-3-s-one-leg-out",
+      "h2": "Stretching Your Adductors",
+      "h3": "On All 3’s (one leg out)",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/1-leg-out-1.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Adductors",
+      "h3": "On All 3’s (one leg out)",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/1-leg-out-2.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Adductors",
+      "h3": "On All 3’s (one leg out)",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/rfEzXmAX5uo",
+      "id": "rfEzXmAX5uo",
+      "start": null,
+      "h2": "Stretching Your Adductors",
+      "h3": "On All 3’s (one leg out)",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Quadratus Lumborum (lower back)",
+      "id": null,
+      "proposed_id": "stretching-your-quadratus-lumborum-lower-back",
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/yISTLJl7lUrrzd9VJMdxwQ_Musculus_quadratus_lumborum_01.jpeg",
+      "alt": "Quadratus Lumborum",
+      "width": "300",
+      "height": "238",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Standing Side Arch",
+      "id": null,
+      "proposed_id": "standing-side-arch",
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null
+    },
+    {
+      "kind": "link",
+      "href": "https://www.youtube.com/shorts/jsiI7epJx_E",
+      "text": "video tutorial",
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "internal": false,
+      "points_to_image": false,
+      "status": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/jsiI7epJx_E",
+      "id": "jsiI7epJx_E",
+      "start": null,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-1.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "caption": "Support yourself with hands on hips",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-5.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-2.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-6.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "caption": "Remember to reach up before over",
+      "duplicate": true,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-3.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-8.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-4.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "caption": "Then, roll forward slightly to target the QL",
+      "duplicate": false,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-6.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "duplicate": true,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "image",
+      "src": "/images/side-bend-7.jpg",
+      "alt": "",
+      "width": "800",
+      "height": "1000",
+      "in_heading": false,
+      "h2": "Stretching Your Quadratus Lumborum (lower back)",
+      "h3": "Standing Side Arch",
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Back",
+      "id": null,
+      "proposed_id": "stretching-your-back",
+      "h2": "Stretching Your Back",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/Superficial-back-muscles-Rhomboid-major-Latissimus-dorsi-Trapezius-Levator-scapulae-Rhomboid-minor.jpg",
+      "alt": "Back muscles",
+      "width": "254",
+      "height": "400",
+      "in_heading": false,
+      "h2": "Stretching Your Back",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Knee Hug Rotations",
+      "id": null,
+      "proposed_id": "knee-hug-rotations",
+      "h2": "Stretching Your Back",
+      "h3": "Knee Hug Rotations",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Plough Stretch",
+      "id": null,
+      "proposed_id": "plough-stretch",
+      "h2": "Stretching Your Back",
+      "h3": "Plough Stretch",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Hang From Bar (traction)",
+      "id": null,
+      "proposed_id": "hang-from-bar-traction",
+      "h2": "Stretching Your Back",
+      "h3": "Hang From Bar (traction)",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/gCj1eaV9MGY",
+      "id": "gCj1eaV9MGY",
+      "start": null,
+      "h2": "Stretching Your Back",
+      "h3": "Hang From Bar (traction)",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Lat Stretch (self love lat massage)",
+      "id": null,
+      "proposed_id": "lat-stretch-self-love-lat-massage",
+      "h2": "Stretching Your Back",
+      "h3": "Lat Stretch (self love lat massage)",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/dnsU7RhTDiY",
+      "id": "dnsU7RhTDiY",
+      "start": null,
+      "h2": "Stretching Your Back",
+      "h3": "Lat Stretch (self love lat massage)",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Abdominals",
+      "id": null,
+      "proposed_id": "stretching-your-abdominals",
+      "h2": "Stretching Your Abdominals",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/abdominals.png",
+      "alt": "abdominal layers image",
+      "width": "300",
+      "height": "210",
+      "in_heading": false,
+      "h2": "Stretching Your Abdominals",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "phrase",
+      "match": "Video Below",
+      "context": "Video Below!",
+      "h2": "Stretching Your Abdominals",
+      "h3": null,
+      "h4": null,
+      "video_follows": false,
+      "image_follows": false
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Upward Dog",
+      "id": null,
+      "proposed_id": "upward-dog",
+      "h2": "Stretching Your Abdominals",
+      "h3": "Upward Dog",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "video below",
+      "context": "(video below)",
+      "h2": "Stretching Your Abdominals",
+      "h3": "Upward Dog",
+      "h4": null,
+      "video_follows": false,
+      "image_follows": false
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Partial Bridge",
+      "id": null,
+      "proposed_id": "partial-bridge",
+      "h2": "Stretching Your Abdominals",
+      "h3": "Partial Bridge",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Lean Back Hang",
+      "id": null,
+      "proposed_id": "lean-back-hang",
+      "h2": "Stretching Your Abdominals",
+      "h3": "Lean Back Hang",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Full Bridge",
+      "id": null,
+      "proposed_id": "full-bridge",
+      "h2": "Stretching Your Abdominals",
+      "h3": "Full Bridge",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/vRGecShP7LY",
+      "id": "vRGecShP7LY",
+      "start": null,
+      "h2": "Stretching Your Abdominals",
+      "h3": "Full Bridge",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Obliques",
+      "id": null,
+      "proposed_id": "stretching-your-obliques",
+      "h2": "Stretching Your Obliques",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/obliquemuscle.jpg",
+      "alt": "oblique muscle diagram for stretches",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Obliques",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Side Dog (upward dog, but turned to the side)",
+      "id": null,
+      "proposed_id": "side-dog-upward-dog-but-turned-to-the-side",
+      "h2": "Stretching Your Obliques",
+      "h3": "Side Dog (upward dog, but turned to the side)",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Side Hang",
+      "id": null,
+      "proposed_id": "side-hang",
+      "h2": "Stretching Your Obliques",
+      "h3": "Side Hang",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Standing Side Bend",
+      "id": null,
+      "proposed_id": "standing-side-bend",
+      "h2": "Stretching Your Obliques",
+      "h3": "Standing Side Bend",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/RLpY8btBJJs",
+      "id": "RLpY8btBJJs",
+      "start": null,
+      "h2": "Stretching Your Obliques",
+      "h3": "Standing Side Bend",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Diaphragm",
+      "id": null,
+      "proposed_id": "stretching-your-diaphragm",
+      "h2": "Stretching Your Diaphragm",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/DIAPHRAGM.jpg",
+      "alt": "Diaphragm muscle location",
+      "width": "300",
+      "height": "168",
+      "in_heading": false,
+      "h2": "Stretching Your Diaphragm",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Deep Breaths With Core Extension",
+      "id": null,
+      "proposed_id": "deep-breaths-with-core-extension",
+      "h2": "Stretching Your Diaphragm",
+      "h3": "Deep Breaths With Core Extension",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Deep Breaths With Rib Scoop",
+      "id": null,
+      "proposed_id": "deep-breaths-with-rib-scoop",
+      "h2": "Stretching Your Diaphragm",
+      "h3": "Deep Breaths With Rib Scoop",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Intercostal Muscles",
+      "id": null,
+      "proposed_id": "stretching-your-intercostal-muscles",
+      "h2": "Stretching Your Intercostal Muscles",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/intercostal-muscles.webp",
+      "alt": "Intercostal muscle diagram for stretching",
+      "width": "300",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Intercostal Muscles",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Seated Breath Twist",
+      "id": null,
+      "proposed_id": "seated-breath-twist",
+      "h2": "Stretching Your Intercostal Muscles",
+      "h3": "Seated Breath Twist",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "requires this video",
+      "context": "This explanation requires this video to really get it.",
+      "h2": "Stretching Your Intercostal Muscles",
+      "h3": "Seated Breath Twist",
+      "h4": null,
+      "video_follows": false,
+      "image_follows": false
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Chest (pecs)",
+      "id": null,
+      "proposed_id": "stretching-your-chest-pecs",
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/Pecs.jpg",
+      "alt": "Pectoralis muscles for stretching help",
+      "width": "300",
+      "height": "169",
+      "in_heading": false,
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Door Way",
+      "id": null,
+      "proposed_id": "door-way",
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": "Door Way",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Arm Bent Pec Stretch",
+      "id": null,
+      "proposed_id": "arm-bent-pec-stretch",
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": "Arm Bent Pec Stretch",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Straight Arm Pec Stretch",
+      "id": null,
+      "proposed_id": "straight-arm-pec-stretch",
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": "Straight Arm Pec Stretch",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Arms Above Head On Wall",
+      "id": null,
+      "proposed_id": "arms-above-head-on-wall",
+      "h2": "Stretching Your Chest (pecs)",
+      "h3": "Arms Above Head On Wall",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Shoulders",
+      "id": null,
+      "proposed_id": "stretching-your-shoulders",
+      "h2": "Stretching Your Shoulders",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/understanding-the-deltoid-muscle-groups.jpeg",
+      "alt": "Shoulder muscles for stretching",
+      "width": "300",
+      "height": "269",
+      "in_heading": false,
+      "h2": "Stretching Your Shoulders",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Arms Above Head On Wall",
+      "id": null,
+      "proposed_id": "arms-above-head-on-wall",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Arms Above Head On Wall",
+      "h4": null
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/SzKbzFSkMKI",
+      "id": "SzKbzFSkMKI",
+      "start": null,
+      "h2": "Stretching Your Shoulders",
+      "h3": "Arms Above Head On Wall",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Hand Behind Head",
+      "id": null,
+      "proposed_id": "hand-behind-head",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Hand Behind Head",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "looks like this",
+      "context": "stretch to the previous “arms above head on wall” move. It looks like this.",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Hand Behind Head",
+      "h4": null,
+      "video_follows": false,
+      "image_follows": false
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Arm Across Body",
+      "id": null,
+      "proposed_id": "arm-across-body",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Arm Across Body",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Arms Behind Body Sitting Down (for anterior deltoid)",
+      "id": null,
+      "proposed_id": "arms-behind-body-sitting-down-for-anterior-deltoid",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Arms Behind Body Sitting Down (for anterior deltoid)",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Partner Shoulder Stretches",
+      "id": null,
+      "proposed_id": "partner-shoulder-stretches",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Partner Shoulder Stretches",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 4,
+      "text": "Over Head",
+      "id": null,
+      "proposed_id": "over-head",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Partner Shoulder Stretches",
+      "h4": "Over Head"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Prisoner",
+      "id": null,
+      "proposed_id": "prisoner",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Prisoner",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "look like this",
+      "context": "ch we just went over. The only difference is that your arms look like this instead.",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Prisoner",
+      "h4": null,
+      "video_follows": false,
+      "image_follows": false
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Behind The Back",
+      "id": null,
+      "proposed_id": "behind-the-back",
+      "h2": "Stretching Your Shoulders",
+      "h3": "Behind The Back",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+      "id": null,
+      "proposed_id": "stretching-your-rotator-cuff-internal-and-external-rotation-of-arm",
+      "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/What-is-the-rotator-cuff.jpg",
+      "alt": "rotator cuff muscle locations for stretching",
+      "width": "350",
+      "height": "196",
+      "in_heading": false,
+      "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "The Sleeper Stretch",
+      "id": null,
+      "proposed_id": "the-sleeper-stretch",
+      "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+      "h3": "The Sleeper Stretch",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Reverse Sleeper Stretch",
+      "id": null,
+      "proposed_id": "reverse-sleeper-stretch",
+      "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+      "h3": "Reverse Sleeper Stretch",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "Take a look at the pictures",
+      "context": "te direction to get all the rotator cuff muscles stretched. Take a look at the pictures to see what I mean!",
+      "h2": "Stretching Your Rotator Cuff (internal & external rotation of arm)",
+      "h3": "Reverse Sleeper Stretch",
+      "h4": null,
+      "video_follows": false,
+      "image_follows": false
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Neck",
+      "id": null,
+      "proposed_id": "stretching-your-neck",
+      "h2": "Stretching Your Neck",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/Posterior-neck-muscles-Activated-in-neck-extension-extensors.png",
+      "alt": "posterior neck muscles",
+      "width": "300",
+      "height": "204",
+      "in_heading": false,
+      "h2": "Stretching Your Neck",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Neck Rolls",
+      "id": null,
+      "proposed_id": "neck-rolls",
+      "h2": "Stretching Your Neck",
+      "h3": "Neck Rolls",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Side Hold With Hand",
+      "id": null,
+      "proposed_id": "side-hold-with-hand",
+      "h2": "Stretching Your Neck",
+      "h3": "Side Hold With Hand",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Anterior Neck Jaw Movements",
+      "id": null,
+      "proposed_id": "anterior-neck-jaw-movements",
+      "h2": "Stretching Your Neck",
+      "h3": "Anterior Neck Jaw Movements",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Chin Levered Posterior Neck Stretch",
+      "id": null,
+      "proposed_id": "chin-levered-posterior-neck-stretch",
+      "h2": "Stretching Your Neck",
+      "h3": "Chin Levered Posterior Neck Stretch",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Triceps",
+      "id": null,
+      "proposed_id": "stretching-your-triceps",
+      "h2": "Stretching Your Triceps",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/C76-FF1-2.png",
+      "alt": "triceps location for stretching help",
+      "width": "208",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Triceps",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Arm Behind Head",
+      "id": null,
+      "proposed_id": "arm-behind-head",
+      "h2": "Stretching Your Triceps",
+      "h3": "Arm Behind Head",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Elbow On Wall With PNF Stretching",
+      "id": null,
+      "proposed_id": "elbow-on-wall-with-pnf-stretching",
+      "h2": "Stretching Your Triceps",
+      "h3": "Elbow On Wall With PNF Stretching",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Biceps",
+      "id": null,
+      "proposed_id": "stretching-your-biceps",
+      "h2": "Stretching Your Biceps",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/biceps.jpeg",
+      "alt": "biceps for stretching",
+      "width": "225",
+      "height": "225",
+      "in_heading": false,
+      "h2": "Stretching Your Biceps",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Corner Room Bicep Opener",
+      "id": null,
+      "proposed_id": "corner-room-bicep-opener",
+      "h2": "Stretching Your Biceps",
+      "h3": "Corner Room Bicep Opener",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Stretching Your Forearms",
+      "id": null,
+      "proposed_id": "stretching-your-forearms",
+      "h2": "Stretching Your Forearms",
+      "h3": null,
+      "h4": null
+    },
+    {
+      "kind": "image",
+      "src": "/images/apiaxnhtj__51482.jpg",
+      "alt": "forearm diagram for stretching",
+      "width": "172",
+      "height": "300",
+      "in_heading": false,
+      "h2": "Stretching Your Forearms",
+      "h3": null,
+      "h4": null,
+      "duplicate": false,
+      "caption": null,
+      "file_exists": true
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Wrist Curl Holds And Rolls",
+      "id": null,
+      "proposed_id": "wrist-curl-holds-and-rolls",
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist Curl Holds And Rolls",
+      "h4": null
+    },
+    {
+      "kind": "phrase",
+      "match": "The pictures show",
+      "context": "The pictures show what each looks like, but her",
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist Curl Holds And Rolls",
+      "h4": null,
+      "video_follows": true,
+      "image_follows": false
+    },
+    {
+      "kind": "video",
+      "src": "https://www.youtube.com/embed/8E7gUXc17V8",
+      "id": "8E7gUXc17V8",
+      "start": null,
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist Curl Holds And Rolls",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Wrist And Full Arm Traction Stretching",
+      "id": null,
+      "proposed_id": "wrist-and-full-arm-traction-stretching",
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist And Full Arm Traction Stretching",
+      "h4": null
+    },
+    {
+      "kind": "heading",
+      "level": 4,
+      "text": "Resistance Band Version",
+      "id": null,
+      "proposed_id": "resistance-band-version",
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist And Full Arm Traction Stretching",
+      "h4": "Resistance Band Version"
+    },
+    {
+      "kind": "heading",
+      "level": 4,
+      "text": "Partner Version (wrist traction)",
+      "id": null,
+      "proposed_id": "partner-version-wrist-traction",
+      "h2": "Stretching Your Forearms",
+      "h3": "Wrist And Full Arm Traction Stretching",
+      "h4": "Partner Version (wrist traction)"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Thank You For Reading!",
+      "id": null,
+      "proposed_id": "thank-you-for-reading",
+      "h2": "Thank You For Reading!",
+      "h3": null,
+      "h4": null
+    }
+  ]
+}

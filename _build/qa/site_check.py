@@ -31,7 +31,7 @@ BUILD = os.path.dirname(HERE)
 ROOT = os.path.dirname(BUILD)
 SITE = "https://achedbody.com"
 LOCAL = "http://127.0.0.1:8787"
-LC_PORT = 5000
+LC_PORT = 5001  # not 5000: macOS AirPlay Receiver holds it; passed to LibreCrawl as PORT
 CACHE = os.path.join(BUILD, ".cache")
 BASELINE = os.path.join(HERE, "seo-baseline.json")
 REPORT = os.path.join(HERE, "reports", "site-check.md")
@@ -285,6 +285,12 @@ def stop(proc):
             os.killpg(proc.pid, signal.SIGTERM)
         except ProcessLookupError:
             pass
+        except PermissionError:          # some sandboxes refuse group signals: stop the process itself
+            proc.terminate()
+        try:
+            proc.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            proc.kill()
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -340,7 +346,8 @@ def librecrawl(smap):
         subprocess.run([py, "-m", "pip", "install", "-q", "-r", os.path.join(lc, "requirements.txt")], check=True)
     commit = subprocess.run(["git", "-C", lc, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     log = open(os.path.join(CACHE, "librecrawl.log"), "w")
-    srv = subprocess.Popen([py, "main.py", "--local"], cwd=lc, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    srv = subprocess.Popen([py, "main.py", "--local"], cwd=lc, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
+                           env={**os.environ, "PORT": str(LC_PORT), "BROWSER": "true"})  # BROWSER=true: no dashboard tab
     jar = http.cookiejar.CookieJar()
     op = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(jar))
     api = f"http://127.0.0.1:{LC_PORT}"
