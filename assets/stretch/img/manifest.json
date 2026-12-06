@@ -1,0 +1,740 @@
+{
+ "/images/plantar-muscles.png": {
+  "name": "plantar-muscles",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/foot-curl-stretch.jpg": {
+  "name": "dorsi-kneel-stretch",
+  "w": 3024,
+  "h": 4032,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/toe-point-stretch.jpg": {
+  "name": "toe-point-stretch",
+  "w": 3024,
+  "h": 4032,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/toe-curled-calf-stretch-1.jpg": {
+  "name": "curled-toe-calf-stretch-1",
+  "w": 1206,
+  "h": 1469,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/toe-curled-calf-stretch-2.jpg": {
+  "name": "curled-toe-calf-stretch-2",
+  "w": 1206,
+  "h": 1458,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/toe-curled-calf-stretch-3.jpg": {
+  "name": "curled-toe-calf-stretch-3",
+  "w": 1206,
+  "h": 1305,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/how-to-stretch-and-strengthen-the-calf-muscles-gastrocnemius-and-soleus-muscles-.webp": {
+  "name": "calf-muscles-gastrocnemius-soleus",
+  "w": 400,
+  "h": 321,
+  "widths": [
+   400
+  ]
+ },
+ "/images/calf-stretch-gastroc.jpg": {
+  "name": "calf-stretch-gastrocnemius",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/calf-stretch-soleus.jpg": {
+  "name": "calf-stretch-soleus",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hamstring-leg-on-ledge-low.jpg": {
+  "name": "hamstring-leg-on-ledge-low",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hamstring-leg-on-ledge-foot-placement.jpg": {
+  "name": "hamstring-leg-on-ledge-foot-placement",
+  "w": 300,
+  "h": 400,
+  "widths": [
+   300
+  ]
+ },
+ "/images/hamstring-leg-on-ledge-round-back.jpg": {
+  "name": "hamstring-leg-on-ledge-round-back",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/down-dog-pedal.png": {
+  "name": "downward-dog-pedal-out",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/three-legged-dog.png": {
+  "name": "downward-dog-one-leg-up",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/straight-leg-3-leg-dog.png": {
+  "name": "downward-dog-far-out",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/down-dog-butt-up.png": {
+  "name": "downward-dog-knee-bend",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/high-hips-down-dog.png": {
+  "name": "downward-dog-hips-up",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/down-dog-1.png": {
+  "name": "downward-dog",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hamstring-deep-lunge.jpg": {
+  "name": "hamstring-deep-lunge",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/side-view-split.png": {
+  "name": "split-side-view",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/basic-hamstring-lean-forward.png": {
+  "name": "hamstring-lean-forward",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/split-form-square-hips.png": {
+  "name": "split-square-hips",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/quad.jpg": {
+  "name": "quad-muscles",
+  "w": 2560,
+  "h": 2560,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/hip-flexor-and-quad-lunge.png": {
+  "name": "deep-lunge-quad-focus",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/quad-couch-stretch-good-position.jpg": {
+  "name": "couch-stretch",
+  "w": 300,
+  "h": 400,
+  "widths": [
+   300
+  ]
+ },
+ "/images/Glutes.jpg": {
+  "name": "glute-muscles",
+  "w": 1000,
+  "h": 557,
+  "widths": [
+   400,
+   800,
+   1000
+  ]
+ },
+ "/images/knee-hug-glute-stretch.jpg": {
+  "name": "knee-hug-glute-stretch",
+  "w": 1250,
+  "h": 700,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/half-pigeon-bottom-position.jpg": {
+  "name": "half-pigeon",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/full-pigeon-elevated-leg-in-2.jpg": {
+  "name": "full-pigeon-elevated-leg-in",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/full-pigeon-elevated-2.jpg": {
+  "name": "full-pigeon-elevated",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/3_4-pigeon-arm-support.jpg": {
+  "name": "three-quarter-pigeon-arm-support",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/deep-lunge-side-reach.jpg": {
+  "name": "deep-lunge-side-reach",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/deep-lunge-all-the-way-down.jpg": {
+  "name": "deep-lunge-elbows-down",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/deep-lunge-chest-to-foot.jpg": {
+  "name": "deep-lunge-twist",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/happy-baby.jpeg": {
+  "name": "happy-baby",
+  "w": 201,
+  "h": 251,
+  "widths": [
+   201
+  ]
+ },
+ "/images/hip-swivel-2.jpg": {
+  "name": "hip-swivel-2",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hip-swivel-3.jpg": {
+  "name": "hip-swivel-3",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hip-swivel-1.jpg": {
+  "name": "hip-swivel-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/hip_flexor_anatomy.jpg": {
+  "name": "hip-flexor-muscles",
+  "w": 600,
+  "h": 692,
+  "widths": [
+   400,
+   600
+  ]
+ },
+ "/images/closed-hip.png": {
+  "name": "one-knee-up-one-knee-down",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/deep-lunge-flat-back.jpg": {
+  "name": "deep-lunge-flat-back",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/reverse-pigeon-1.jpg": {
+  "name": "anti-full-pigeon-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/reverse-pigeon-2.jpg": {
+  "name": "anti-full-pigeon-2",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/right-split-upright.jpg": {
+  "name": "right-split-upright",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/left-split-normal.jpg": {
+  "name": "left-split",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/left-split-deep-hip-flexor-focus.jpg": {
+  "name": "left-split-hip-flexor-focus",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/right-split-open-bad.jpg": {
+  "name": "right-split-hips-open",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/adductor-anatomy.webp": {
+  "name": "adductor-muscles",
+  "w": 1200,
+  "h": 630,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/straddle-1.jpg": {
+  "name": "straddle-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/straddle-2.jpg": {
+  "name": "straddle-2",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/straddle-3.jpg": {
+  "name": "straddle-3",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/middle-split-from-above.png": {
+  "name": "middle-split-from-above",
+  "w": 450,
+  "h": 450,
+  "widths": [
+   400,
+   450
+  ]
+ },
+ "/images/gravity-wall-split.png": {
+  "name": "middle-split-gravity",
+  "w": 450,
+  "h": 450,
+  "widths": [
+   400,
+   450
+  ]
+ },
+ "/images/1-leg-out-1.jpg": {
+  "name": "on-all-threes-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/1-leg-out-2.jpg": {
+  "name": "on-all-threes-2",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/yISTLJl7lUrrzd9VJMdxwQ_Musculus_quadratus_lumborum_01.jpeg": {
+  "name": "quadratus-lumborum",
+  "w": 800,
+  "h": 635,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "/images/side-bend-1.jpg": {
+  "name": "standing-side-arch-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/side-bend-5.jpg": {
+  "name": "standing-side-arch-5",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/side-bend-2.jpg": {
+  "name": "standing-side-arch-2",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/side-bend-6.jpg": {
+  "name": "standing-side-arch-6",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/side-bend-3.jpg": {
+  "name": "standing-side-arch-3",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/side-bend-8.jpg": {
+  "name": "standing-side-arch-8",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/side-bend-4.jpg": {
+  "name": "standing-side-arch-4",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/side-bend-7.jpg": {
+  "name": "standing-side-arch-7",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/Superficial-back-muscles-Rhomboid-major-Latissimus-dorsi-Trapezius-Levator-scapulae-Rhomboid-minor.jpg": {
+  "name": "back-muscles",
+  "w": 733,
+  "h": 1156,
+  "widths": [
+   400,
+   733
+  ]
+ },
+ "/images/abdominals.png": {
+  "name": "abdominal-muscles",
+  "w": 408,
+  "h": 285,
+  "widths": [
+   400,
+   408
+  ]
+ },
+ "/images/obliquemuscle.jpg": {
+  "name": "oblique-muscles",
+  "w": 500,
+  "h": 500,
+  "widths": [
+   400,
+   500
+  ]
+ },
+ "/images/DIAPHRAGM.jpg": {
+  "name": "diaphragm",
+  "w": 974,
+  "h": 545,
+  "widths": [
+   400,
+   800,
+   974
+  ]
+ },
+ "/images/intercostal-muscles.webp": {
+  "name": "intercostal-muscles",
+  "w": 900,
+  "h": 900,
+  "widths": [
+   400,
+   800,
+   900
+  ]
+ },
+ "/images/Pecs.jpg": {
+  "name": "chest-muscles",
+  "w": 2560,
+  "h": 1440,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/understanding-the-deltoid-muscle-groups.jpeg": {
+  "name": "deltoid-muscles",
+  "w": 400,
+  "h": 358,
+  "widths": [
+   400
+  ]
+ },
+ "/images/What-is-the-rotator-cuff.jpg": {
+  "name": "rotator-cuff-muscles",
+  "w": 1200,
+  "h": 673,
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/Posterior-neck-muscles-Activated-in-neck-extension-extensors.png": {
+  "name": "posterior-neck-muscles",
+  "w": 850,
+  "h": 578,
+  "widths": [
+   400,
+   800,
+   850
+  ]
+ },
+ "/images/C76-FF1-2.png": {
+  "name": "triceps-muscles",
+  "w": 346,
+  "h": 500,
+  "widths": [
+   346
+  ]
+ },
+ "/images/biceps.jpeg": {
+  "name": "biceps-muscles",
+  "w": 225,
+  "h": 225,
+  "widths": [
+   225
+  ]
+ },
+ "/images/apiaxnhtj__51482.jpg": {
+  "name": "forearm-muscles",
+  "w": 732,
+  "h": 1280,
+  "widths": [
+   400,
+   732
+  ]
+ }
+}

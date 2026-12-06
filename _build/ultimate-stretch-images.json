@@ -1,0 +1,308 @@
+{
+ "_comment": "Alt text and file names for /ultimate-stretch/ images. Alt text is a DRAFT for Nick to review. Edit here, then rebuild: python3 _build/build_stretch.py",
+ "_status": "draft",
+ "/images/plantar-muscles.png": {
+  "name": "plantar-muscles",
+  "alt": "Muscles on the bottom of the foot (plantar muscles)"
+ },
+ "/images/foot-curl-stretch.jpg": {
+  "name": "dorsi-kneel-stretch",
+  "alt": "Dorsi kneel: kneeling with the toes curled under, sitting back toward the heels"
+ },
+ "/images/toe-point-stretch.jpg": {
+  "name": "toe-point-stretch",
+  "alt": "Toe point: pressing the top of the foot toward the floor to stretch the front of the shin and ankle"
+ },
+ "/images/toe-curled-calf-stretch-1.jpg": {
+  "name": "curled-toe-calf-stretch-1",
+  "alt": "Curled toe calf stretch against a wall, step 1: toes curled up against a low wall"
+ },
+ "/images/toe-curled-calf-stretch-2.jpg": {
+  "name": "curled-toe-calf-stretch-2",
+  "alt": "Curled toe calf stretch against a wall, step 2: knee driving toward the wall"
+ },
+ "/images/toe-curled-calf-stretch-3.jpg": {
+  "name": "curled-toe-calf-stretch-3",
+  "alt": "Curled toe calf stretch against a wall, step 3: deepest position"
+ },
+ "/images/how-to-stretch-and-strengthen-the-calf-muscles-gastrocnemius-and-soleus-muscles-.webp": {
+  "name": "calf-muscles-gastrocnemius-soleus",
+  "alt": "Calf muscles: the gastrocnemius and the soleus underneath it"
+ },
+ "/images/calf-stretch-gastroc.jpg": {
+  "name": "calf-stretch-gastrocnemius",
+  "alt": "Gastroc stretch on a slant board with the back leg straight, leaning forward"
+ },
+ "/images/calf-stretch-soleus.jpg": {
+  "name": "calf-stretch-soleus",
+  "alt": "Soleus stretch on a slant board with the knee bent"
+ },
+ "/images/hamstring-leg-on-ledge-low.jpg": {
+  "name": "hamstring-leg-on-ledge-low",
+  "alt": "Heel resting on a low ledge, hinging forward at the hips with a flat back"
+ },
+ "/images/hamstring-leg-on-ledge-foot-placement.jpg": {
+  "name": "hamstring-leg-on-ledge-foot-placement",
+  "alt": "Leg on ledge stretch: standing foot pointing straight ahead"
+ },
+ "/images/hamstring-leg-on-ledge-round-back.jpg": {
+  "name": "hamstring-leg-on-ledge-round-back",
+  "alt": "Incorrect form: back rounded while reaching for the toes on the ledge"
+ },
+ "/images/down-dog-1.png": {
+  "name": "downward-dog",
+  "alt": "Downward dog: hands and feet on the floor, hips pushed up and back"
+ },
+ "/images/hamstring-deep-lunge.jpg": {
+  "name": "hamstring-deep-lunge",
+  "alt": "Deep lunge with the hands on yoga blocks for a hamstring stretch"
+ },
+ "/images/side-view-split.png": {
+  "name": "split-side-view",
+  "alt": "Side view of a front split, the stretch the deep lunge works toward"
+ },
+ "/images/basic-hamstring-lean-forward.png": {
+  "name": "hamstring-lean-forward",
+  "alt": "Split stance hamstring stretch, leaning the torso forward over the front leg"
+ },
+ "/images/split-form-square-hips.png": {
+  "name": "split-square-hips",
+  "alt": "Front split with hips square to the front"
+ },
+ "/images/quad.jpg": {
+  "name": "quad-muscles",
+  "alt": "Quadriceps muscles on the front of the thigh"
+ },
+ "/images/hip-flexor-and-quad-lunge.png": {
+  "name": "deep-lunge-quad-focus",
+  "alt": "Deep lunge with the back knee on the ground to stretch the quad and hip flexor"
+ },
+ "/images/quad-couch-stretch-good-position.jpg": {
+  "name": "couch-stretch",
+  "alt": "Couch stretch: back knee down with the shin up against a couch, torso upright"
+ },
+ "/images/Glutes.jpg": {
+  "name": "glute-muscles",
+  "alt": "Glute muscles: gluteus maximus, medius and minimus"
+ },
+ "/images/knee-hug-glute-stretch.jpg": {
+  "name": "knee-hug-glute-stretch",
+  "alt": "Lying on the back hugging one knee to the chest"
+ },
+ "/images/half-pigeon-bottom-position.jpg": {
+  "name": "half-pigeon",
+  "alt": "Half pigeon: front shin across the floor, back leg straight behind, torso folded forward"
+ },
+ "/images/full-pigeon-elevated-leg-in-2.jpg": {
+  "name": "full-pigeon-elevated-leg-in",
+  "alt": "Full pigeon on a raised surface with the front leg tucked in (easier version)"
+ },
+ "/images/full-pigeon-elevated-2.jpg": {
+  "name": "full-pigeon-elevated",
+  "alt": "Full pigeon on a raised surface with the front shin more parallel to the edge"
+ },
+ "/images/3_4-pigeon-arm-support.jpg": {
+  "name": "three-quarter-pigeon-arm-support",
+  "alt": "Three-quarter pigeon supported on the arms"
+ },
+ "/images/deep-lunge-all-the-way-down.jpg": {
+  "name": "deep-lunge-elbows-down",
+  "alt": "Deep lunge with the elbows lowered all the way to the floor"
+ },
+ "/images/deep-lunge-chest-to-foot.jpg": {
+  "name": "deep-lunge-twist",
+  "alt": "Deep lunge twisting the chest toward the front foot to open the hips"
+ },
+ "/images/happy-baby.jpeg": {
+  "name": "happy-baby",
+  "alt": "Happy baby: lying on the back holding the feet with the knees bent toward the floor"
+ },
+ "/images/hip-swivel-2.jpg": {
+  "name": "hip-swivel-2",
+  "alt": "Windshield wiper hip swivel: seated with both knees bent, dropping to one side"
+ },
+ "/images/hip-swivel-3.jpg": {
+  "name": "hip-swivel-3",
+  "alt": "Windshield wiper hip swivel: knees passing through the middle"
+ },
+ "/images/hip-swivel-1.jpg": {
+  "name": "hip-swivel-1",
+  "alt": "Windshield wiper hip swivel: knees dropped to the other side"
+ },
+ "/images/hip_flexor_anatomy.jpg": {
+  "name": "hip-flexor-muscles",
+  "alt": "Hip flexor muscles: iliopsoas, rectus femoris and TFL"
+ },
+ "/images/closed-hip.png": {
+  "name": "one-knee-up-one-knee-down",
+  "alt": "One knee up, one knee down: half kneeling with the hips pushed forward"
+ },
+ "/images/deep-lunge-flat-back.jpg": {
+  "name": "deep-lunge-flat-back",
+  "alt": "Deep lunge with a flat back to stretch the hip flexor of the back leg"
+ },
+ "/images/reverse-pigeon-1.jpg": {
+  "name": "anti-full-pigeon-1",
+  "alt": "Anti full pigeon: back leg extended, hips pressed forward"
+ },
+ "/images/reverse-pigeon-2.jpg": {
+  "name": "anti-full-pigeon-2",
+  "alt": "Anti full pigeon: deeper position with the hips sinking toward the floor"
+ },
+ "/images/right-split-upright.jpg": {
+  "name": "right-split-upright",
+  "alt": "Right split with the torso lifted upright"
+ },
+ "/images/left-split-normal.jpg": {
+  "name": "left-split",
+  "alt": "Left split, hips square"
+ },
+ "/images/left-split-deep-hip-flexor-focus.jpg": {
+  "name": "left-split-hip-flexor-focus",
+  "alt": "Left split with the torso upright and hips pushed forward for a deeper hip flexor stretch"
+ },
+ "/images/right-split-open-bad.jpg": {
+  "name": "right-split-hips-open",
+  "alt": "Incorrect form: split with the hips turned open to the side"
+ },
+ "/images/adductor-anatomy.webp": {
+  "name": "adductor-muscles",
+  "alt": "Adductor muscles on the inner thigh"
+ },
+ "/images/straddle-1.jpg": {
+  "name": "straddle-1",
+  "alt": "Straddle progression step 1: wide seated straddle"
+ },
+ "/images/straddle-2.jpg": {
+  "name": "straddle-2",
+  "alt": "Straddle progression step 2: hinging forward between the legs"
+ },
+ "/images/straddle-3.jpg": {
+  "name": "straddle-3",
+  "alt": "Straddle progression step 3: chest lowering toward the floor"
+ },
+ "/images/middle-split-from-above.png": {
+  "name": "middle-split-from-above",
+  "alt": "Middle split seen from above"
+ },
+ "/images/gravity-wall-split.png": {
+  "name": "middle-split-gravity",
+  "alt": "Middle split letting gravity help, feet sliding apart"
+ },
+ "/images/1-leg-out-1.jpg": {
+  "name": "on-all-threes-1",
+  "alt": "On all 3's: kneeling on all fours with one leg extended to the side"
+ },
+ "/images/1-leg-out-2.jpg": {
+  "name": "on-all-threes-2",
+  "alt": "On all 3's: shifting the hips back with one leg out to the side"
+ },
+ "/images/yISTLJl7lUrrzd9VJMdxwQ_Musculus_quadratus_lumborum_01.jpeg": {
+  "name": "quadratus-lumborum",
+  "alt": "Quadratus lumborum muscle in the lower back"
+ },
+ "/images/side-bend-1.jpg": {
+  "name": "standing-side-arch-1",
+  "alt": "Standing side arch: hands on hips for support"
+ },
+ "/images/side-bend-5.jpg": {
+  "name": "standing-side-arch-5",
+  "alt": "Standing side arch: arching to the side with hands on hips"
+ },
+ "/images/side-bend-2.jpg": {
+  "name": "standing-side-arch-2",
+  "alt": "Standing side arch: reaching one arm overhead"
+ },
+ "/images/side-bend-6.jpg": {
+  "name": "standing-side-arch-6",
+  "alt": "Standing side arch: reaching up before bending over"
+ },
+ "/images/side-bend-3.jpg": {
+  "name": "standing-side-arch-3",
+  "alt": "Standing side arch: reaching up and over to the side"
+ },
+ "/images/side-bend-8.jpg": {
+  "name": "standing-side-arch-8",
+  "alt": "Standing side arch: deeper reach over to the side"
+ },
+ "/images/side-bend-4.jpg": {
+  "name": "standing-side-arch-4",
+  "alt": "Standing side arch: rolling the torso slightly forward to target the quadratus lumborum"
+ },
+ "/images/side-bend-7.jpg": {
+  "name": "standing-side-arch-7",
+  "alt": "Standing side arch: rolled forward to target the quadratus lumborum"
+ },
+ "/images/Superficial-back-muscles-Rhomboid-major-Latissimus-dorsi-Trapezius-Levator-scapulae-Rhomboid-minor.jpg": {
+  "name": "back-muscles",
+  "alt": "Back muscles: trapezius, latissimus dorsi, rhomboids and levator scapulae"
+ },
+ "/images/abdominals.png": {
+  "name": "abdominal-muscles",
+  "alt": "Layers of the abdominal muscles"
+ },
+ "/images/obliquemuscle.jpg": {
+  "name": "oblique-muscles",
+  "alt": "Oblique muscles on the side of the waist"
+ },
+ "/images/DIAPHRAGM.jpg": {
+  "name": "diaphragm",
+  "alt": "The diaphragm under the ribs"
+ },
+ "/images/intercostal-muscles.webp": {
+  "name": "intercostal-muscles",
+  "alt": "Intercostal muscles between the ribs"
+ },
+ "/images/Pecs.jpg": {
+  "name": "chest-muscles",
+  "alt": "Chest muscles: pectoralis major and minor"
+ },
+ "/images/understanding-the-deltoid-muscle-groups.jpeg": {
+  "name": "deltoid-muscles",
+  "alt": "Shoulder muscles: front, side and rear deltoid"
+ },
+ "/images/What-is-the-rotator-cuff.jpg": {
+  "name": "rotator-cuff-muscles",
+  "alt": "Rotator cuff muscles: supraspinatus, infraspinatus, teres minor and subscapularis"
+ },
+ "/images/Posterior-neck-muscles-Activated-in-neck-extension-extensors.png": {
+  "name": "posterior-neck-muscles",
+  "alt": "Muscles on the back of the neck"
+ },
+ "/images/C76-FF1-2.png": {
+  "name": "triceps-muscles",
+  "alt": "Triceps muscle on the back of the upper arm"
+ },
+ "/images/biceps.jpeg": {
+  "name": "biceps-muscles",
+  "alt": "Biceps muscle on the front of the upper arm"
+ },
+ "/images/apiaxnhtj__51482.jpg": {
+  "name": "forearm-muscles",
+  "alt": "Forearm muscles: wrist flexors and extensors"
+ },
+ "/images/down-dog-pedal.png": {
+  "name": "downward-dog-pedal-out",
+  "alt": "Downward dog variation: pedaling the feet"
+ },
+ "/images/three-legged-dog.png": {
+  "name": "downward-dog-one-leg-up",
+  "alt": "Downward dog variation: one leg lifted"
+ },
+ "/images/straight-leg-3-leg-dog.png": {
+  "name": "downward-dog-far-out",
+  "alt": "Downward dog variation: lifted leg reaching far out"
+ },
+ "/images/down-dog-butt-up.png": {
+  "name": "downward-dog-knee-bend",
+  "alt": "Downward dog variation: more knee bend"
+ },
+ "/images/high-hips-down-dog.png": {
+  "name": "downward-dog-hips-up",
+  "alt": "Downward dog variation: hips popped up toward the sky"
+ },
+ "/images/deep-lunge-side-reach.jpg": {
+  "name": "deep-lunge-side-reach",
+  "alt": "Deep lunge pressing out on the inner thigh"
+ }
+}

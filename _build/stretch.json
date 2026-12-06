@@ -1,0 +1,206 @@
+{
+  "_comment": "Settings for /ultimate-stretch/. Nick's copy lives in stretch-source.html; alt text in ultimate-stretch-images.json. Rebuild: python3 _build/build_stretch.py",
+  "url": "ultimate-stretch/",
+  "h1": "The Ultimate Guide To Stretching",
+  "author": "Nick Lydon",
+  "authorInitials": "NL",
+  "updated": "2026-12-06",
+  "_updated": "Change only for significant edits to the page. Typos and link fixes don't count.",
+  "datePublished": null,
+  "seo": {
+    "title": "Ultimate Guide To Stretching - The Ached Body",
+    "description": "The ultimate guide to stretching. Learn effective techniques to relieve muscle tightness and improve flexibility in every muscle of the body!"
+  },
+  "hero": {
+    "image": "assets/stretch/hero.jpg",
+    "alt": "Ached Body line drawing of the body with stretch spots marked, titled The Ultimate Guide To Stretching",
+    "_note": "Placeholder until Nick shoots a hero photo. Swap the file (1200x630) and the alt text here."
+  },
+  "kit": {
+    "show": false,
+    "embed": "",
+    "tag": "stretch-guide",
+    "_note": "Paste Kit's inline form embed code into embed and set show to true. Hidden until then, so no dead form ships."
+  },
+  "mobilityPlanUrl": "https://achedbody.com/products-and-services/",
+  "privacyUrl": "https://achedbody.com/policy/",
+  "areas": {
+    "Stretching Your Feet": {
+      "id": "feet",
+      "short": "Feet",
+      "guide": "fix-your-feet/",
+      "spot": [
+        112,
+        402
+      ]
+    },
+    "Stretching Your Ankle (the muscles around it)": {
+      "id": "ankle",
+      "short": "Ankle",
+      "spot": [
+        71,
+        386
+      ]
+    },
+    "Stretching Your Calf": {
+      "id": "calf",
+      "short": "Calf",
+      "guide": "fix-your-calves/",
+      "spot": [
+        292,
+        322
+      ]
+    },
+    "Stretching Your Hamstrings": {
+      "id": "hamstrings",
+      "short": "Hamstrings",
+      "guide": "fix-your-hamstrings/",
+      "spot": [
+        253,
+        252
+      ]
+    },
+    "Stretching Your Quads": {
+      "id": "quads",
+      "short": "Quads",
+      "guide": "fix-your-quads/",
+      "spot": [
+        118,
+        234
+      ]
+    },
+    "Stretching Your Glutes": {
+      "id": "glutes",
+      "short": "Glutes",
+      "guide": "fix-your-glutes/",
+      "spot": [
+        292,
+        208
+      ]
+    },
+    "Stretching Your Hip Flexors": {
+      "id": "hip-flexors",
+      "short": "Hip Flexors",
+      "guide": "fix-your-hip-flexors/",
+      "spot": [
+        73,
+        196
+      ]
+    },
+    "Stretching Your Adductors": {
+      "id": "adductors",
+      "short": "Adductors",
+      "guide": "fix-your-adductors/",
+      "spot": [
+        84,
+        246
+      ]
+    },
+    "Stretching Your Quadratus Lumborum (lower back)": {
+      "id": "quadratus-lumborum",
+      "short": "Quadratus Lumborum",
+      "spot": [
+        270,
+        172
+      ]
+    },
+    "Stretching Your Back": {
+      "id": "back",
+      "short": "Back",
+      "spot": [
+        246,
+        136
+      ]
+    },
+    "Stretching Your Abdominals": {
+      "id": "abdominals",
+      "short": "Abdominals",
+      "guide": "fix-your-abs/",
+      "spot": [
+        98,
+        148
+      ]
+    },
+    "Stretching Your Obliques": {
+      "id": "obliques",
+      "short": "Obliques",
+      "spot": [
+        122,
+        166
+      ]
+    },
+    "Stretching Your Diaphragm": {
+      "id": "diaphragm",
+      "short": "Diaphragm",
+      "spot": [
+        96,
+        124
+      ]
+    },
+    "Stretching Your Intercostal Muscles": {
+      "id": "intercostals",
+      "short": "Intercostals",
+      "spot": [
+        116,
+        112
+      ]
+    },
+    "Stretching Your Chest (pecs)": {
+      "id": "chest",
+      "short": "Chest",
+      "spot": [
+        104,
+        98
+      ]
+    },
+    "Stretching Your Shoulders": {
+      "id": "shoulders",
+      "short": "Shoulders",
+      "spot": [
+        128,
+        84
+      ]
+    },
+    "Stretching Your Rotator Cuff (internal & external rotation of arm)": {
+      "id": "rotator-cuff",
+      "short": "Rotator Cuff",
+      "spot": [
+        302,
+        100
+      ]
+    },
+    "Stretching Your Neck": {
+      "id": "neck",
+      "short": "Neck",
+      "spot": [
+        254,
+        66
+      ]
+    },
+    "Stretching Your Triceps": {
+      "id": "triceps",
+      "short": "Triceps",
+      "spot": [
+        322,
+        128
+      ]
+    },
+    "Stretching Your Biceps": {
+      "id": "biceps",
+      "short": "Biceps",
+      "spot": [
+        136,
+        118
+      ]
+    },
+    "Stretching Your Forearms": {
+      "id": "forearms",
+      "short": "Forearms",
+      "spot": [
+        145,
+        170
+      ]
+    }
+  },
+  "closing": "Thank You For Reading!"
+}
