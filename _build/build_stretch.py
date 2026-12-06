@@ -394,6 +394,8 @@ def take_tools(blocks):
         b = blocks[i]
         if not tools and b["t"] == "p" and TOOLS_RX.match(text_of(b["html"])):
             rest = re.sub(r"^\s*(<(strong|b)>)?\s*Tools I like to use:?\s*(</(strong|b)>)?\s*", "", b["html"], flags=re.I).strip()
+            if not TOOLS_RX.sub("", text_of(b["html"])).strip():
+                rest = ""                             # only the label (an image link may have been split off it)
             j = i + 1
             if not text_of(rest):                     # the list is the next paragraph (an image may sit in between)
                 while j < len(blocks) and blocks[j]["t"] == "img":
