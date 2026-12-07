@@ -10,7 +10,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 data = {k: v for k, v in json.load(open(os.path.join(HERE, "meta-descriptions.json"), encoding="utf-8")).items() if not k.startswith("_")}
 
+# Articles built from the article template take their description from articles.json instead
+templated = {a["slug"] for a in json.load(open(os.path.join(HERE, "articles.json"), encoding="utf-8"))["articles"]}
 for slug, desc in data.items():
+    if slug in templated:
+        continue
     if not 70 <= len(desc) <= 165:
         sys.exit(f"{slug}: description is {len(desc)} characters")
     path = os.path.join(ROOT, slug, "index.html")

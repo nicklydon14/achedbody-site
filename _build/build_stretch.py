@@ -12,6 +12,7 @@ callouts, level steppers) and adds the UI labels the handoff allows.
 
 Files: stretch.json (settings), ultimate-stretch-images.json (alt text, names),
 stretch-videos.json (video titles/dates cache), ab-stretch.css, ../assets/stretch/ab-stretch.js.
+Shared with the article template: ab-media.css (figures, rows, videos, lightbox) and ../assets/js/ab-media.js.
 """
 import datetime, html as H, json, os, re, subprocess, sys, tempfile, urllib.request
 
@@ -606,7 +607,7 @@ def main():
                       "thumbnailUrl": f"https://i.ytimg.com/vi/{v}/hqdefault.jpg", "uploadDate": m["uploadDate"],
                       "embedUrl": f"https://www.youtube-nocookie.com/embed/{v}", "contentUrl": f"https://www.youtube.com/shorts/{v}"})
 
-    style = css("ab-home.css", "ab-guide.css", "ab-stretch.css")
+    style = css("ab-home.css", "ab-guide.css", "ab-media.css", "ab-stretch.css")
     seo = CFG["seo"]
     out = f'''<!DOCTYPE html>
 <html lang="en">
@@ -672,6 +673,7 @@ def main():
 <dialog class="ab-lightbox" aria-label="Photo"><figure><img src="data:," alt=""><figcaption></figcaption></figure>
 <div class="ab-lb-nav"><button class="ab-lb-prev" type="button" aria-label="Previous photo">‹</button><button class="ab-lb-close" type="button" aria-label="Close">{ICON_X}</button><button class="ab-lb-next" type="button" aria-label="Next photo">›</button></div></dialog>
 {footer()}
+<script src="/assets/js/ab-media.js" defer></script>
 <script src="/assets/stretch/ab-stretch.js" defer></script>
 </body>
 </html>

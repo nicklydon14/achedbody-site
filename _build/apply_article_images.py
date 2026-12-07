@@ -3,7 +3,8 @@
 
 Reads assets/articles/manifest.json (written by render_images.py) and updates the
 <head> of each article page. Safe to run again: it replaces, never duplicates.
-Only the share tags change; the article's visible content is untouched.
+Only the share tags change; the article's visible content is untouched. Articles built from the article template
+(articles.json) are skipped: build_articles.py gives them their own 1200x630 share image made from the real hero.
 
 Usage (repo root): python3 _build/apply_article_images.py
 """
@@ -17,8 +18,11 @@ TAGS = ('og:image', 'og:image:width', 'og:image:height', 'og:image:alt', 'twitte
 
 def main():
     manifest = json.load(open(os.path.join(ROOT, "assets/articles/manifest.json"), encoding="utf-8"))
+    templated = {a["slug"] for a in json.load(open(os.path.join(ROOT, "_build/articles.json"), encoding="utf-8"))["articles"]}
     done, missing = 0, []
     for slug, m in manifest.items():
+        if slug in templated:
+            continue
         p = os.path.join(ROOT, slug, "index.html")
         if not os.path.isfile(p):
             missing.append(slug)

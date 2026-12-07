@@ -76,6 +76,28 @@ python3 _build/build_tools.py --images   # also re-render the share images in as
 - **Put a coming-soon tool live:** add its reference file, set `"live": true` in `tools.json` with `title`, `desc` and `ogLabel` under `page`, add its analytics hook to `TRACK_JS` in `build_tools.py`, run the build with `--images`, add its URL to `sitemap.xml`, add it to the homepage toolkit (`tools` and `toolkitOrder` in `home.json`), add its test cases to `qa/test-tools.js`, then run the site check.
 - **Analytics:** each tool sends `tool_use` (debounced, once a result is valid) and `tool_copy`; `/tools/` sends `tools_search` and `tools_filter`. See Analytics above.
 
+## Article template (articles moving off the WordPress layout)
+Articles listed in `articles.json` are generated from one template (spec: `ARTICLE_TEMPLATE_HANDOFF.md`). The rest are still the older pages, edited in place.
+
+```bash
+python3 _build/build_articles.py                   # rebuild every templated article + assets/css/ab-article.css
+python3 _build/build_articles.py --refresh-videos  # re-fetch video titles, upload dates and Short/long-form
+```
+
+| File | What it controls |
+|---|---|
+| `article-source/<slug>.html` | Nick's original article body, copied verbatim from the old page. **His words live here**; edit copy here, never in the output |
+| `articles.json` | Per article: body guide, type tag, publish date, SEO title/description, hero + alt text, share image, "Keep going" picks, image alt text, the mechanical `fixes` (exact find/replace, each with a note for Nick) and `flags` (questions for Nick) |
+| `article-videos.json` | One record per YouTube ID (title, upload date, Short or long-form), shared by every article so the same video always gets the same title |
+| `ab-article.css` | Template styles. Built with `ab-home.css`, `ab-guide.css`, `ab-media.css`, `ab-theme.css`, `ab-dark.css` into `assets/css/ab-article.css` (one cached file for all articles) |
+| `ab-media.css` + `../assets/js/ab-media.js` | Figures, image rows, Shorts, long-form videos and the lightbox. **Shared with the two pillar guides** (`build_stretch.py` inlines the CSS), so media looks the same everywhere. Edit once here |
+| `body-guides.json` | Breadcrumb area, rail card, "Keep going" cards and the bottom CTA come from the article's body guide |
+| `qa/reports/articles.md` | Written on every build: the fix list and flag list per article, for Nick's review |
+
+- **Move an article onto the template:** copy its `.article-wrap` contents into `article-source/<slug>.html` (add the provenance comment), add its entry to `articles.json` (hero, alt text, fixes, flags), make its 1200×630 share image in `../assets/articles/og/`, rebuild, then diff the text before vs after.
+- Media keeps its place in the reading order: one image → `.ab-side`, images together → `.ab-row`, Shorts together → one `.ab-vids`, a long-form video → full-width 16:9. Linked images keep their link instead of the lightbox.
+- `apply_site_shell.py`, `apply_meta.py` and `apply_article_images.py` leave templated articles alone (their header, footer, description and share image come from the template).
+
 ## Site-wide pages and fixes
 ```bash
 python3 _build/build_sitemap.py      # rebuild /sitemap/ (the page for people) from sitemap.xml
@@ -87,7 +109,7 @@ python3 _build/build_redirects.py    # rewrite _redirects (301s for trailing sla
 - **Dark mode switch:** the sun/moon switch sits left of the logo on every page (`TOGGLE`, `TOGGLE_JS` and `THEME_HEAD` in `ab_site.py`; styles in `ab-theme.css`). Dark colors: tools in their own CSS, homepage and guides in `ab-dark.css`, older articles in `apply_site_shell.py` (`ab-site.css`). A new page style needs dark colors before it ships.
 - **`sitemap.xml`** is the list search engines read (linked from `robots.txt`). Add new pages there; `/sitemap/` and `_redirects` are built from it and from the page folders.
 - **Renamed a page?** Add the old → new URL to `MOVED` in `build_redirects.py` and rebuild `_redirects`.
-- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `apply_meta.py`, `build_redirects.py`. The site check below runs them all.
+- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_articles.py`, `build_sitemap.py`, `apply_site_shell.py`, `apply_meta.py`, `build_redirects.py`. The site check below runs them all.
 
 ## Deploys and previews
 

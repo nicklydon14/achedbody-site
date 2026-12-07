@@ -1,0 +1,67 @@
+{
+  "_note": "Articles built from the article template by build_articles.py (spec: ARTICLE_TEMPLATE_HANDOFF.md). Each article's words come from article-source/<slug>.html, unchanged except the mechanical fixes listed under 'fixes'. 'flags' are questions for Nick, not changes. Body guide, area label and card data come from body-guides.json.",
+  "author": {
+    "name": "Nick",
+    "photo": "/assets/brand/nick-avatar.jpg",
+    "bio": "Nick has always loved body movement and understanding how to get the most out of his body for performance and everyday life. It led him to studying exercise physiology at the University of Florida and to making this website and accompanying youtube channel to help others with what he has learned!"
+  },
+  "guideCard": {
+    "calves": "Every calf video and article in one place"
+  },
+  "keepGoingLink": {
+    "calves": "All calf guides"
+  },
+  "articles": [
+    {
+      "slug": "how-to-release-trigger-points-in-the-calf",
+      "guide": "calves",
+      "type": "Trigger points",
+      "datePublished": "2025-03-08",
+      "seoTitle": "How to Release Trigger Points in the Calf · achedbody",
+      "description": "Learn how to find and release trigger points in your calf muscles. Reduce tightness, relieve pain, and restore healthy movement with proven techniques.",
+      "hero": {
+        "src": "/images/HOW-TO-RELEASE-TRIGGER-POINTS-IN-THE-CALF.jpg",
+        "width": 2400,
+        "height": 1000,
+        "alt": "Back of both lower legs with the calf muscles highlighted, and the title How to release trigger points in the calf: top methods for relief"
+      },
+      "ogImage": "/assets/articles/og/how-to-release-trigger-points-in-the-calf.jpg",
+      "related": [
+        "/how-to-trigger-point-your-upper-calf-muscles-gastrocnemius-specific/",
+        "/how-to-trigger-point-your-lower-calf-muscles-soleus-specific/",
+        "/how-to-foam-roll-your-calf-muscles/"
+      ],
+      "images": {
+        "/images/lateral_gastrocnemius_2.jpg": {
+          "width": 750, "height": 1333,
+          "alt": "Back of the lower leg with the lateral gastrocnemius trigger point region highlighted and marked with an X"
+        },
+        "/images/calf-trigger-point-lacrosse-ball-soleus.jpg": {
+          "width": 1080, "height": 1350,
+          "alt": "Lower calf resting on a lacrosse ball on the gym floor to release a soleus trigger point"
+        },
+        "/images/calf-trigger-point-pvc-roller-gastroc.jpg": {
+          "width": 1080, "height": 1350,
+          "alt": "Calf resting on a PVC pipe used as a foam roller on the gym floor"
+        }
+      },
+      "fixes": [
+        {
+          "find": "where trigger points form. Read the deep dive on Gastroc Triggering here.</p>",
+          "replace": "where trigger points form. <a href=\"/how-to-trigger-point-your-upper-calf-muscles-gastrocnemius-specific/\">Read the deep dive on Gastroc Triggering here.</a></p>",
+          "note": "Link text with no link: \"Read the deep dive on Gastroc Triggering here.\" now links to the upper calf (gastrocnemius) article."
+        },
+        {
+          "find": "lateral gastroc trigger point region <br/>credit: Morningside Acupuncture<br/>NYC",
+          "replace": "lateral gastroc trigger point region <br/>credit: Morningside Acupuncture NYC",
+          "note": "Image caption: \"Morningside Acupuncture NYC\" stays on one line (the line break was only there to fit WordPress's narrow column). Words unchanged."
+        }
+      ],
+      "flags": [
+        "Order of the foam rolling media: the original shows the PVC roller photo first and the foam rolling Short second (side by side in WordPress). I kept that order (photo, then Short, stacked). The handoff's table lists the Short first; say if you want them swapped.",
+        "The H1 keeps your Title Case title (\"How to Release Trigger Points in the Calf\"); the design canvas showed it in sentence case. Same for the \"In this article\" list, which uses your H2s as written.",
+        "\"Now You Try!\" says \"it's important to integrate these three fixes for tight calves!\" with no link. The 3-step calf relief article (/how-to-release-tight-calves-3-steps-to-calf-relief/) looks like the target. Want it linked?"
+      ]
+    }
+  ]
+}

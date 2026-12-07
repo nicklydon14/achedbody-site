@@ -35,7 +35,7 @@ LC_PORT = 5001  # not 5000: macOS AirPlay Receiver holds it; passed to LibreCraw
 CACHE = os.path.join(BUILD, ".cache")
 BASELINE = os.path.join(HERE, "seo-baseline.json")
 REPORT = os.path.join(HERE, "reports", "site-check.md")
-RELEASE_ORDER = ["build_home.py", "build_guides.py", "build_tools.py", "build_sitemap.py", "apply_site_shell.py",
+RELEASE_ORDER = ["build_home.py", "build_guides.py", "build_tools.py", "build_articles.py", "build_sitemap.py", "apply_site_shell.py",
                  "apply_meta.py", "build_redirects.py"]
 TITLE_MAX, DESC_MIN, DESC_MAX = 60, 70, 160
 NOINDEX_OK = set()  # pages allowed to carry noindex

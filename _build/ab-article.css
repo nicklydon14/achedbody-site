@@ -1,0 +1,78 @@
+/* Article template (build_articles.py). Loaded after ab-home.css (tokens, header, footer, buttons), ab-guide.css
+   (tags, article cards, bottom CTA) and ab-media.css (figures, Shorts, lightbox shared with the pillar guides). */
+body.ab-apage{background:var(--s-bg);color:var(--s-text)}
+.ab-awrap{max-width:1048px;margin:0 auto;padding:0 24px}
+
+/* Article header: breadcrumb, tags, H1, byline. Nothing else between the H1 and the byline. */
+.ab-ahead{padding-top:32px;display:flex;flex-direction:column;gap:16px}
+.ab-apage .ab-crumbs{color:var(--s-muted)}
+.ab-apage .ab-crumbs a{color:var(--s-muted)!important}
+.ab-apage .ab-crumbs [aria-current]{color:var(--s-text)}
+.ab-ahead h1{font-size:clamp(38px,6vw,54px);line-height:1.02;letter-spacing:.5px;max-width:860px;color:var(--s-head)}
+.ab-abyline{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--s-muted)}
+.ab-abyline-who{display:flex;align-items:center;gap:10px}
+.ab-abyline-who img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.ab-abyline-who span{color:var(--s-head);font-weight:500}
+
+/* Featured media: long-form video (16:9) or the original hero image */
+.ab-afeat{margin:28px 0 0}
+.ab-afeat img{width:100%;height:auto;display:block;border-radius:var(--ab-radius-card)}
+.ab-afeat.ab-vids>.ab-vid{flex:1 1 100%}
+
+/* Body + rail. On phones the rail sits above the body (wrap-reverse), body stays first in the HTML. */
+.ab-acols{padding-top:36px;padding-bottom:64px;display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:flex-end}
+/* (with wrap-reverse the cross axis flips, so flex-end puts the rail at the top) */
+.ab-abody{flex:999 1 560px;min-width:0;max-width:720px}
+.ab-abody p,.ab-abody li{font-size:18px;line-height:1.7}
+.ab-abody a{color:var(--s-head);text-decoration:underline;text-decoration-color:var(--ab-ember);text-underline-offset:3px}
+.ab-abody a:hover{text-decoration-thickness:2px}
+.ab-abody .ab-fig-link,.ab-abody .ab-vid a{text-decoration:none}
+.ab-abody h2,.ab-abody h3,.ab-abody h4{font-family:var(--ab-font-head);color:var(--s-head);margin:0;scroll-margin-top:24px}
+.ab-abody h2{font-size:34px;line-height:1.1;font-weight:700;margin-top:20px}
+.ab-abody h2:first-child{margin-top:0}
+.ab-abody h3{font-size:26px;line-height:1.15;font-weight:700;margin-top:10px}
+.ab-abody h4{font-size:21px;line-height:1.2;font-weight:500;margin-top:4px}
+.ab-abody ol,.ab-abody ul{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px}
+.ab-abody ul li::marker{color:var(--ab-sage)}
+.ab-abody ol li::marker{color:var(--s-head);font-weight:500}
+.ab-abody strong{font-weight:600}
+.ab-abody>.ab-side,.ab-abody>.ab-vids,.ab-abody>.ab-row-wrap{margin-top:4px;margin-bottom:4px}
+.ab-abody table{width:100%;border-collapse:collapse;font-size:16px}
+.ab-abody th,.ab-abody td{border:1px solid var(--s-line);padding:10px 14px;text-align:left}
+.ab-abody hr{border:0;border-top:1px solid var(--s-line);margin:8px 0}
+
+.ab-arail{flex:1 1 260px;max-width:320px;min-width:0;display:flex;flex-direction:column;gap:18px}
+@media (max-width:899px){.ab-arail{max-width:none}}
+.ab-atoc{border:1px solid var(--s-line);border-radius:var(--ab-radius-card);padding:18px 20px}
+.ab-atoc-title{font:700 20px/1.2 var(--ab-font-head);color:var(--s-head);margin:0 0 8px}
+.ab-atoc ol{margin:0;padding-left:18px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.ab-atoc a{color:var(--s-head)}
+.ab-aguide{background:var(--ab-pine);color:var(--ab-chalk)!important;border-radius:var(--ab-radius-card);padding:20px;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.ab-aguide-k,.ab-aguide-s{font-size:14px;color:var(--ab-sage)}
+.ab-aguide-k{font-size:13px}
+.ab-aguide-t{font:700 24px/1.1 var(--ab-font-head);color:var(--ab-chalk)}
+
+/* Keep going */
+.ab-akeep{background:rgba(168,191,163,.18);padding:56px 0}
+.ab-akeep .ab-awrap{display:flex;flex-direction:column;gap:20px}
+.ab-akeep-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.ab-akeep h2{font-size:34px;line-height:1.1}
+.ab-akeep-head a{font-weight:500;font-size:15px}
+.ab-akeep .ab-arts{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.ab-akeep .ab-art h3{font-size:22px}
+
+/* Author */
+.ab-aauthor-wrap{padding-top:48px;padding-bottom:48px}
+.ab-aauthor{border:1px solid var(--s-line);border-radius:var(--ab-radius-card);padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.ab-aauthor img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.ab-aauthor>div{flex:1 1 360px;display:flex;flex-direction:column;gap:4px}
+.ab-aauthor-name{font:700 24px/1.2 var(--ab-font-head);color:var(--s-head)}
+.ab-aauthor p{font-size:16px}
+.ab-aauthor a{font-size:15px;font-weight:500;align-self:flex-start}
+
+/* Dark mode */
+html[data-theme=dark] body.ab-apage{background:var(--s-bg)}
+html[data-theme=dark] .ab-apage .ab-header{background:#14271F}
+html[data-theme=dark] .ab-aguide{background:#1F3A33;border:1px solid var(--s-line)}
+html[data-theme=dark] .ab-akeep{background:#1F3A33}
+html[data-theme=dark] .ab-abody ol li::marker{color:var(--ab-sage)}

@@ -1,10 +1,7 @@
-/* /ultimate-stretch/ pillar guide. Loaded after ab-home.css (tokens, header, footer, buttons).
+/* /ultimate-stretch/ pillar guide. Loaded after ab-home.css (tokens, header, footer, buttons) and ab-media.css
+   (page colour tokens, figures, image rows, Shorts, lightbox: shared with the article template).
    Components are page-agnostic (.ab-sarea, .ab-scard, .ab-row, .ab-vid, .ab-steps-lv...) so the
    trigger point pillar can reuse them. */
-.ab-pg{--s-bg:var(--ab-chalk);--s-card:#EAE5D9;--s-panel:#FBFAF6;--s-text:var(--ab-asphalt);--s-head:var(--ab-pine);
-  --s-muted:var(--ab-asphalt-muted);--s-line:rgba(31,58,51,.16);--s-chip:#FBFAF6;--s-fix:rgba(168,191,163,.28);--s-warn:#FBEFE8;--s-warn-text:var(--ab-ember-deep)}
-html[data-theme=dark] .ab-pg{--s-bg:#14271F;--s-card:#1F3A33;--s-panel:#28483F;--s-text:#E6E3DB;--s-head:var(--ab-chalk);
-  --s-muted:var(--ab-sage);--s-line:rgba(168,191,163,.25);--s-chip:#1F3A33;--s-fix:rgba(168,191,163,.16);--s-warn:#3A2A22;--s-warn-text:#F5C9B3}
 html[data-theme=dark]{background:#14271F;color-scheme:dark}
 html[data-theme=dark] .ab-header{background:#14271F}
 body.ab-pg{background:var(--s-bg);color:var(--s-text)}
@@ -109,48 +106,10 @@ h2:hover .ab-anchor,h3:hover .ab-anchor,.ab-anchor:focus{opacity:1}
 .ab-svar{display:flex;flex-direction:column;gap:14px;margin-top:8px}
 .ab-svar h4{font:700 24px/1.15 var(--ab-font-head);margin:0}
 
-/* Figures */
-.ab-fig{margin:0;display:flex;flex-direction:column;gap:8px;position:relative}
-.ab-fig button{all:unset;cursor:zoom-in;display:block;position:relative;border-radius:var(--ab-radius-card);overflow:hidden}
-.ab-fig button:focus-visible{outline:3px solid var(--ab-ember);outline-offset:2px}
-.ab-fig img{width:100%;height:auto;display:block;border-radius:var(--ab-radius-card);background:var(--s-card)}
-.ab-fig figcaption{font-size:14px;line-height:1.5;color:var(--s-muted);text-align:center}
-.ab-side{width:min(360px,100%);margin:4px auto 4px}
-.ab-side figcaption{text-align:center}
-@media (max-width:600px){.ab-side{width:min(420px,100%)}}
+/* Pillar-only figure badges (shared figure styles are in ab-media.css) */
 .ab-n{position:absolute;top:10px;left:10px;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--ab-pine);color:var(--ab-chalk);font:500 13px/28px var(--ab-font-body);text-align:center}
 .ab-dont button{outline:3px solid var(--ab-ember);outline-offset:-3px}
 .ab-dont-badge{position:absolute;top:10px;left:10px;z-index:1;display:flex;align-items:center;gap:5px;background:var(--ab-ember);color:var(--ab-ember-deep);font:500 13px/1 var(--ab-font-body);padding:6px 10px 6px 8px;border-radius:var(--ab-radius-pill)}
-/* Rows: equal heights, nothing cropped (each item grows by its aspect ratio) */
-.ab-row-wrap{clear:both;display:flex;flex-direction:column;gap:8px}
-.ab-row{display:flex;gap:12px;align-items:flex-start;justify-content:center}
-.ab-row>.ab-fig{flex:var(--ar) 1 0;min-width:0}
-.ab-row.is-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-.ab-row.is-grid img{aspect-ratio:1/1;object-fit:cover}
-.ab-row-count{display:none;font-size:12px;color:var(--s-muted);justify-content:space-between;align-items:center}
-.ab-dots{display:flex;gap:6px}
-.ab-dots span{width:6px;height:6px;border-radius:3px;background:var(--s-line)}
-.ab-dots span.on{width:18px;background:var(--s-head)}
-@media (max-width:600px){
-  .ab-row:not(.is-grid){overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px;padding-right:24px;scrollbar-width:none}
-  .ab-row:not(.is-grid)::-webkit-scrollbar{display:none}
-  .ab-row:not(.is-grid)>.ab-fig{flex:0 0 78%;scroll-snap-align:start}
-  .ab-row.is-many{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-right:0;padding-right:0}
-  .ab-row.is-many>.ab-fig{flex:none}
-  .ab-row-wrap.has-swipe .ab-row-count{display:flex}
-}
-
-/* Videos: click-to-load. All of these are Shorts, so the frame is vertical */
-.ab-vids{clear:both;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.ab-vids>.ab-vid{flex:0 1 240px}
-.ab-vid{margin:0;display:flex;flex-direction:column;gap:8px}
-.ab-vid-btn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:var(--ab-radius-card);overflow:hidden;background:#14271F}
-.ab-vid-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
-.ab-vid-btn:focus-visible{outline:3px solid var(--ab-ember);outline-offset:2px}
-.ab-vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:var(--ab-ember);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.ab-vid-btn:hover .ab-vid-play{background:var(--ab-ember-hover)}
-.ab-vid iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:var(--ab-radius-card);display:block;background:#14271F}
-.ab-vid figcaption{font-size:14px;font-weight:500;line-height:1.4;color:var(--s-text)}
-@media (max-width:600px){.ab-vids>.ab-vid{flex:0 1 calc(50% - 8px)}.ab-vids>.ab-vid:only-child{flex-basis:min(260px,100%)}}
 
 /* Lists */
 .ab-s-article ol.ab-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:ab}
@@ -211,7 +170,7 @@ html[data-theme=dark] .ab-closing{background:#1F3A33;border:1px solid var(--s-li
   .ab-jumpbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 .ab-sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:80vh;border-radius:16px 16px 0 0;background:var(--s-bg);color:var(--s-text)}
-.ab-sheet::backdrop,.ab-lightbox::backdrop{background:rgba(20,39,31,.6)}
+.ab-sheet::backdrop{background:rgba(20,39,31,.6)}
 .ab-sheet-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--s-line);position:sticky;top:0;background:var(--s-bg)}
 .ab-sheet-head p{margin:0;font:700 22px var(--ab-font-head);color:var(--s-head)}
 .ab-x{background:transparent;border:0;color:var(--s-head);width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
@@ -219,12 +178,6 @@ html[data-theme=dark] .ab-closing{background:#1F3A33;border:1px solid var(--s-li
 .ab-sheet a{display:flex;justify-content:space-between;min-height:44px;align-items:center;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--s-head)!important}
 .ab-sheet a.is-current{background:var(--s-card);font-weight:500}
 .ab-sheet small{color:var(--s-muted)}
-.ab-lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:96vh;overflow:visible}
-.ab-lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
-.ab-lightbox img{max-width:min(96vw,1100px);max-height:84vh;width:auto;height:auto;border-radius:var(--ab-radius-card);background:var(--ab-chalk)}
-.ab-lightbox figcaption{color:var(--ab-chalk);font-size:15px;text-align:center;max-width:640px}
-.ab-lb-nav{display:flex;gap:10px;justify-content:center}
-.ab-lb-nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid rgba(244,241,234,.5);background:rgba(20,39,31,.7);color:var(--ab-chalk);font-size:20px;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* Technique diagrams on the trigger point "How to" cards (_build/tech_anims.py) */
 .ab-tech{margin:0;background:var(--s-panel);border-radius:var(--ab-radius-card);padding:10px 12px;--t-belly:#F2C3AC;--t-fiber:rgba(184,74,26,.45);--t-ball:var(--ab-pine);--t-seam:rgba(255,255,255,.55);--t-knot:var(--ab-ember);--t-guide:var(--s-muted)}
