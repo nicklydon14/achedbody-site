@@ -19,13 +19,18 @@
       "datePublished": "2025-03-08",
       "seoTitle": "How to Release Trigger Points in the Calf · achedbody",
       "description": "Learn how to find and release trigger points in your calf muscles. Reduce tightness, relieve pain, and restore healthy movement with proven techniques.",
-      "hero": {
-        "src": "/images/HOW-TO-RELEASE-TRIGGER-POINTS-IN-THE-CALF.jpg",
-        "width": 2400,
-        "height": 1000,
-        "alt": "Back of both lower legs with the calf muscles highlighted, and the title How to release trigger points in the calf: top methods for relief"
-      },
-      "ogImage": "/assets/articles/og/how-to-release-trigger-points-in-the-calf.jpg",
+      "oldHero": "/images/HOW-TO-RELEASE-TRIGGER-POINTS-IN-THE-CALF.jpg",
+      "heroAlt": "Back of the lower legs with the two common calf trigger points marked: upper calf (gastrocnemius) and lower calf (soleus)",
+      "heroDots": [
+        {
+          "x": 292,
+          "y": 322
+        },
+        {
+          "x": 248,
+          "y": 352
+        }
+      ],
       "related": [
         "/how-to-trigger-point-your-upper-calf-muscles-gastrocnemius-specific/",
         "/how-to-trigger-point-your-lower-calf-muscles-soleus-specific/",
@@ -33,15 +38,18 @@
       ],
       "images": {
         "/images/lateral_gastrocnemius_2.jpg": {
-          "width": 750, "height": 1333,
+          "width": 750,
+          "height": 1333,
           "alt": "Back of the lower leg with the lateral gastrocnemius trigger point region highlighted and marked with an X"
         },
         "/images/calf-trigger-point-lacrosse-ball-soleus.jpg": {
-          "width": 1080, "height": 1350,
+          "width": 1080,
+          "height": 1350,
           "alt": "Lower calf resting on a lacrosse ball on the gym floor to release a soleus trigger point"
         },
         "/images/calf-trigger-point-pvc-roller-gastroc.jpg": {
-          "width": 1080, "height": 1350,
+          "width": 1080,
+          "height": 1350,
           "alt": "Calf resting on a PVC pipe used as a foam roller on the gym floor"
         }
       },
@@ -63,5 +71,6 @@
         "\"Now You Try!\" says \"it's important to integrate these three fixes for tight calves!\" with no link. The 3-step calf relief article (/how-to-release-tight-calves-3-steps-to-calf-relief/) looks like the target. Want it linked?"
       ]
     }
-  ]
+  ],
+  "_heroes": "Heroes are line-art body figures for now (Nick, 2026-12-06): the old title-card images repeated the H1. oldHero is the image removed from the top of the body (the file stays). Nick wants better, more creative hero images later (e.g. made with Higgsfield); swap them in per article when they exist."
 }

@@ -16,7 +16,8 @@ Output:
 
 The template only changes how an article looks. Text stays word for word; the only edits are the mechanical fixes
 in articles.json ("fixes") plus the automatic ones this script logs: the title H1 and date line move into the
-template header, the second H1 becomes an H2, the hero image moves to the featured slot, empty paragraphs and
+template header, the second H1 becomes an H2, the old title-card hero image is replaced by the line-art hero
+(Nick, 2026-12-06: it repeated the title; better images may come later), empty paragraphs and
 trailing line breaks inside list items are dropped, achedbody.com links become root-relative.
 """
 import datetime, hashlib, html as H, json, math, os, re, sys, urllib.request
@@ -25,7 +26,7 @@ from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ab_site import (B, CHANNEL, HERE, ROOT, ORG, body_sprite, check, css, esc, footer, head_common, header, jsonld,
                      load, write)
-from build_guides import art_card
+from build_guides import art_card, clamp, dot
 
 CFG = load("articles.json")
 GUIDES = {g["id"]: g for g in load("body-guides.json")["guides"]}
@@ -266,8 +267,8 @@ def convert(art, src, vmeta, log):
             continue  # the date line: shown in the byline
         if tag == "figure" and hero is None and not out and not run and "<img" in o and not YT.search(o):
             hero = image_item(o, art)
-            if hero["src"] != art["hero"]["src"]:
-                sys.exit(f'{art["slug"]}: first image is {hero["src"]}, articles.json hero is {art["hero"]["src"]}')
+            if hero["src"] != art["oldHero"]:
+                sys.exit(f'{art["slug"]}: first image is {hero["src"]}, articles.json oldHero is {art["oldHero"]}')
             continue
         if tag == "figure" or (tag == "div" and "<figure" in o):
             run.extend(media_items(o, art))
@@ -344,6 +345,26 @@ def related_cards(art, g):
     return [by_url[u] for u in urls if u in by_url and u != me][:3]
 
 
+def card_for(art, g):
+    """This article's card in its body guide (spot and label for the line-art hero and share image)."""
+    me = "/" + art["slug"] + "/"
+    for k in ("trigger", "stretch", "understand"):
+        for a in g["groups"].get(k, []):
+            if a["url"] == me:
+                return a
+    sys.exit(f'{art["slug"]}: not listed in body-guides.json under {g["id"]}')
+
+
+def hero_figure(art, g, card, alt):
+    """Line-art hero: the body guide figure, cropped to this article's spot(s), on a Pine band.
+    Same drawing rules as the guide heroes (BODY_GUIDES_HANDOFF.md 5.1). heroDots in articles.json overrides the spot."""
+    dots = art.get("heroDots") or [card["spot"]]
+    x0 = 10 if g["view"] == "front" else 190
+    y0 = clamp(round(sum(d["y"] for d in dots) / len(dots)) - 105, 0, 220)
+    return (f'<figure class="ab-afeat ab-ahero"><svg viewBox="{x0} {y0} 160 210" role="img" aria-label="{esc(alt)}">'
+            '<use href="#ab-body"/>' + "".join(dot(d["x"], d["y"], i == 0) for i, d in enumerate(dots)) + '</svg></figure>')
+
+
 def build(art, vmeta_all, refresh):
     slug = art["slug"]
     page = B + slug + "/"
@@ -357,8 +378,9 @@ def build(art, vmeta_all, refresh):
     for it in media:
         if it["kind"] == "image" and it["alt"] != it["alt0"]:
             log.append(f'Alt text for {it["src"]}: "{it["alt0"]}" → "{it["alt"]}"')
-    if hero and art["hero"]["alt"] != hero["alt0"]:
-        log.append(f'Alt text for the hero image: "{hero["alt0"]}" → "{art["hero"]["alt"]}"')
+    if hero:
+        log.append(f'Hero image: the old title card ({hero["src"]}) is replaced by the line-art body figure, '
+                   "because it repeated the title (Nick, 2026-12-06). The file stays on the site.")
     vids = list(dict.fromkeys(it["id"] for it in media if it["kind"] == "video"))
     feat_vid = art.get("featuredVideo")
     if feat_vid and feat_vid not in vids:
@@ -374,12 +396,12 @@ def build(art, vmeta_all, refresh):
     vc = video_count(vids, vmeta)
     if vc:
         meta_bits.append(f"<span>{vc}</span>")
-    hd = art["hero"]
+    card = card_for(art, g)
+    hero_alt = art.get("heroAlt") or g["heroAlt"]
     if feat_vid:
         featured = '<div class="ab-afeat ab-vids">' + video_html({"id": feat_vid, "cap": ""}, vmeta, wide=True) + '</div>'
     else:
-        featured = (f'<figure class="ab-afeat"><img src="{esc(hd["src"])}" width="{hd["width"]}" height="{hd["height"]}" '
-                    f'sizes="(max-width: 1048px) 100vw, 1000px" alt="{esc(hd["alt"])}" fetchpriority="high" decoding="async"></figure>')
+        featured = hero_figure(art, g, card, hero_alt)
 
     toc = "".join(f'<li><a href="#{hid}">{h}</a></li>' for hid, h in h2s)
     noun_line = CFG["guideCard"].get(g["id"], "")
@@ -406,12 +428,12 @@ def build(art, vmeta_all, refresh):
                 f'<a class="ab-btn" href="{esc(B + cta["url"].strip("/") + "/")}">{esc(cta["button"])}</a></div></section>')
 
     # Structured data
-    og = B + art["ogImage"].lstrip("/")
+    og = B + "assets/articles/" + art["slug"] + ".png"   # the line-art card image (render_images.py), 1200x675
     graph = [ORG,
              {"@type": "Article", "@id": page + "#article", "headline": text(title), "description": art["description"],
               "author": {"@type": "Person", "name": author["name"], "url": B + "about/"}, "publisher": {"@id": B + "#org"},
               "datePublished": art["datePublished"], "dateModified": art.get("dateModified", art["datePublished"]),
-              "image": [og, B + hd["src"].lstrip("/")], "mainEntityOfPage": page, "inLanguage": "en",
+              "image": og, "mainEntityOfPage": page, "inLanguage": "en",
               "articleSection": area, "wordCount": words},
              {"@type": "BreadcrumbList", "@id": page + "#breadcrumb", "itemListElement": [
                  {"@type": "ListItem", "position": i, "name": n, "item": u}
@@ -446,8 +468,8 @@ def build(art, vmeta_all, refresh):
 <meta property="og:url" content="{page}">
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(hd["alt"])}">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="{esc(text(title))}">
 <meta property="article:published_time" content="{art["datePublished"]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{og}">

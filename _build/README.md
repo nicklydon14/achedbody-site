@@ -91,10 +91,11 @@ python3 _build/build_articles.py --refresh-videos  # re-fetch video titles, uplo
 | `article-videos.json` | One record per YouTube ID (title, upload date, Short or long-form), shared by every article so the same video always gets the same title |
 | `ab-article.css` | Template styles. Built with `ab-home.css`, `ab-guide.css`, `ab-media.css`, `ab-theme.css`, `ab-dark.css` into `assets/css/ab-article.css` (one cached file for all articles) |
 | `ab-media.css` + `../assets/js/ab-media.js` | Figures, image rows, Shorts, long-form videos and the lightbox. **Shared with the two pillar guides** (`build_stretch.py` inlines the CSS), so media looks the same everywhere. Edit once here |
-| `body-guides.json` | Breadcrumb area, rail card, "Keep going" cards and the bottom CTA come from the article's body guide |
+| `body-guides.json` | The line-art hero (figure view and the article's spot) and share image (its card in `assets/articles/`), breadcrumb area, rail card, "Keep going" cards and the bottom CTA come from the article's body guide |
 | `qa/reports/articles.md` | Written on every build: the fix list and flag list per article, for Nick's review |
 
-- **Move an article onto the template:** copy its `.article-wrap` contents into `article-source/<slug>.html` (add the provenance comment), add its entry to `articles.json` (hero, alt text, fixes, flags), make its 1200×630 share image in `../assets/articles/og/`, rebuild, then diff the text before vs after.
+- **Move an article onto the template:** copy its `.article-wrap` contents into `article-source/<slug>.html` (add the provenance comment), add its entry to `articles.json` (`oldHero`, hero alt text and dots, image alt text, fixes, flags), rebuild, then diff the text before vs after.
+- **Heroes:** a line-art body figure on a Pine band for now (Nick, 2026-12-06: the old title-card images repeated the H1; they're removed from the page, the files stay). Nick wants better hero images later, possibly made with Higgsfield; add them per article when they exist. A long-form video still takes the featured slot.
 - Media keeps its place in the reading order: one image → `.ab-side`, images together → `.ab-row`, Shorts together → one `.ab-vids`, a long-form video → full-width 16:9. Linked images keep their link instead of the lightbox.
 - `apply_site_shell.py`, `apply_meta.py` and `apply_article_images.py` leave templated articles alone (their header, footer, description and share image come from the template).
 

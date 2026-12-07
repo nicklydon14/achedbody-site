@@ -18,6 +18,10 @@ body.ab-apage{background:var(--s-bg);color:var(--s-text)}
 .ab-afeat{margin:28px 0 0}
 .ab-afeat img{width:100%;height:auto;display:block;border-radius:var(--ab-radius-card)}
 .ab-afeat.ab-vids>.ab-vid{flex:1 1 100%}
+/* Line-art hero (for now; better images may replace it per article): the guide figure on a Pine band */
+.ab-ahero{background:var(--ab-pine);border-radius:var(--ab-radius-card);height:clamp(220px,30vw,320px);display:flex;align-items:center;justify-content:center;padding:16px 0;overflow:hidden}
+.ab-ahero svg{height:100%;width:auto;max-width:100%;--b-fill:rgba(168,191,163,.14);--b-stroke:#A8BFA3;--b-sw:1.6;--b-lw:1;--b-lo:.6}
+html[data-theme=dark] .ab-ahero{background:#1F3A33;border:1px solid var(--s-line)}
 
 /* Body + rail. On phones the rail sits above the body (wrap-reverse), body stays first in the HTML. */
 .ab-acols{padding-top:36px;padding-bottom:64px;display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:flex-end}
