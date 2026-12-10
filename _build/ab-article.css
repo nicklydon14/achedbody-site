@@ -26,7 +26,8 @@ html[data-theme=dark] .ab-ahero{background:#1F3A33;border:1px solid var(--s-line
 /* Body + rail. On phones the rail sits above the body (wrap-reverse), body stays first in the HTML. */
 .ab-acols{padding-top:36px;padding-bottom:64px;display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:flex-end}
 /* (with wrap-reverse the cross axis flips, so flex-end puts the rail at the top) */
-.ab-abody{flex:999 1 560px;min-width:0;max-width:720px}
+.ab-abody{flex:999 1 560px;min-width:0;max-width:720px;display:flex;flex-direction:column;gap:16px}
+.ab-abody>p{margin:0}
 .ab-abody p,.ab-abody li{font-size:18px;line-height:1.7}
 .ab-abody a{color:var(--s-head);text-decoration:underline;text-decoration-color:var(--ab-ember);text-underline-offset:3px}
 .ab-abody a:hover{text-decoration-thickness:2px}
@@ -80,3 +81,8 @@ html[data-theme=dark] .ab-apage .ab-header{background:#14271F}
 html[data-theme=dark] .ab-aguide{background:#1F3A33;border:1px solid var(--s-line)}
 html[data-theme=dark] .ab-akeep{background:#1F3A33}
 html[data-theme=dark] .ab-abody ol li::marker{color:var(--ab-sage)}
+/* A WordPress gallery's own caption (under the photo row), and a row of button links from the old pages */
+.ab-abody .ab-acap{font-size:14px;line-height:1.5;color:var(--s-muted);text-align:center;margin-top:-8px}
+.ab-abody .ab-abtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ab-abody .ab-abtns a.ab-abtn{display:inline-block;padding:12px 20px;border:1.5px solid var(--s-head);border-radius:var(--ab-radius);font-weight:500;font-size:16px;line-height:1.2;text-decoration:none;color:var(--s-head)}
+.ab-abody .ab-abtns a.ab-abtn:hover{background:var(--s-head);color:var(--s-bg)}

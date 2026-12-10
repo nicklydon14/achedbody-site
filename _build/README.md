@@ -77,7 +77,7 @@ python3 _build/build_tools.py --images   # also re-render the share images in as
 - **Analytics:** each tool sends `tool_use` (debounced, once a result is valid) and `tool_copy`; `/tools/` sends `tools_search` and `tools_filter`. See Analytics above.
 
 ## Article template (articles moving off the WordPress layout)
-Articles listed in `articles.json` are generated from one template (spec: `ARTICLE_TEMPLATE_HANDOFF.md`). The rest are still the older pages, edited in place.
+Every article is generated from one template (spec: `ARTICLE_TEMPLATE_HANDOFF.md`): all of them are listed in `articles.json` (calf pilot 2026-12-06, the rest 2026-12-09). Only the utility pages (`/about/`, `/blog/`, `/home/`, `/policy/`, `/products-and-services/`, `/ultimate-guides-to-fix-your-body/`) are still older pages, edited in place.
 
 ```bash
 python3 _build/build_articles.py                   # rebuild every templated article + assets/css/ab-article.css
@@ -94,7 +94,11 @@ python3 _build/build_articles.py --refresh-videos  # re-fetch video titles, uplo
 | `body-guides.json` | The line-art hero (figure view and the article's spot) and share image (its card in `assets/articles/`), breadcrumb area, rail card, "Keep going" cards and the bottom CTA come from the article's body guide |
 | `qa/reports/articles.md` | Written on every build: the fix list and flag list per article, for Nick's review |
 
-- **Move an article onto the template:** copy its `.article-wrap` contents into `article-source/<slug>.html` (add the provenance comment), add its entry to `articles.json` (`oldHero`, hero alt text and dots, image alt text, fixes, flags), rebuild, then diff the text before vs after.
+- **Move an article onto the template:** `python3 _build/import_articles.py <slug>` copies its `.article-wrap` into `article-source/<slug>.html` and drafts its `articles.json` entry (guide, type, date, title, description, old hero, image sizes). Then fill in what it can't: an SEO title of 60 characters or fewer, image alt text, fixes and flags. Rebuild, then diff the text before vs after.
+- **Old WordPress layouts** (groups, columns, galleries, `<center>`, button rows) are flattened into reading order; no text is dropped. A gallery's own caption goes under its photo row.
+- **`videoLinks`:** on the old site some YouTube *text links* were turned into video boxes mid-sentence, losing the link words. `videoLinks` gives the words back (recovered from Nick's Word docs): they become the link again and the video follows the paragraph (unless it's already shown elsewhere in the article). `""` = there were no words (the empty brackets go); `"?title"` = words not found, the video's YouTube title stands in and the article has a flag for Nick.
+- **`hub`:** an article with no body guide (`what-happens-in-the-body-when-you-stretch`) uses a hub from `hubs` in `articles.json` for its breadcrumb, rail card, "Keep going" and CTA. With no `heroDots`, its hero shows the whole body, front and back.
+- **"Keep going"** defaults to one card from each of the guide's groups in turn (trigger points, stretching, explainers); `related` overrides it.
 - **Heroes:** a line-art body figure on a Pine band for now (Nick, 2026-12-06: the old title-card images repeated the H1; they're removed from the page, the files stay). Nick wants better hero images later, possibly made with Higgsfield; add them per article when they exist. A long-form video still takes the featured slot.
 - Media keeps its place in the reading order: one image → `.ab-side`, images together → `.ab-row`, Shorts together → one `.ab-vids`, a long-form video → full-width 16:9. Linked images keep their link instead of the lightbox.
 - `apply_site_shell.py`, `apply_meta.py` and `apply_article_images.py` leave templated articles alone (their header, footer, description and share image come from the template).

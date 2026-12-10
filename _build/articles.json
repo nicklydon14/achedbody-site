@@ -6,10 +6,26 @@
     "bio": "Nick has always loved body movement and understanding how to get the most out of his body for performance and everyday life. It led him to studying exercise physiology at the University of Florida and to making this website and accompanying youtube channel to help others with what he has learned!"
   },
   "guideCard": {
-    "calves": "Every calf video and article in one place"
+    "calves": "Every calf video and article in one place",
+    "feet": "Every foot video and article in one place",
+    "shins": "Every shin video and article in one place",
+    "hamstrings": "Every hamstring video and article in one place",
+    "quads": "Every quad video and article in one place",
+    "adductors": "Every adductor video and article in one place",
+    "glutes": "Every glute video and article in one place",
+    "hips": "Every hip flexor video and article in one place",
+    "abs": "Every ab video and article in one place"
   },
   "keepGoingLink": {
-    "calves": "All calf guides"
+    "calves": "All calf guides",
+    "feet": "All foot guides",
+    "shins": "All shin guides",
+    "hamstrings": "All hamstring guides",
+    "quads": "All quad guides",
+    "adductors": "All adductor guides",
+    "glutes": "All glute guides",
+    "hips": "All hip flexor guides",
+    "abs": "All ab guides"
   },
   "articles": [
     {
@@ -70,7 +86,1608 @@
         "The H1 keeps your Title Case title (\"How to Release Trigger Points in the Calf\"); the design canvas showed it in sentence case. Same for the \"In this article\" list, which uses your H2s as written.",
         "\"Now You Try!\" says \"it's important to integrate these three fixes for tight calves!\" with no link. The 3-step calf relief article (/how-to-release-tight-calves-3-steps-to-calf-relief/) looks like the target. Want it linked?"
       ]
+    },
+    {
+      "slug": "how-to-trigger-point-your-upper-calf-muscles-gastrocnemius-specific",
+      "guide": "calves",
+      "type": "Trigger points",
+      "datePublished": "2025-03-11",
+      "seoTitle": "How to Trigger Point Your Upper Calf Muscles · achedbody",
+      "description": "Relieve upper calf pain with targeted trigger point techniques for the gastrocnemius muscle. Learn how to release knots and restore mobility.",
+      "oldHero": "/images/HOW-TO-TRIGGER-POINT-YOUR-UPPER-CALF-MUSCLES-Calf-6.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/calf-stretch-gastroc.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "Gastroc stretch"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-trigger-point-your-lower-calf-muscles-soleus-specific",
+      "guide": "calves",
+      "type": "Trigger points",
+      "datePublished": "2025-03-08",
+      "seoTitle": "How to Trigger Point Your Lower Calf (Soleus) · achedbody",
+      "description": "Learn how to target and release trigger points in the soleus muscle. Ease lower calf tightness and support pain-free movement.",
+      "oldHero": "/images/How-to-Trigger-Point-Your-Lower-Calf-Muscles-Calf-5.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/calf-trigger-soleus.png": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "low calf trigger point picture"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-release-tight-calves-3-steps-to-calf-relief",
+      "guide": "calves",
+      "type": "Routine",
+      "datePublished": "2025-03-08",
+      "seoTitle": "How to Release Tight Calves: 3 Steps · achedbody",
+      "description": "Struggling with tight calves? Follow these 3 expert-approved steps to release tension, improve flexibility, and get lasting relief from lower leg tightness.",
+      "oldHero": "/images/HOW-TO-RELEASE-TIGHT-CALVES.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/down-dog-1.png": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "Downward dog main"
+        },
+        "/images/calf-trigger-point-lacrosse-ball-gastroc.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "Calf resting on a lacrosse ball on the gym floor to release an upper calf (gastrocnemius) trigger point"
+        },
+        "/images/calf-trigger-point-pvc-roller-gastroc.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "Calf resting on a PVC pipe used as a foam roller on the gym floor"
+        },
+        "/images/calf-stretch-gastroc.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "Gastroc stretch"
+        },
+        "/images/calf-stretch-soleus.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "soleus stretch"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-foam-roll-your-calf-muscles",
+      "guide": "calves",
+      "type": "Foam rolling",
+      "datePublished": "2025-03-08",
+      "seoTitle": "How to Foam Roll Your Calf Muscles · achedbody",
+      "description": "Master foam rolling your calves with proper technique to reduce muscle tightness, and support pain-free movement and recovery.",
+      "oldHero": "/images/HOW-TO-FOAM-ROLL-YOUR-CALF-MUSCLES.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/calf-trigger-point-pvc-roller-gastroc.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "foam rolling trigger point"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "why-are-my-calves-so-tight",
+      "guide": "calves",
+      "type": "Explainer",
+      "datePublished": "2025-03-08",
+      "seoTitle": "Why Are My Calves So Tight? · achedbody",
+      "description": "Struggling with tight calves? Learn the real reasons behind calf tightness and discover expert tips for stretching, foam rolling, and long-term relief.",
+      "oldHero": "/images/Calf-1.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/calf-muscles-gastrocnemius-soleus.jpg": {
+          "width": 449,
+          "height": 293,
+          "alt": "calf muscle anatomy"
+        },
+        "/images/360_F_576556975_X6b4XW1eLblJzhkOjl9JlrS3Taf4c0nZ.jpg": {
+          "width": 367,
+          "height": 360,
+          "alt": "Anatomy illustration of the calf muscles from behind, down to the Achilles tendon and heel"
+        },
+        "/images/how-to-stretch-and-strengthen-the-calf-muscles-gastrocnemius-and-soleus-muscles-1-1-edited.webp": {
+          "width": 238,
+          "height": 318,
+          "alt": "Lower leg bones with the gastrocnemius and soleus highlighted"
+        },
+        "/images/alen-kajtezovic-SQApHEDd_u0-unsplash.jpg": {
+          "width": 3982,
+          "height": 4977,
+          "alt": "Runner sprinting with a resistance parachute behind him"
+        },
+        "/images/paul-weaver-nWidMEQsnAQ-unsplash.jpg": {
+          "width": 5029,
+          "height": 3353,
+          "alt": "Empty brown leather sofa in a living room"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "foot-trigger-points-and-how-to-fix-them",
+      "guide": "feet",
+      "type": "Trigger points",
+      "datePublished": "2025-02-15",
+      "seoTitle": "Foot Trigger Points And How To Fix Them · achedbody",
+      "description": "Find and fix foot trigger points with this expert guide. Learn how muscle knots cause foot pain—and how to release them for better movement and relief.",
+      "oldHero": "/images/FOOT-TRIGGER-POINTS-BANNER-IMAGE.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/foot-image-for-blog-post-edited.png": {
+          "width": 670,
+          "height": 779,
+          "alt": "Labeled diagram of the bones of the foot and ankle, from the tibia and fibula to the toes"
+        }
+      },
+      "fixes": [],
+      "flags": [
+        "\"For a list of my favorite body work tools and where to get them click here!\" has no link. There's no tools list page yet; leave it, or point it somewhere?"
+      ]
+    },
+    {
+      "slug": "foot-pressure-and-trigger-points-guide",
+      "guide": "feet",
+      "type": "Trigger points",
+      "datePublished": "2025-02-28",
+      "seoTitle": "Guide to Foot Pressure Points & Trigger Points · achedbody",
+      "description": "Understand how foot pressure and trigger points are connected. Learn to identify pain patterns and use targeted techniques to restore balance and comfort.",
+      "oldHero": "/images/FOOT-PRESSURE-POINTS-AND-TRIGGER-POINTS.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/anatomy-illustration-2-all-in-one.png": {
+          "width": 2728,
+          "height": 7029,
+          "alt": "superficial muscles of the plantar foot for trigger point therapy"
+        },
+        "/images/calf-stretch-gastroc.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "Gastroc stretch"
+        },
+        "/images/two-feet.png": {
+          "width": 7204,
+          "height": 6086,
+          "alt": "pressure point foot chart by achedbody.com"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "understanding-plantar-fasciitis-its-connection-to-trigger-points",
+      "guide": "feet",
+      "type": "Explainer",
+      "datePublished": "2025-02-15",
+      "seoTitle": "Plantar Fasciitis & Its Link to Trigger Points · achedbody",
+      "description": "The link between plantar fasciitis and trigger points. Learn how muscle knots contribute to heel pain—and what you can do to treat it effectively.",
+      "oldHero": "/images/UNDERSTANDING-PLANTAR-FASCIITIS-BANNER-IMAGE.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/plantarfasciitispic.jpg": {
+          "width": 1000,
+          "height": 667,
+          "alt": "plantar fasciitis pain area"
+        },
+        "/images/foot-trigger-point-lateral-2.png": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "foot trigger point image"
+        },
+        "/images/plantar-muscles.png": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "Plantar muscles to stretch"
+        },
+        "/images/foot-trigger-point-medial-view.png": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "foot trigger point image"
+        },
+        "/images/calf-stretch-gastroc.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "Gastroc stretch"
+        },
+        "/images/foot-curl-stretch.jpg": {
+          "width": 4032,
+          "height": 3024,
+          "alt": "dorsi kneels picture"
+        }
+      },
+      "fixes": [],
+      "flags": [
+        "After \"Here are the techniques in no particular order:\" the old page had a video followed by a lone \"!\". The words before the \"!\" were lost and aren't in your doc; I kept the video and dropped the stray \"!\"."
+      ]
+    },
+    {
+      "slug": "understanding-foot-pressure-points-vs-trigger-points",
+      "guide": "feet",
+      "type": "Explainer",
+      "datePublished": "2025-02-15",
+      "seoTitle": "Foot Pressure Points vs. Trigger Points · achedbody",
+      "description": "Confused about foot pressure points vs. trigger points? Learn the key differences, how each affects pain, and how to use both for better foot health.",
+      "oldHero": "/images/UNDERSTANDING-FOOT-PRESSURE-POINTS-VS.-TRIGGER-POINTS-BANNER-IMAGE.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/foot-2.png": {
+          "width": 2458,
+          "height": 6086,
+          "alt": "foot pressure point location image"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "vG674JEaH-s": "general foot massage",
+        "jRLPxytRIRs": "tailored tutorial for the ball of your foot"
+      }
+    },
+    {
+      "slug": "how-foot-pressure-points-affect-the-whole-body-tools-for-relief",
+      "guide": "feet",
+      "type": "Explainer",
+      "datePublished": "2025-02-16",
+      "seoTitle": "How Foot Pressure Points Affect the Whole Body · achedbody",
+      "description": "Explore how foot pressure points impact your entire body. Discover practical tools and techniques to relieve pain and improve well-being.",
+      "oldHero": "/images/HOW-FOOT-PRESSURE-POINTS-AFFECT-THE-WHOLE-BODY-BANNER-IMAGE.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/two-feet.png": {
+          "width": 7204,
+          "height": 6086,
+          "alt": "pressure point foot chart by achedbody.com"
+        },
+        "/images/balls.jpg": {
+          "width": 3024,
+          "height": 2126,
+          "alt": "pressure point ball options"
+        },
+        "/images/foot-massager.jpeg": {
+          "width": 800,
+          "height": 533,
+          "alt": "foot massager, electric"
+        },
+        "/images/65E096B7-2240-46AA-ABB83167E096028C_sc7.webp": {
+          "width": 700,
+          "height": 700,
+          "alt": "accupressure mat for feet"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "understanding-the-muscles-of-the-foot",
+      "guide": "feet",
+      "type": "Explainer",
+      "datePublished": "2025-01-01",
+      "seoTitle": "Understanding the Muscles of the Foot · achedbody",
+      "description": "Explore the key muscles of the foot, how they work together, and why strengthening and stretching them is crucial for balance, movement, and pain relief.",
+      "oldHero": "/images/UNDERSTANDING-THE-MUSCLES-OF-THE-FOOT-BANNER-IMAGE.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/foot-reflexology-chart-10-screenshot.jpg": {
+          "width": 800,
+          "height": 1205,
+          "alt": "Foot reflexology chart mapping areas of the soles to parts of the body"
+        },
+        "/images/bones-of-the-human-foot-diagram-vector.jpg": {
+          "width": 1344,
+          "height": 980,
+          "alt": "bones and muscle of the foot and ankle section"
+        }
+      },
+      "fixes": [
+        {
+          "find": "10.1186/s13047-018-0290-1?utm_source=chatgpt.com\"",
+          "replace": "10.1186/s13047-018-0290-1\"",
+          "note": "Stray ChatGPT tracking tag removed from the Journal of Foot and Ankle Research link (?utm_source=chatgpt.com). The link still goes to the same study."
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slug": "self-myofascial-release-and-trigger-point-techniques-for-a-tight-tibialis-anterior",
+      "guide": "shins",
+      "type": "Trigger points",
+      "datePublished": "2025-03-20",
+      "seoTitle": "Trigger Point Release for a Tight Tibialis · achedbody",
+      "description": "Learn self-myofascial release and trigger point techniques for your tibialis anterior. Improve ankle mobility, reduce shin pain, and move freely again.",
+      "oldHero": "/images/SELF-MYOFASCIAL-RELEASE-AND-TRIGGER-POINT-TECHNIQUES.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/Tibialis-anterior-1.png": {
+          "width": 510,
+          "height": 510,
+          "alt": "tibialis anterior image"
+        },
+        "/images/a-tibialis-trigger.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "pin the anterior tibialis"
+        }
+      },
+      "fixes": [],
+      "flags": [
+        "\"Learn more about the history of trigger point therapy here.\" has no link and there's no history page. Leave it, or link somewhere?",
+        "\"P.S. I show the good spots and bad spots in [link]!\": the link words were lost on the old site and aren't in your doc. For now the video's YouTube title stands in (\"The Key To Shin Splints\"). Tell me the words you want."
+      ],
+      "videoLinks": {
+        "tYzvso1iYWU": "use these techniques",
+        "-aelHsHf_YU": "?title"
+      }
+    },
+    {
+      "slug": "how-to-stretch-your-tibialis-anterior-a-step-by-step-guide-to-improve-mobility-and-prevent-pain",
+      "guide": "shins",
+      "type": "Stretching",
+      "datePublished": "2025-03-20",
+      "seoTitle": "How to Stretch Your Tibialis Anterior · achedbody",
+      "description": "Stretch your tibialis anterior the right way. Understand the causes and follow our step-by-step guide to reduce shin tightness.",
+      "oldHero": "/images/HOW-TO-STRETCH-YOUR-TIBIALIS-ANTERIOR.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/250px-Tibialis_anterior_muscle_-_animation.gif": {
+          "alt": "Lower leg bones with the tibialis anterior muscle highlighted in red along the front of the shin",
+          "width": 250,
+          "height": 250
+        },
+        "/images/Tibialis-anterior-1.png": {
+          "width": 510,
+          "height": 510,
+          "alt": "Front view of the leg muscles with the tibialis anterior highlighted on both shins"
+        },
+        "/images/toe-point-stretch.jpg": {
+          "width": 4032,
+          "height": 3024,
+          "alt": "Toe point stretch picture"
+        }
+      },
+      "fixes": [],
+      "flags": [
+        "The tibialis animation (250px-Tibialis_anterior_muscle_-_animation.gif) is a Wikipedia image. Check you're OK using it (credit/license)."
+      ],
+      "videoLinks": {
+        "tYzvso1iYWU": "This stretch"
+      }
+    },
+    {
+      "slug": "trigger-points-in-the-legs-an-essential-guide-to-lower-body-muscle-pain",
+      "guide": "shins",
+      "type": "Explainer",
+      "datePublished": "2025-05-06",
+      "seoTitle": "Trigger Points in the Legs: An Essential Guide · achedbody",
+      "description": "The ultimate resource for fixing your legs. Learn how to stretch, trigger point and foam roll each muscle group properly!",
+      "oldHero": "/images/LOWER-BODY-GUIDE-TO-LEG-TRIGGER-POINTS.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/262px-Trigger_points.jpeg": {
+          "width": 262,
+          "height": 369,
+          "alt": "Illustration of a trigger point in the upper back, with a close-up of the knotted muscle fibers"
+        },
+        "/images/Anatomy-of-quadriceps-femoris-muscle-group-which-includes-rectus-femoris-vastus.png": {
+          "width": 850,
+          "height": 998,
+          "alt": "quadriceps muscles"
+        },
+        "/images/hamstring-category-page.png": {
+          "width": 300,
+          "height": 300,
+          "alt": "hamstring muscles"
+        },
+        "/images/f608cf_0a202657a3ed4ade892ea9fa04b545c4mv2.jpg": {
+          "width": 907,
+          "height": 568,
+          "alt": "adductor muscle diagram"
+        },
+        "/images/how-to-stretch-and-strengthen-the-calf-muscles-gastrocnemius-and-soleus-muscles-1-1.webp": {
+          "width": 675,
+          "height": 542,
+          "alt": "calf muscle diagram"
+        },
+        "/images/paul-weaver-nWidMEQsnAQ-unsplash.jpg": {
+          "width": 5029,
+          "height": 3353,
+          "alt": "sedentary lifestyle"
+        },
+        "/images/quad-stretch-image-blue-shirt.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "quad stretch image chin down"
+        },
+        "/images/vastus-lateralis-quad-trigger-point.png": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "lower quad trigger point"
+        }
+      },
+      "fixes": [],
+      "flags": [
+        "This article is listed in two body guides (Shins and Quads). I put it under Shins (its breadcrumb, rail card and \"Keep going\"). Say if Quads, or another guide, fits better."
+      ]
+    },
+    {
+      "slug": "hamstring-trigger-points-release-techniques",
+      "guide": "hamstrings",
+      "type": "Trigger points",
+      "datePublished": "2025-04-02",
+      "seoTitle": "Hamstring Trigger Points & Release Techniques · achedbody",
+      "description": "Learn to trigger point your hamstrings yourself to get relief from the pain you feel in the back of your legs, knees, hips and low back!",
+      "oldHero": "/images/HAMSTRING-TRIGGER-POINTS-AND-RELEASE-TECHNIQUES.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/hamstring-triggerpoints.jpg": {
+          "width": 1000,
+          "height": 800,
+          "alt": "hamstring trigger point locations"
+        },
+        "/images/Untitled-design.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "Back of the thigh with the biceps femoris (hamstring) muscle labeled and a trigger point circled above the knee"
+        },
+        "/images/Biceps_femoris_image.jpg": {
+          "width": 410,
+          "height": 500,
+          "alt": "Diagram of the biceps femoris with long head and short head along the lateral backside of the leg"
+        }
+      },
+      "fixes": [],
+      "flags": [
+        "\"P.S. You can also [link]!\": the link words were lost on the old site and aren't in your doc. For now the video's YouTube title stands in (\"How To Foam Roll Your Hamstrings\"). Tell me the words you want (e.g. \"foam roll your hamstrings\")."
+      ],
+      "videoLinks": {
+        "7KQLRZTua98": "trigger pointing your hamstrings",
+        "5fCdZZIKxck": "?title"
+      }
+    },
+    {
+      "slug": "how-to-stretch-for-hamstring-relief",
+      "guide": "hamstrings",
+      "type": "Stretching",
+      "datePublished": "2025-04-03",
+      "seoTitle": "How To Stretch For Hamstring Relief · achedbody",
+      "description": "Tight hamstrings? This guide gives you all the hamstring stretches to improve flexibility and prevent injury.",
+      "oldHero": "/images/HOW-TO-STRETCH-YOUR-HAMSTRINGS.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/basic-hamstring-lean-forward-edited.png": {
+          "width": 1080,
+          "height": 608,
+          "alt": "kneeling hamstring stretch"
+        },
+        "/images/hamstring-leg-on-ledge-low.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "leg on ledge stretch 1"
+        },
+        "/images/hamstring-leg-on-ledge-foot-placement.jpg": {
+          "width": 300,
+          "height": 400,
+          "alt": "leg on ledge stretch foot placement"
+        },
+        "/images/hamstring-leg-on-ledge-round-back.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "leg on ledge stretch bad form"
+        },
+        "/images/hamstring-deep-lunge.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "deep lunge hamstring focus"
+        },
+        "/images/right-split-upright.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "split upright body"
+        },
+        "/images/right-split-open-bad.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "don't turn out for proper stretching"
+        },
+        "/images/left-split-normal.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "split for hamstring pin relief"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "best-foam-rolling-techniques-for-glutes-hips-and-hamstrings",
+      "guide": "hamstrings",
+      "type": "Foam rolling",
+      "datePublished": "2025-11-21",
+      "seoTitle": "Foam Rolling for Glutes, Hips, and Hamstrings · achedbody",
+      "description": "Foam rolling techniques for the glutes, hips and hamstrings: which roller to use, the right positions for each muscle, and the mistakes to avoid.",
+      "oldHero": "/images/Best-Foam-Rolling-Techniques-for-Glutes-Hips-and-Hamstrings.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/product01_08655d74-00fa-4cda-83a8-5ae1b985b661.webp": {
+          "width": 1721,
+          "height": 1228,
+          "alt": "foam roller firm"
+        },
+        "/images/xtraFirm_compact_800x800_034beaf4-4a56-4c9a-a68c-ad7a984591e6_800x.webp": {
+          "width": 800,
+          "height": 800,
+          "alt": "knobby foam roller"
+        },
+        "/images/Glutes.jpg": {
+          "width": 1000,
+          "height": 557,
+          "alt": "glute muscle diagram deep and superficial"
+        },
+        "/images/glute-trigger-point-side-view-leg-out.png": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "Sitting on a massage ball under the side of the glute with one leg out straight"
+        },
+        "/images/hamstring-foam-roll.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "hamstring roll out"
+        }
+      },
+      "fixes": [],
+      "flags": [
+        "\"Then do a hip flexor stretch like the one leg up one leg down stretch shown here\" (twice) has no link or picture. Which stretch or video should it point to?"
+      ]
+    },
+    {
+      "slug": "what-causes-tight-hamstrings-and-why-do-they-feel-so-tight",
+      "guide": "hamstrings",
+      "type": "Explainer",
+      "datePublished": "2025-04-03",
+      "seoTitle": "What Causes Tight Hamstrings? · achedbody",
+      "description": "Learn all about what causes tight hamstrings and how to fix them today!",
+      "oldHero": "/images/WHAT-CAUSES-TIGHT-HAMSTRINGS.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/hamstring-muscle-diagram.jpg": {
+          "width": 800,
+          "height": 426,
+          "alt": "Back of the thigh with the three hamstring muscles labeled: semimembranosus, semitendinosus and biceps femoris"
+        },
+        "/images/hamstring-muscle-diagram-edited-3.jpg": {
+          "width": 191,
+          "height": 191,
+          "alt": "Close-up of the hamstring tendons wrapping around the back of the knee, with arrows"
+        },
+        "/images/sedentary-lifestyle.jpeg": {
+          "width": 272,
+          "height": 185,
+          "alt": "Man lying slumped on a couch holding a game controller"
+        },
+        "/images/hamstring-injury.jpg": {
+          "width": 1140,
+          "height": 655,
+          "alt": "Person holding the back of their thigh in pain"
+        },
+        "/images/Healing-From-the-Core-How-Upper-Cervical-Chiropractic-Can-Support-Recovery-From-Hamstring-Strains.webp": {
+          "width": 750,
+          "height": 500,
+          "alt": "Back view of the legs with the hamstring muscles highlighted in red"
+        },
+        "/images/hamstring-leg-on-ledge-medium.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "stretching hamstring on ledge"
+        },
+        "/images/hamstring-foam-trigger-point-leg-down.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "hamstring trigger point demonstration"
+        },
+        "/images/hamstring-foam-roll.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "hamstring roll out"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "I1pje1K1hIY": "how to stretch your hamstrings",
+        "7KQLRZTua98": ""
+      }
+    },
+    {
+      "slug": "how-can-you-relieve-hamstring-pain",
+      "guide": "hamstrings",
+      "type": "Explainer",
+      "datePublished": "2025-04-03",
+      "seoTitle": "How Can You Relieve Hamstring Pain? · achedbody",
+      "description": "Dealing with hamstring pain? Learn what causes it and explore effective stretches, trigger point techniques for long-term relief and recovery.",
+      "oldHero": "/images/HOW-CAN-YOU-RELIEVE-HAMSTRING-PAIN.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/Hamstring-Injury-746x340-1.jpg": {
+          "width": 746,
+          "height": 340,
+          "alt": "tight hamstring image"
+        },
+        "/images/left-split-normal.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "split for hamstring pin relief"
+        },
+        "/images/Sadtoereach.jpg": {
+          "width": 2500,
+          "height": 2834,
+          "alt": "Man bending forward and reaching toward his toes with his hands short of the floor"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "7KQLRZTua98": "hamstring trigger point session",
+        "7QLZDVuYhio": "knees over toes guy"
+      }
+    },
+    {
+      "slug": "can-tight-hamstrings-cause-knee-pain",
+      "guide": "hamstrings",
+      "type": "Explainer",
+      "datePublished": "2025-04-03",
+      "seoTitle": "Can Tight Hamstrings Cause Knee Pain? · achedbody",
+      "description": "Figure out if your knee pain is caused by tight hamstrings with the achedbody.com",
+      "oldHero": "/images/CAN-TIGHT-HAMSTRINGS-CAUSE-KNEE-PAIN.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/hamstring-muscle-diagram-edited-3.jpg": {
+          "width": 191,
+          "height": 191,
+          "alt": "hamstring wrap around back of knee"
+        },
+        "/images/cant-touch-toes.jpeg": {
+          "width": 344,
+          "height": 146,
+          "alt": "Three people bending forward to touch their toes, each reaching a different depth"
+        },
+        "/images/basic-hamstring-lean-forward.png": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "kneeling hamstring stretch"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "can-tight-hamstrings-cause-back-pain",
+      "guide": "hamstrings",
+      "type": "Explainer",
+      "datePublished": "2025-04-02",
+      "seoTitle": "Can Tight Hamstrings Cause Back Pain? · achedbody",
+      "description": "Learn how to get rid of back pain that is stemming from your hamstring issues!",
+      "oldHero": "/images/CAN-TIGHT-HAMSTRINGS-CAUSE-BACK-PAIN.jpg",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/thestandingdesk-qODdqdGXWsI-unsplash.jpg": {
+          "width": 6555,
+          "height": 3683,
+          "alt": "Man sitting at a desk working on a laptop"
+        },
+        "/images/hamstring-leg-on-ledge-low.jpg": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "leg on ledge stretch 1"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "2jBXRMve82o": ""
+      }
+    },
+    {
+      "slug": "trigger-points-in-the-quads-what-they-are-and-how-to-release-them",
+      "guide": "quads",
+      "type": "Trigger points",
+      "datePublished": "2025-05-06",
+      "seoTitle": "Trigger Points in the Quads: How to Release Them · achedbody",
+      "description": "The most thorough breakdown of how to get rid of quad trigger points on the internet. Videos and pictures to demonstrate how to do it.",
+      "oldHero": "/images/RELEASING-QUAD-TRIGGER-POINTS-FOR-GOOD.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/rectus-femoris-muscle-attachments.webp": {
+          "width": 770,
+          "height": 1000,
+          "alt": "Rectus femoris muscle labeled from its origin on the pelvis to its insertion below the knee"
+        },
+        "/images/Anatomy-of-quadriceps-femoris-muscle-group-which-includes-rectus-femoris-vastus.png": {
+          "width": 850,
+          "height": 998,
+          "alt": "Labeled anatomy of the four quadriceps muscles: rectus femoris, vastus medialis, vastus intermedius and vastus lateralis"
+        },
+        "/images/secretary-338561_1280.jpg": {
+          "width": 1280,
+          "height": 850,
+          "alt": "Woman sitting at a cluttered office desk working at a computer"
+        },
+        "/images/weight-8246973_1280.jpg": {
+          "width": 1280,
+          "height": 960,
+          "alt": "Person doing a bicep curl with a dumbbell in front of a weight rack"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "48M319Q3huY": "this video"
+      }
+    },
+    {
+      "slug": "how-to-release-trigger-points-in-the-quads",
+      "guide": "quads",
+      "type": "Trigger points",
+      "datePublished": "2025-05-06",
+      "seoTitle": "How to Release Trigger Points in the Quads · achedbody",
+      "description": "this overview will give you the tools you need to begin your trigger point journey to fix your quads! Get rid of quad muscle pain today.",
+      "oldHero": "/images/TRIGGER-POINTS-IN-YOUR-QUADS.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/262px-Trigger_points.jpeg": {
+          "width": 262,
+          "height": 369,
+          "alt": "trigger point in muscle visualization"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-stretch-your-quads-the-ultimate-guide",
+      "guide": "quads",
+      "type": "Stretching",
+      "datePublished": "2025-05-06",
+      "seoTitle": "How to Stretch Your Quads (The Ultimate Guide) · achedbody",
+      "description": "The most detailed list of quad stretches with videos and pictures to show you exactly how to do them!",
+      "oldHero": "/images/How-to-Stretch-Your-Quads.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/quad-couch-stretch-good-position.jpg": {
+          "width": 300,
+          "height": 400,
+          "alt": "couch stretch"
+        },
+        "/images/quad-couch-stretch-hip-extension.jpg": {
+          "width": 300,
+          "height": 400,
+          "alt": "Couch stretch against a box with the back knee on the floor and the hips pushed forward"
+        },
+        "/images/closed-hip-quad-stretch.png": {
+          "width": 1080,
+          "height": 1080,
+          "alt": "Kneeling quad stretch holding the back foot toward the glute"
+        },
+        "/images/quad-couch-stretch-hip-bent.jpg": {
+          "width": 300,
+          "height": 400,
+          "alt": "Couch stretch against a box with the hips bent and the torso leaning forward"
+        },
+        "/images/quad-stretch-image-blue-shirt.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "quad stretch image chin down"
+        }
+      },
+      "fixes": [
+        {
+          "find": "those hip flexors which you can read about here. </p>",
+          "replace": "those hip flexors which you can <a href=\"/fix-your-hip-flexors/\">read about here</a>. </p>",
+          "note": "Link text with no link: \"read about here\" (hip flexors) now links to the hip flexor guide, /fix-your-hip-flexors/."
+        }
+      ],
+      "flags": [],
+      "videoLinks": {
+        "zZRkn6yKQSI": "this video"
+      }
+    },
+    {
+      "slug": "how-to-foam-roll-your-quads-the-right-way",
+      "guide": "quads",
+      "type": "Foam rolling",
+      "datePublished": "2025-05-06",
+      "seoTitle": "How to Foam Roll Your Quads the Right Way · achedbody",
+      "description": "Here is everything I know about foam rolling quad muscles to get the most therapeutic benefit out of it.",
+      "oldHero": "/images/FOAM-ROLLING-YOUR-QUADS.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/trigger-point-ball-pause-for-release.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "Lying face down with a trigger point ball under the thigh, labeled \"Pause on tender spot\""
+        },
+        "/images/81DLbCFD3kL._AC_UF10001000_QL80_.jpg": {
+          "width": 1000,
+          "height": 684,
+          "alt": "Soft blue foam roller"
+        },
+        "/images/product01_08655d74-00fa-4cda-83a8-5ae1b985b661.webp": {
+          "width": 1721,
+          "height": 1228,
+          "alt": "Firm black foam roller"
+        },
+        "/images/pvc-600.jpg": {
+          "width": 458,
+          "height": 458,
+          "alt": "Length of white PVC pipe"
+        },
+        "/images/xtraFirm_compact_800x800_034beaf4-4a56-4c9a-a68c-ad7a984591e6_800x.webp": {
+          "width": 800,
+          "height": 800,
+          "alt": "Black knobby foam roller"
+        },
+        "/images/MR-18_Main-Image-On-Gray_5.webp": {
+          "width": 1500,
+          "height": 1500,
+          "alt": "Handheld massage stick roller with red handles"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "yp3whMdvx8U": "but it should never be unbearable"
+      }
+    },
+    {
+      "slug": "can-quad-trigger-points-cause-knee-pain",
+      "guide": "quads",
+      "type": "Explainer",
+      "datePublished": "2025-05-06",
+      "seoTitle": "Can Quad Trigger Points Cause Knee Pain? · achedbody",
+      "description": "This is how your knee pain is caused by quad tightness and how to fix it.",
+      "oldHero": "/images/KNEE-PAIN-CAUSED-BY-QUAD-TRIGGER-POINTS.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/3.Quadriceps-tendonitis.jpg": {
+          "width": 1351,
+          "height": 2558,
+          "alt": "Front of the knee with pain highlighted at the quadriceps tendon above the kneecap"
+        },
+        "/images/Quadriceps-femoris-group_Watermarked_HR.webp": {
+          "width": 990,
+          "height": 1098,
+          "alt": "Front view of the hips and thighs with the quadriceps muscles labeled"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "adductor-trigger-points-what-they-are-how-to-release-them",
+      "guide": "adductors",
+      "type": "Trigger points",
+      "datePublished": "2025-06-11",
+      "seoTitle": "Adductor Trigger Points & How to Release Them · achedbody",
+      "description": "Still tight in the groin after stretching and foam rolling? How to find adductor trigger points and release them at home with a massage ball.",
+      "oldHero": "/images/Adductor-Trigger-Points.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {},
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "rfEzXmAX5uo": "these stretches"
+      }
+    },
+    {
+      "slug": "how-to-stretch-your-adductors-5-essential-inner-thigh-stretches",
+      "guide": "adductors",
+      "type": "Stretching",
+      "datePublished": "2025-06-11",
+      "seoTitle": "How to Stretch Your Adductors: 5 Stretches · achedbody",
+      "description": "Five essential adductor stretches for groin and inner knee pain, from butterfly to frog stretch, and how to pair them with foam rolling.",
+      "oldHero": "/images/How-to-Stretch-Your-Adductors.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/adductor-anatomy.jpg": {
+          "width": 1200,
+          "height": 630,
+          "alt": "adductor muscles"
+        },
+        "/images/butterfly-stretch-with-weights.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "butterfly stretch with weight on knees"
+        },
+        "/images/frog-stretch-front-angle.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "Frog stretch front view"
+        },
+        "/images/frog-stretch.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "frog stretch side view"
+        },
+        "/images/frog-stretch-leg-extended.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "frog with leg extension"
+        },
+        "/images/middle-split-straddle-side-angle.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "Straddle Side View"
+        },
+        "/images/middle-split-straddle-version.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "straddle front view"
+        },
+        "/images/middle-split-from-above.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "middle split from above"
+        },
+        "/images/gravity-wall-split.png": {
+          "width": 450,
+          "height": 450,
+          "alt": "middle split gravity version"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-foam-roll-your-inner-thighs-safely-and-effectively",
+      "guide": "adductors",
+      "type": "Foam rolling",
+      "datePublished": "2025-06-11",
+      "seoTitle": "How to Foam Roll Your Inner Thighs Safely · achedbody",
+      "description": "How to foam roll your inner thighs safely: why it helps tight adductors and groin pain, step-by-step technique, common mistakes and who should skip it.",
+      "oldHero": "/images/How-to-Foam-Roll-Your-Inner-Thighs-1.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/Screen-Shot-2026-03-02-at-9.43.49-AM.png": {
+          "width": 458,
+          "height": 446,
+          "alt": "Adductor Longus trigger point pain location"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-fix-tight-or-painful-adductors-the-ultimate-guide",
+      "guide": "adductors",
+      "type": "Guide",
+      "datePublished": "2025-06-11",
+      "seoTitle": "How to Fix Tight or Painful Adductors · achedbody",
+      "description": "A step-by-step guide to tight or painful adductors: find the cause, stretch the right way, release trigger points and build strength so it stays fixed.",
+      "oldHero": "/images/How-to-Fix-Tight-or-Painful-Adductors.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/adductor-anatomy.jpg": {
+          "width": 1200,
+          "height": 630,
+          "alt": "adductor muscles"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "aLFZSWMzgDs": "strengthening your adductors"
+      }
+    },
+    {
+      "slug": "can-tight-adductors-cause-hip-or-knee-pain-heres-what-you-need-to-know",
+      "guide": "adductors",
+      "type": "Explainer",
+      "datePublished": "2025-06-11",
+      "seoTitle": "Can Tight Adductors Cause Hip or Knee Pain? · achedbody",
+      "description": "How tight adductors (inner thigh muscles) can cause hip and knee pain, the signs your pain is muscular, and a three-part plan to fix it.",
+      "oldHero": "/images/Can-Tight-Adductors-Cause-Hip-or-Knee-Pain-1.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/adductor-anatomy.jpg": {
+          "width": 1200,
+          "height": 630,
+          "alt": "Front view of the thighs with the adductor muscles labeled: pectineus, adductor longus, brevis and magnus, and gracilis"
+        },
+        "/images/adductor-tendinopathy.png": {
+          "width": 300,
+          "height": 262,
+          "alt": "Front view of the pelvis with the adductor tendon at the pubic bone highlighted and marked with an arrow"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "trigger-points-in-the-glutes-the-basics-of-medius-maximus-minimus-pain-patterns",
+      "guide": "glutes",
+      "type": "Trigger points",
+      "datePublished": "2025-11-21",
+      "seoTitle": "Trigger Points in the Glutes: The Basics · achedbody",
+      "description": "Where glute maximus, medius and minimus trigger points send pain, from the lower back to down the leg, and a layered approach to releasing them.",
+      "oldHero": "/images/Trigger-Points-in-the-Glutes_-The-Basics-of-Medius-Maximus-Minimus-Pain-Patterns.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/b2bece_52227a99304042278e36f2f1c9ba4a41mv2.webp": {
+          "width": 630,
+          "height": 351,
+          "alt": "Glute max,med and min picture"
+        },
+        "/images/Screen-Shot-2026-03-02-at-9.57.17-AM.png": {
+          "width": 492,
+          "height": 166,
+          "alt": "Gluteus maximus trigger points and their pain patterns across the buttock"
+        },
+        "/images/Screen-Shot-2026-03-02-at-10.01.21-AM.png": {
+          "width": 492,
+          "height": 256,
+          "alt": "Gluteus medius trigger points and their pain patterns over the buttock and hip"
+        },
+        "/images/Screen-Shot-2026-03-02-at-10.02.29-AM.png": {
+          "width": 473,
+          "height": 500,
+          "alt": "Gluteus minimus trigger points with pain referring down the side and back of the leg"
+        },
+        "/images/ChatGPT-Image-Feb-4-2026-01_55_15-PM.png": {
+          "width": 1024,
+          "height": 1024,
+          "alt": "circle of corrective exercise steps"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "gluteus-medius-trigger-points-pain-patterns-symptoms-and-how-to-release-them",
+      "guide": "glutes",
+      "type": "Trigger points",
+      "datePublished": "2025-11-21",
+      "seoTitle": "Gluteus Medius Trigger Points & How to Release · achedbody",
+      "description": "Gluteus medius trigger points can cause lower back, hip and walking pain. Where they refer pain, how to find them and how to release them.",
+      "oldHero": "/images/Gluteus-Medius-Trigger-Points_-Pain-Patterns-Symptoms-and-How-to-Release-Them.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/Screen-Shot-2026-03-02-at-10.01.21-AM.png": {
+          "width": 492,
+          "height": 256,
+          "alt": "Gluteus medius trigger points and their pain patterns over the buttock and hip"
+        },
+        "/images/Iliac-Crest-image.webp": {
+          "width": 1920,
+          "height": 1080,
+          "alt": "Pelvis with the iliac crest, sacrum, sacroiliac joint and ischium labeled"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "piriformis-trigger-points-vs-glute-pain-whats-causing-your-sciatica",
+      "guide": "glutes",
+      "type": "Trigger points",
+      "datePublished": "2025-11-21",
+      "seoTitle": "Piriformis Trigger Points vs Glute Pain · achedbody",
+      "description": "Is your sciatica-like pain from the piriformis or another glute muscle? Symptoms, how to find a piriformis trigger point, and ball release and stretches.",
+      "oldHero": "/images/Piriformis-Trigger-Points-vs-Glute-Pain_-Whats-Causing-Your-Sciatica.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/unnamed.jpg": {
+          "width": 512,
+          "height": 476,
+          "alt": "Piriformis syndrome diagram showing the piriformis muscle crossing over the sciatic nerve"
+        },
+        "/images/Screen-Shot-2026-03-02-at-10.07.32-AM.png": {
+          "width": 511,
+          "height": 350,
+          "alt": "Piriformis Trigger Points"
+        },
+        "/images/Screen-Shot-2026-03-02-at-9.57.17-AM.png": {
+          "width": 492,
+          "height": 166,
+          "alt": "Gluteus maximus trigger points and their pain patterns across the buttock"
+        },
+        "/images/Screen-Shot-2026-03-02-at-10.01.21-AM.png": {
+          "width": 492,
+          "height": 256,
+          "alt": "Gluteus medius trigger points and their pain patterns over the buttock and hip"
+        },
+        "/images/Screen-Shot-2026-03-02-at-10.02.29-AM.png": {
+          "width": 473,
+          "height": 500,
+          "alt": "Gluteus Minimus Trigger Points"
+        },
+        "/images/Glutes.jpg": {
+          "width": 1000,
+          "height": 557,
+          "alt": "Diagram of the glute muscles: gluteus maximus, medius and minimus, and the piriformis"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "trigger-point-therapy-for-glute-pain-tools-diagrams-and-self-treatment-techniques",
+      "guide": "glutes",
+      "type": "Trigger points",
+      "datePublished": "2025-11-18",
+      "seoTitle": "Trigger Point Therapy for Glute Pain · achedbody",
+      "description": "Glute trigger points behind lower back and sciatica-like pain: referral diagrams, the best tools, and a step-by-step self-treatment routine.",
+      "oldHero": "/images/Trigger-Point-Therapy-for-Glute-Pain_-Tools-Diagrams-and-Self-Treatment-Techniques.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/Screen-Shot-2026-03-02-at-9.57.17-AM.png": {
+          "width": 492,
+          "height": 166,
+          "alt": "Gluteus maximus trigger points and their pain patterns across the buttock"
+        },
+        "/images/Screen-Shot-2026-03-02-at-10.01.21-AM.png": {
+          "width": 492,
+          "height": 256,
+          "alt": "Gluteus medius trigger points and their pain patterns over the buttock and hip"
+        },
+        "/images/Screen-Shot-2026-03-02-at-10.02.29-AM.png": {
+          "width": 473,
+          "height": 500,
+          "alt": "Gluteus Minimus Trigger Points"
+        },
+        "/images/Screen-Shot-2026-03-02-at-10.07.32-AM.png": {
+          "width": 511,
+          "height": 350,
+          "alt": "Piriformis Trigger Points"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-stretch-your-glutes-with-the-8-best-glute-stretches-for-pain-relief-mobility",
+      "guide": "glutes",
+      "type": "Stretching",
+      "datePublished": "2025-11-18",
+      "seoTitle": "How to Stretch Your Glutes: 8 Best Stretches · achedbody",
+      "description": "The eight best glute stretches for hip, lower back and leg pain, from seated figure four to pigeon pose, with options for every ability level.",
+      "oldHero": "/images/How-to-Stretch-Your-Glutes-With-the-8-Best-Glute-Stretches-for-Pain-Relief-Mobility.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {},
+      "fixes": [],
+      "flags": [
+        "Under \"2. Supine Figure Four Stretch\", \"[link] is similar to the seated version but I think it's a bit more fun!\": the link words were lost on the old site and aren't in your doc. For now the video's YouTube title stands in (\"Knee Hugs For Your Hips\"), which doesn't read right. Tell me the words you want (e.g. \"This stretch\")."
+      ],
+      "videoLinks": {
+        "I5-e8o41crg": "?title"
+      }
+    },
+    {
+      "slug": "glute-stretches-for-total-pain-relief",
+      "guide": "glutes",
+      "type": "Stretching",
+      "datePublished": "2025-11-21",
+      "seoTitle": "Glute Stretches for Total Pain Relief · achedbody",
+      "description": "The glute stretches I use for lower back, hip and sciatica-like pain, including pigeon variations, plus what to do when stretching isn't enough.",
+      "oldHero": "/images/Glute-Stretches-for-Total-Pain-Relief-.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/Glutes.jpg": {
+          "width": 1000,
+          "height": 557,
+          "alt": "glute muscle diagram deep and superficial"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "seated-standing-supine-glute-stretches-what-to-use-and-when",
+      "guide": "glutes",
+      "type": "Stretching",
+      "datePublished": "2025-11-21",
+      "seoTitle": "Seated, Standing & Supine Glute Stretches · achedbody",
+      "description": "Seated, standing and lying glute stretches each have a job. Which to use at your desk, before a run or for a deep release afterwards.",
+      "oldHero": "/images/Seated-Standing-Supine-Glute-Stretches_-What-to-Use-and-When.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/b2bece_52227a99304042278e36f2f1c9ba4a41mv2.webp": {
+          "width": 630,
+          "height": 351,
+          "alt": "Glute max,med and min picture"
+        },
+        "/images/Seated-figure-four-stretch.webp": {
+          "width": 400,
+          "height": 400,
+          "alt": "Woman sitting on a chair doing a seated figure four stretch with one ankle crossed over the other knee"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-foam-roll-your-glutes-step-by-step-release-for-tight-or-sore-muscles",
+      "guide": "glutes",
+      "type": "Foam rolling",
+      "datePublished": "2025-11-21",
+      "seoTitle": "How to Foam Roll Your Glutes: Step-by-Step · achedbody",
+      "description": "A step-by-step method for foam rolling your glutes: maximus, medius, minimus and the deep hip rotators, with the mistakes that make it feel useless.",
+      "oldHero": "/images/How-to-Foam-roll-your-glutes-Step-by-Step-Release-for-Tight-or-Sore-Muscles.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {},
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "the-ultimate-guide-to-glute-health-stretching-trigger-points-foam-rolling-more",
+      "guide": "glutes",
+      "type": "Guide",
+      "datePublished": "2025-11-21",
+      "seoTitle": "The Ultimate Guide to Glute Health · achedbody",
+      "description": "Everything for healthy glutes: anatomy of the maximus, medius and minimus, common problems, and how to use stretching, foam rolling and trigger points.",
+      "oldHero": "/images/The-Ultimate-Guide-to-Glute-Health.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/Glutes.jpg": {
+          "width": 1000,
+          "height": 557,
+          "alt": "Diagram of the glute muscles: gluteus maximus, medius and minimus, and the piriformis"
+        },
+        "/images/Piriformis-Syndrome-rev_812x455.jpg": {
+          "width": 800,
+          "height": 455,
+          "alt": "Pelvis showing the piriformis muscle and the sciatic nerve running beneath it"
+        },
+        "/images/3_4-pigeon-arm-support.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "glute stretch 3/4 pigeon"
+        },
+        "/images/glute-trigger-point-side-view.png": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "trigger point glute"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "glute-medius-vs-maximus-stretching-why-it-matters",
+      "guide": "glutes",
+      "type": "Explainer",
+      "datePublished": "2025-11-18",
+      "seoTitle": "Glute Medius vs Maximus Stretching · achedbody",
+      "description": "Your glute maximus and medius do different jobs, so they need different stretches. The best stretches for each and what they do for hip and back pain.",
+      "oldHero": "/images/Glute-Medius-vs-Maximus-Stretching_-Why-It-Matters.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/Posterior_Hip_Muscles_3.png": {
+          "width": 290,
+          "height": 414,
+          "alt": "glute med and glute max diagram"
+        },
+        "/images/3_4-pigeon-arm-support.jpg": {
+          "width": 1080,
+          "height": 1350,
+          "alt": "glute stretch 3/4 pigeon"
+        },
+        "/images/Glutes.jpg": {
+          "width": 1000,
+          "height": 557,
+          "alt": "Diagram of the glute muscles: gluteus maximus, medius and minimus, and the piriformis"
+        }
+      },
+      "fixes": [],
+      "flags": [
+        "\"Learn more about locating trigger points here!\" has no link. The glute trigger point article (/trigger-points-in-the-glutes-the-basics-of-medius-maximus-minimus-pain-patterns/) looks like the target. Want it linked?"
+      ]
+    },
+    {
+      "slug": "how-to-trigger-point-hip-flexors-complete-hip-flexor-release-guide",
+      "guide": "hips",
+      "type": "Trigger points",
+      "datePublished": "2026-01-13",
+      "seoTitle": "How to Trigger Point Hip Flexors · achedbody",
+      "description": "Stretching alone won't release hip flexor trigger points. How to find and release them in the psoas, iliacus and rectus femoris for front-hip pain.",
+      "oldHero": "/images/How-to-Trigger-Point-Hip-Flexors.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {},
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "how-to-stretch-hip-flexors-with-the-5-best-stretches-for-tight-hips",
+      "guide": "hips",
+      "type": "Stretching",
+      "datePublished": "2026-01-13",
+      "seoTitle": "How to Stretch Hip Flexors: 5 Best Stretches · achedbody",
+      "description": "The five best stretches for tight hip flexors, with simple anatomy of the psoas, iliacus, rectus femoris and TFL so you stretch the right muscle.",
+      "oldHero": "/images/55.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/hip-flexors-diagram.jpg": {
+          "width": 408,
+          "height": 612,
+          "alt": "flexor muscles of the hip"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "wTCDz2GMd6Q": "like I do in the video"
+      }
+    },
+    {
+      "slug": "foam-rolling-hip-flexors-beginner-advanced-techniques",
+      "guide": "hips",
+      "type": "Foam rolling",
+      "datePublished": "2026-01-13",
+      "seoTitle": "Foam Rolling Hip Flexors: Beginner & Advanced · achedbody",
+      "description": "How to foam roll your hip flexors safely: find the right muscle (psoas, iliacus, TFL or rectus femoris), beginner and advanced techniques, and when to switch.",
+      "oldHero": "/images/Foam-Rolling-Hip-Flexors_-Beginner-Advanced-Techniques.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/hip-flexors-diagram.jpg": {
+          "width": 408,
+          "height": 612,
+          "alt": "flexor muscles of the hip"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "tight-hip-flexors-causes-symptoms-and-fixes",
+      "guide": "hips",
+      "type": "Explainer",
+      "datePublished": "2026-01-13",
+      "seoTitle": "Tight Hip Flexors: Causes, Symptoms, and Fixes · achedbody",
+      "description": "Why hip flexors get tight, the symptoms to look for, a simple at-home test, and the stretches and trigger point work that loosen them up.",
+      "oldHero": "/images/Tight-Hip-Flexors_-Causes-Symptoms-and-Fixes.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {},
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "NVzs5gy11wQ": "guides like this"
+      }
+    },
+    {
+      "slug": "what-causes-hip-pain-and-the-fastest-ways-to-relieve-it",
+      "guide": "hips",
+      "type": "Explainer",
+      "datePublished": "2026-01-13",
+      "seoTitle": "What Causes Hip Pain? And How to Relieve It · achedbody",
+      "description": "Most hip pain comes from the muscles around the joint. What your pain's location tells you, and the stretches and trigger point work that relieve it.",
+      "oldHero": "/images/What-Causes-Hip-Pain_-And-the-Fastest-Ways-to-Relieve-It.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/hip-injury.webp": {
+          "width": 270,
+          "height": 300,
+          "alt": "Illustration of a fracture at the neck of the femur in the hip joint"
+        },
+        "/images/Screen-Shot-2026-01-21-at-2.27.29-PM.png": {
+          "width": 446,
+          "height": 414,
+          "alt": "outer hip and IT band pain image"
+        },
+        "/images/Screen-Shot-2025-12-25-at-3.34.06-PM.png": {
+          "width": 498,
+          "height": 345,
+          "alt": "iliopsoas trigger points cause pain in hip back and upper thigh"
+        },
+        "/images/hip-flexors-diagram.jpg": {
+          "width": 408,
+          "height": 612,
+          "alt": "flexor muscles of the hip"
+        },
+        "/images/Screen-Shot-2025-12-25-at-3.27.32-PM.png": {
+          "width": 420,
+          "height": 413,
+          "alt": "TFL muscle pain pattern"
+        },
+        "/images/Screen-Shot-2025-12-25-at-3.33.52-PM.png": {
+          "width": 460,
+          "height": 673,
+          "alt": "Iliopsoas muscle location"
+        },
+        "/images/ChatGPT-Image-Jan-21-2026-02_39_50-PM.png": {
+          "width": 1024,
+          "height": 1536,
+          "alt": "Man sitting at a desk working on a laptop"
+        },
+        "/images/ChatGPT-Image-Jan-21-2026-02_44_42-PM-edited.png": {
+          "width": 1024,
+          "height": 1025,
+          "alt": "Side view of the spine and pelvis showing a weak core and overactive hip flexors causing a forward pelvic tilt and hip flexor pain"
+        }
+      },
+      "fixes": [
+        {
+          "find": "Learn more about specific patterns in the hip flexors here.</p>",
+          "replace": "<a href=\"/how-to-trigger-point-hip-flexors-complete-hip-flexor-release-guide/\">Learn more about specific patterns in the hip flexors here.</a></p>",
+          "note": "Link text with no link: \"Learn more about specific patterns in the hip flexors here.\" now links to the hip flexor trigger point article (it has the pain patterns)."
+        }
+      ],
+      "flags": [
+        "Placed under the Hip flexors guide (where body-guides.json lists it). Say if it belongs elsewhere."
+      ]
+    },
+    {
+      "slug": "trigger-points-therapy-for-tight-abdominal-muscles",
+      "guide": "abs",
+      "type": "Trigger points",
+      "datePublished": "2026-01-30",
+      "seoTitle": "Trigger Point Therapy for Tight Abs · achedbody",
+      "description": "Abdominal muscles develop trigger points too. Where they form in the rectus abdominis, obliques and transverse abdominis, and how to release them.",
+      "oldHero": "/images/Trigger-Points-Therapy.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/ChatGPT-Image-Feb-1-2026-01_24_12-PM.png": {
+          "width": 1536,
+          "height": 1024,
+          "alt": "Diagram of the abdominal muscles with upper, side and lower trigger points marked and their referred pain areas"
+        },
+        "/images/ChatGPT-Image-Feb-1-2026-01_29_57-PM.png": {
+          "width": 1536,
+          "height": 1024,
+          "alt": "Muscle illustration of the upper body with the rectus abdominis highlighted in red"
+        },
+        "/images/330px-Transversus_abdominis.png": {
+          "width": 330,
+          "height": 500,
+          "alt": "Anatomy drawing of the transversus abdominis muscle wrapping around the side of the abdomen"
+        },
+        "/images/556872049_10163938662559104_6882117713106438860_n.jpg": {
+          "width": 488,
+          "height": 557,
+          "alt": "Rib cage and pelvis with the right external oblique and left internal oblique labeled"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "stretching-and-trigger-point-therapy-for-abs-a-complete-core-release-routine",
+      "guide": "abs",
+      "type": "Routine",
+      "datePublished": "2026-01-30",
+      "seoTitle": "Stretching & Trigger Point Therapy for Abs · achedbody",
+      "description": "A complete core release routine: release abdominal trigger points, then stretch the abs, and build both into a simple daily habit.",
+      "oldHero": "/images/Stretching-and-Trigger-Point-Therapy-for-Abs.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/ChatGPT-Image-Feb-1-2026-01_29_57-PM.png": {
+          "width": 1536,
+          "height": 1024,
+          "alt": "Muscle illustration of the upper body with the rectus abdominis highlighted in red"
+        }
+      },
+      "fixes": [],
+      "flags": []
+    },
+    {
+      "slug": "ab-stretches-for-tightness-pain-and-better-core-mobility",
+      "guide": "abs",
+      "type": "Stretching",
+      "datePublished": "2026-01-30",
+      "seoTitle": "Ab Stretches for Tightness, Pain and Mobility · achedbody",
+      "description": "Tight abs pull on your back, hips and breathing. The ab and rotational core stretches worth doing, plus how to make your core stretching work harder.",
+      "oldHero": "/images/Ab-Stretches-for-Tightness-Pain-and-Better-Core-Mobility.png",
+      "heroAlt": "",
+      "related": [],
+      "images": {
+        "/images/ChatGPT-Image-Feb-1-2026-02_05_25-PM-edited.png": {
+          "width": 1025,
+          "height": 1024,
+          "alt": "Illustration of the chest and abdominal muscles"
+        }
+      },
+      "fixes": [],
+      "flags": [],
+      "videoLinks": {
+        "w2FjpfYyjsE": "extra light core stretches"
+      }
+    },
+    {
+      "slug": "what-happens-in-the-body-when-you-stretch",
+      "type": "Explainer",
+      "datePublished": "2024-11-22",
+      "seoTitle": "What Happens in the Body When You Stretch · achedbody",
+      "description": "An exercise physiologist explains what happens in your muscles and nervous system when you stretch, the main types of stretching, and how flexibility improves.",
+      "oldHero": null,
+      "heroAlt": "",
+      "related": [],
+      "images": {},
+      "fixes": [],
+      "flags": [
+        "No body guide covers this one, so it points to the stretching guide (/ultimate-stretch/): breadcrumb \"Stretching\", rail card, \"Keep going\" and a bottom call to action with new wording (\"Still tight after all this?\", copied from the guides' pattern). Approve or tell me where it should point."
+      ],
+      "hub": "stretching"
     }
   ],
-  "_heroes": "Heroes are line-art body figures for now (Nick, 2026-12-06): the old title-card images repeated the H1. oldHero is the image removed from the top of the body (the file stays). Nick wants better, more creative hero images later (e.g. made with Higgsfield); swap them in per article when they exist."
+  "_heroes": "Heroes are line-art body figures for now (Nick, 2026-12-06): the old title-card images repeated the H1. oldHero is the image removed from the top of the body (the file stays). Nick wants better, more creative hero images later (e.g. made with Higgsfield); swap them in per article when they exist.",
+  "hubs": {
+    "stretching": {
+      "id": "stretching",
+      "label": "Stretching",
+      "url": "/ultimate-stretch/",
+      "h1": "The Ultimate Guide To Stretching",
+      "sub": "Every stretch, from head to toe",
+      "keepGoing": "The full stretching guide",
+      "view": "front",
+      "heroAlt": "Front and back line drawing of the whole body",
+      "bottomCta": {
+        "heading": "Still tight after all this?",
+        "text": "Get a custom mobility plan built around your training, your races and your weak links.",
+        "button": "Get my plan · $99",
+        "url": "/products-and-services/"
+      }
+    }
+  }
 }

@@ -31,6 +31,7 @@ from build_guides import art_card, clamp, dot
 CFG = load("articles.json")
 GUIDES = {g["id"]: g for g in load("body-guides.json")["guides"]}
 VIDEO_CACHE = os.path.join(HERE, "article-videos.json")
+VMETA = {}  # filled in main(): video titles for split_embeds
 REPORT = os.path.join(HERE, "qa", "reports", "articles.md")
 PLAY = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2A1309"/></svg>'
 YT = re.compile(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|shorts/|watch\?v=)|youtu\.be/)([\w-]{11})")
@@ -233,6 +234,8 @@ def media_html(run, vmeta):
         part = run[k:j]
         if part[0]["kind"] == "image":
             out.append(images_html(part))
+        elif part[0]["kind"] == "cap":
+            out.extend(f'<p class="ab-acap">{c["cap"]}</p>' for c in part)
         else:
             out.append('<div class="ab-vids">' + "".join(video_html(v, vmeta) for v in part) + '</div>')
         k = j
@@ -241,6 +244,87 @@ def media_html(run, vmeta):
 
 # ---------- the article body ----------
 
+EMBED = re.compile(r'<div class="video-embed"[^>]*>\s*<iframe[^>]*src="[^"]*?/embed/([\w-]{11})[^"]*"[^>]*>\s*</iframe>\s*</div>')
+CONTAINERS = ("wp-block-group", "wp-block-columns", "wp-block-column", "wp-block-gallery")
+
+
+def expand(items, art, log):
+    """Flatten the WordPress layout wrappers (groups, columns, galleries, <center>, bare video divs) into a plain
+    list of blocks in reading order. Videos become ("video", id) blocks. Nothing is dropped: text stays in place."""
+    out = []
+    for tag, attrs, o in items:
+        cls = attrs.get("class") or ""
+        if o.startswith("<!--"):
+            continue
+        if tag == "div" and "wp-block-buttons" in cls:
+            out.append(("buttons", attrs, o))
+        elif tag == "center" or (tag == "div" and (any(c in cls for c in CONTAINERS) or not cls)) or \
+                (tag == "figure" and "wp-block-gallery" in cls):
+            kids = blocks(inner(o))
+            if tag == "div" and not cls and len(kids) == 1 and kids[0][0] == "iframe" or tag == "center":
+                for k in kids:
+                    if k[0] == "iframe" and YT.search(k[2]):
+                        out.append(("video", {"id": YT.search(k[2]).group(1)}, k[2]))
+                    else:
+                        out.extend(expand([k], art, log))
+                continue
+            cap = None
+            if tag == "figure":  # gallery: its own caption follows the images
+                kids = [k for k in kids if not (k[0] == "figcaption" and (cap := k[2]))]
+            out.extend(expand(kids, art, log))
+            if cap:
+                out.append(("galcap", {}, cap))
+        elif tag == "iframe" and YT.search(o):
+            out.append(("video", {"id": YT.search(o).group(1)}, o))
+        elif tag == "p" and EMBED.search(o):
+            out.extend(split_embeds(o, art, log))
+        else:
+            out.append((tag, attrs, o))
+    return out
+
+
+def split_embeds(o, art, log):
+    """A paragraph with a video box inside it. On the old site these were text links to YouTube that an import
+    turned into embeds, losing the link text. videoLinks in articles.json gives the words back (from Nick's
+    docs): they become the link again and the video follows the paragraph."""
+    links = art.get("videoLinks", {})
+    vids = []
+
+    def put(m):
+        vid = m.group(1)
+        vids.append(vid)
+        words = links.get(vid)
+        if words is None:
+            return "\x00"
+        if words == "":
+            return "\x01"
+        if words == "?title":  # words not found anywhere: the video's own title stands in (flagged for Nick)
+            words = esc(VMETA.get(vid, {}).get("title") or "this video")
+        return f'<a href="https://www.youtube.com/watch?v={vid}">{words}</a>'
+    body = EMBED.sub(put, o)
+    if "\x01" in body:  # link words were never there: drop the empty brackets the link sat in, as in Nick's doc
+        body = re.sub(r"\s*\(\x01\)", "", body).replace("\x01", "")
+        log.append(f'Removed empty brackets where a video link had no words: "{text(body)[:90]}…" (matches Nick\'s doc).')
+    rest = text(body.replace("\x00", ""))
+    out = []
+    if "\x00" in body and re.sub(r"[\s!.()]", "", rest):
+        sys.exit(f'{art["slug"]}: video {vids} sits inside a sentence and has no videoLinks entry: {text(o)[:80]}')
+    body = body.replace("\x00", "")
+    if re.sub(r"[\s!.]", "", text(body)) or "<img" in body:
+        out.append(("p", {}, body))
+    elif text(body):
+        log.append(f'A paragraph held only a video and "{text(body)}": the video is kept, the stray "{text(body)}" is dropped.')
+    # The old page showed a link here. If the same video is also embedded elsewhere in the article, the link is
+    # enough; otherwise the video follows the paragraph so it stays on the page.
+    shown = art.get("_embedded", set())
+    for v in vids:
+        if v in shown and links.get(v):
+            log.append(f"Video {v} is linked from the text and also shown elsewhere in the article: not repeated after the link.")
+        else:
+            out.append(("video", {"id": v}, ""))
+    return out
+
+
 def convert(art, src, vmeta, log):
     """Original body -> template body. Returns (title, body html, h2s, media list, hero item, words)."""
     for fx in art.get("fixes", []):
@@ -248,7 +332,8 @@ def convert(art, src, vmeta, log):
             sys.exit(f'{art["slug"]}: fix text found {src.count(fx["find"])} times: {fx["find"][:60]}')
         src = src.replace(fx["find"], fx["replace"])
         log.append(fx["note"])
-    items = [b for b in blocks(src) if not b[2].startswith("<!--")]
+    art["_embedded"] = set(YT.findall(" ".join(re.findall(r"<iframe[^>]*>", EMBED.sub("", src)))))  # videos embedded outside the link-turned-embed boxes
+    items = expand(blocks(src), art, log)
     title = hero = None
     out, h2s, media, run, used_ids, words = [], [], [], [], set(), 0
 
@@ -265,13 +350,37 @@ def convert(art, src, vmeta, log):
             continue
         if tag == "p" and "article-meta" in cls:
             continue  # the date line: shown in the byline
-        if tag == "figure" and hero is None and not out and not run and "<img" in o and not YT.search(o):
+        old_hero = art.get("oldHero")
+        if tag == "figure" and hero is None and old_hero and f'src="{old_hero}"' in o.replace(f'src="{B[:-1]}', 'src="'):
+            hero = image_item(o, art)  # the old title card, wherever it sits before the body text
+            continue
+        if tag == "figure" and hero is None and not out and not run and "<img" in o and not YT.search(o) and "wp-block-gallery" not in (attrs.get("class") or ""):
+            if not art.get("oldHero"):
+                hero = False
+                run.extend(media_items(o, art))
+                continue
             hero = image_item(o, art)
             if hero["src"] != art["oldHero"]:
                 sys.exit(f'{art["slug"]}: first image is {hero["src"]}, articles.json oldHero is {art["oldHero"]}')
             continue
-        if tag == "figure" or (tag == "div" and "<figure" in o):
+        if tag == "figure":
             run.extend(media_items(o, art))
+            continue
+        if tag == "video":
+            if not (run and run[-1].get("id") == attrs["id"]):  # the same video twice in a row: keep one
+                run.append({"kind": "video", "id": attrs["id"], "cap": ""})
+            else:
+                log.append("The same video was embedded twice in a row: kept once.")
+            continue
+        if tag == "galcap":
+            run.append({"kind": "cap", "cap": clean_inline(inner(o)).strip()})
+            continue
+        if tag == "buttons":
+            flush()
+            links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', o, re.S)
+            out.append('<p class="ab-abtns">' + "".join(
+                f'<a class="ab-abtn" href="{esc(u.replace(B, "/"))}">{clean_inline(t).strip()}</a>' for u, t in links) + "</p>")
+            words += sum(len(text(t).split()) for _, t in links)
             continue
         flush()
         if tag == "h1":
@@ -282,7 +391,7 @@ def convert(art, src, vmeta, log):
             demoted = False
         if tag in ("h2", "h3", "h4", "h5", "h6"):
             body = clean_inline(inner(o)).strip()
-            hid = slugify(body)
+            hid = attrs.get("id") or slugify(body)  # keep an existing id: in-page links point at it
             n, base = 2, hid
             while hid in used_ids:
                 hid, n = f"{base}-{n}", n + 1
@@ -339,9 +448,17 @@ def video_count(vids, vmeta):
 
 def related_cards(art, g):
     pool = [a for k in ("trigger", "stretch", "understand") for a in g["groups"].get(k, [])]
-    by_url = {a["url"]: a for a in pool}
+    by_url = {a["url"]: a for gg in GUIDES.values() for k in ("trigger", "stretch", "understand") for a in gg["groups"].get(k, [])}
+    by_url.update({a["url"]: a for a in pool})
     me = "/" + art["slug"] + "/"
-    urls = art.get("related") or [a["url"] for a in pool if a["url"] != me][:3]
+    if art.get("related"):
+        urls = art["related"]
+    else:  # default: one from each group in turn (trigger points, stretching, explainers), so the three differ
+        groups = [[a["url"] for a in g["groups"].get(k, []) if a["url"] != me] for k in ("trigger", "stretch", "understand")]
+        urls = [u for row in zip(*[gr + [None] * 3 for gr in groups]) for u in row if u][:3]
+    for u in urls:
+        if u not in by_url:
+            sys.exit(f'{art["slug"]}: related article {u} has no card in body-guides.json')
     return [by_url[u] for u in urls if u in by_url and u != me][:3]
 
 
@@ -352,13 +469,18 @@ def card_for(art, g):
         for a in g["groups"].get(k, []):
             if a["url"] == me:
                 return a
+    if art.get("hub"):
+        return {}
     sys.exit(f'{art["slug"]}: not listed in body-guides.json under {g["id"]}')
 
 
 def hero_figure(art, g, card, alt):
     """Line-art hero: the body guide figure, cropped to this article's spot(s), on a Pine band.
     Same drawing rules as the guide heroes (BODY_GUIDES_HANDOFF.md 5.1). heroDots in articles.json overrides the spot."""
-    dots = art.get("heroDots") or [card["spot"]]
+    dots = art.get("heroDots") or ([card["spot"]] if card.get("spot") else [])
+    if not dots:  # an article about the whole body: both figures, front and back
+        return (f'<figure class="ab-afeat ab-ahero"><svg viewBox="0 20 360 400" role="img" aria-label="{esc(alt)}">'
+                '<use href="#ab-body"/></svg></figure>')
     x0 = 10 if g["view"] == "front" else 190
     y0 = clamp(round(sum(d["y"] for d in dots) / len(dots)) - 105, 0, 220)
     return (f'<figure class="ab-afeat ab-ahero"><svg viewBox="{x0} {y0} 160 210" role="img" aria-label="{esc(alt)}">'
@@ -368,16 +490,20 @@ def hero_figure(art, g, card, alt):
 def build(art, vmeta_all, refresh):
     slug = art["slug"]
     page = B + slug + "/"
-    g = GUIDES[art["guide"]]
+    # An article with no single body guide uses a "hub" from articles.json (same fields as a guide)
+    g = GUIDES[art["guide"]] if art.get("guide") else dict(CFG["hubs"][art["hub"]], groups={})
     src = open(os.path.join(HERE, "article-source", slug + ".html"), encoding="utf-8").read()
     src = re.sub(r"\A<!--.*?-->\n", "", src, flags=re.S)
     ids = list(dict.fromkeys(YT.findall(src)))
     vmeta = video_meta(ids, refresh) if ids else vmeta_all
+    VMETA.update(vmeta)
     log = []
     title, body, h2s, media, hero, words = convert(art, src, vmeta, log)
     for it in media:
         if it["kind"] == "image" and it["alt"] != it["alt0"]:
             log.append(f'Alt text for {it["src"]}: "{it["alt0"]}" → "{it["alt"]}"')
+    if hero and hero["link"]:
+        log.append(f'The old title card linked to {hero["link"]}; that link went with the image (the article\'s other links are unchanged).')
     if hero:
         log.append(f'Hero image: the old title card ({hero["src"]}) is replaced by the line-art body figure, '
                    "because it repeated the title (Nick, 2026-12-06). The file stays on the site.")
@@ -397,14 +523,15 @@ def build(art, vmeta_all, refresh):
     if vc:
         meta_bits.append(f"<span>{vc}</span>")
     card = card_for(art, g)
-    hero_alt = art.get("heroAlt") or g["heroAlt"]
+    hero_alt = art.get("heroAlt") or (f'Line drawing of the {g["view"]} of the body with the {card["imageLabel"][0].lower() + card["imageLabel"][1:]} marked'
+                                       if card.get("imageLabel") else g["heroAlt"])
     if feat_vid:
         featured = '<div class="ab-afeat ab-vids">' + video_html({"id": feat_vid, "cap": ""}, vmeta, wide=True) + '</div>'
     else:
         featured = hero_figure(art, g, card, hero_alt)
 
     toc = "".join(f'<li><a href="#{hid}">{h}</a></li>' for hid, h in h2s)
-    noun_line = CFG["guideCard"].get(g["id"], "")
+    noun_line = CFG["guideCard"].get(g["id"]) or g.get("sub", "")
     rail = (f'<aside class="ab-arail" aria-label="About this article">'
             + (f'<nav class="ab-atoc" aria-labelledby="ab-atoc-h"><p class="ab-atoc-title" id="ab-atoc-h">In this article</p><ol>{toc}</ol></nav>' if toc else "")
             + f'<a class="ab-card ab-aguide" href="{esc(B + g["url"].strip("/") + "/")}"><span class="ab-aguide-k">Part of the body guide</span>'
@@ -415,7 +542,7 @@ def build(art, vmeta_all, refresh):
     if cards:
         keep = (f'<section class="ab-akeep" aria-labelledby="h-keep"><div class="ab-awrap">'
                 f'<div class="ab-akeep-head"><h2 id="h-keep">Keep going</h2>'
-                f'<a href="{esc(B + g["url"].strip("/") + "/")}">{esc(CFG["keepGoingLink"].get(g["id"], "All " + area.lower() + " guides"))}</a></div>'
+                f'<a href="{esc(B + g["url"].strip("/") + "/")}">{esc(CFG["keepGoingLink"].get(g["id"]) or g.get("keepGoing") or "All " + area.lower() + " guides")}</a></div>'
                 f'<div class="ab-arts">' + "".join(art_card(a) for a in cards) + '</div></div></section>')
 
     author_box = (f'<section class="ab-awrap ab-aauthor-wrap" aria-label="About the author"><div class="ab-aauthor">'
