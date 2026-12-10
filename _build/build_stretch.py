@@ -507,7 +507,7 @@ def closing_html(c):
     paras = "".join(f'<p>{b["html"]}</p>' for b in c["blocks"]
                     if b["t"] == "p" and (form or "email list" not in text_of(b["html"])))
     return (f'<section class="ab-closing" id="{slug(c["title"])}" aria-labelledby="h-closing"><h2 id="h-closing">{esc(c["title"])}</h2>'
-            f'{paras}{form}<a class="ab-btn-ghost" href="{CFG["mobilityPlanUrl"]}">Get a custom mobility plan · $99</a></section>')
+            f'{paras}{form}<a class="ab-btn-ghost" href="{CFG["privateCallUrl"]}">Book a private call</a></section>')
 
 
 def related_html():
