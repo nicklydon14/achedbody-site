@@ -79,13 +79,14 @@
           "find": "lateral gastroc trigger point region <br/>credit: Morningside Acupuncture<br/>NYC",
           "replace": "lateral gastroc trigger point region <br/>credit: Morningside Acupuncture NYC",
           "note": "Image caption: \"Morningside Acupuncture NYC\" stays on one line (the line break was only there to fit WordPress's narrow column). Words unchanged."
+        },
+        {
+          "find": "integrate these three fixes for tight calves!",
+          "replace": "integrate <a href=\"/how-to-release-tight-calves-3-steps-to-calf-relief/\">these three fixes for tight calves</a>!",
+          "note": "Link text with no link: \"these three fixes for tight calves\" now links to the 3-step calf relief article (Nick, 2026-12-09)."
         }
       ],
-      "flags": [
-        "Order of the foam rolling media: the original shows the PVC roller photo first and the foam rolling Short second (side by side in WordPress). I kept that order (photo, then Short, stacked). The handoff's table lists the Short first; say if you want them swapped.",
-        "The H1 keeps your Title Case title (\"How to Release Trigger Points in the Calf\"); the design canvas showed it in sentence case. Same for the \"In this article\" list, which uses your H2s as written.",
-        "\"Now You Try!\" says \"it's important to integrate these three fixes for tight calves!\" with no link. The 3-step calf relief article (/how-to-release-tight-calves-3-steps-to-calf-relief/) looks like the target. Want it linked?"
-      ]
+      "flags": []
     },
     {
       "slug": "how-to-trigger-point-your-upper-calf-muscles-gastrocnemius-specific",
@@ -245,9 +246,8 @@
         }
       },
       "fixes": [],
-      "flags": [
-        "\"For a list of my favorite body work tools and where to get them click here!\" has no link. There's no tools list page yet; leave it, or point it somewhere?"
-      ]
+      "flags": [],
+      "_later": "\"click here\" (favorite body work tools) stays unlinked until the tools list page exists (Nick, 2026-12-09). See FUTURE_TODO.md."
     },
     {
       "slug": "foot-pressure-and-trigger-points-guide",
@@ -322,9 +322,7 @@
         }
       },
       "fixes": [],
-      "flags": [
-        "After \"Here are the techniques in no particular order:\" the old page had a video followed by a lone \"!\". The words before the \"!\" were lost and aren't in your doc; I kept the video and dropped the stray \"!\"."
-      ]
+      "flags": []
     },
     {
       "slug": "understanding-foot-pressure-points-vs-trigger-points",
@@ -439,14 +437,12 @@
         }
       },
       "fixes": [],
-      "flags": [
-        "\"Learn more about the history of trigger point therapy here.\" has no link and there's no history page. Leave it, or link somewhere?",
-        "\"P.S. I show the good spots and bad spots in [link]!\": the link words were lost on the old site and aren't in your doc. For now the video's YouTube title stands in (\"The Key To Shin Splints\"). Tell me the words you want."
-      ],
+      "flags": [],
       "videoLinks": {
         "tYzvso1iYWU": "use these techniques",
-        "-aelHsHf_YU": "?title"
-      }
+        "-aelHsHf_YU": "this video"
+      },
+      "_later": "\"Learn more about the history of trigger point therapy here.\" stays unlinked until the history page exists (Nick, 2026-12-09). See FUTURE_TODO.md."
     },
     {
       "slug": "how-to-stretch-your-tibialis-anterior-a-step-by-step-guide-to-improve-mobility-and-prevent-pain",
@@ -476,9 +472,7 @@
         }
       },
       "fixes": [],
-      "flags": [
-        "The tibialis animation (250px-Tibialis_anterior_muscle_-_animation.gif) is a Wikipedia image. Check you're OK using it (credit/license)."
-      ],
+      "flags": [],
       "videoLinks": {
         "tYzvso1iYWU": "This stretch"
       }
@@ -536,9 +530,7 @@
         }
       },
       "fixes": [],
-      "flags": [
-        "This article is listed in two body guides (Shins and Quads). I put it under Shins (its breadcrumb, rail card and \"Keep going\"). Say if Quads, or another guide, fits better."
-      ]
+      "flags": []
     },
     {
       "slug": "hamstring-trigger-points-release-techniques",
@@ -568,12 +560,10 @@
         }
       },
       "fixes": [],
-      "flags": [
-        "\"P.S. You can also [link]!\": the link words were lost on the old site and aren't in your doc. For now the video's YouTube title stands in (\"How To Foam Roll Your Hamstrings\"). Tell me the words you want (e.g. \"foam roll your hamstrings\")."
-      ],
+      "flags": [],
       "videoLinks": {
         "7KQLRZTua98": "trigger pointing your hamstrings",
-        "5fCdZZIKxck": "?title"
+        "5fCdZZIKxck": "learn how to foam roll your hamstrings"
       }
     },
     {
