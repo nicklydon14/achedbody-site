@@ -17,7 +17,7 @@ import build_tools as T
 START = [("/", "Home"), ("/body-guides/", "Body guides"), ("/ultimate-stretch/", "How to stretch"),
          ("/ultimate-guide-to-trigger-point-therapy/", "How to trigger point"),
          ("/ultimate-guides-to-fix-your-body/", "Ultimate guides to fix your body"), ("/blog/", "Blog")]
-ABOUT = [("/about/", "About"), ("/products-and-services/", "Work with me"), ("/policy/", "Policy")]
+ABOUT = [("/about/", "About"), ("/products-and-services/", "Work with me"), ("/private-call/", "Private call"), ("/policy/", "Policy")]
 SKIP = {"/home/", "/sitemap/"}  # /home/ is the old WordPress homepage, a copy of /
 
 

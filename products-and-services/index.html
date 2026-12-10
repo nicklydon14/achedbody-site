@@ -1,169 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with Nick: private calls · achedbody</title>
+<meta name="description" content="Book a 1-on-1 private call with Nick to work through your aches, or support the channel. For runners, cyclists and triathletes.">
 <link rel="canonical" href="https://achedbody.com/products-and-services/">
-<meta name="description" content="Work one-on-one with Nick at achedbody: ongoing support, a one-time session or a private call to sort out your specific aches and pains.">
-<meta property="og:title" content="Products and Services - The Ached Body">
-<meta property="og:description" content="Work one-on-one with Nick at achedbody: ongoing support, a one-time session or a private call to sort out your specific aches and pains.">
-<meta property="og:url" content="https://achedbody.com/products-and-services/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://achedbody.com/wp-content/uploads/2026/05/banner-achedbody-logo-300x120.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Products and Services - The Ached Body</title>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --teal:#7aaba6;--teal-dk:#5e9490;
-  --orange:#c4622d;--orange2:#d46e38;
-  --black:#111;--dark:#1e1e1e;
-  --mid:#555;--light:#f5f4f2;--white:#fff;--border:#e0ddd8;
-  --max:800px;
-}
-html{font-size:17px}
-body{font-family:Georgia,'Times New Roman',serif;color:var(--black);background:var(--white);line-height:1.75}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-
-
-/* HERO */
-.hero{position:relative;height:520px;overflow:hidden;display:flex}
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.hero-panel{position:relative;z-index:2;width:52%;background:var(--orange);clip-path:polygon(0 0,85% 0,100% 100%,0 100%);display:flex;align-items:center;padding:56px 72px 56px 56px}
-.hero-text{color:var(--white)}
-.hero-text .eyebrow{font-family:-apple-system,sans-serif;font-size:1.1rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
-.hero-text h1{font-family:-apple-system,sans-serif;font-size:4rem;line-height:.95;font-weight:900;text-transform:uppercase;margin-bottom:20px}
-.hero-text .tagline{font-family:-apple-system,sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;display:block}
-
-/* ARTICLE */
-.article-wrap{max-width:var(--max);margin:52px auto 72px;padding:0 24px}
-.article-wrap h1{font-size:2rem;line-height:1.2;font-weight:normal;margin-bottom:28px}
-.article-wrap h2{font-size:1.45rem;margin:36px 0 14px;font-weight:normal}
-.article-wrap h3{font-size:1.15rem;margin:28px 0 10px;font-weight:bold}
-.article-wrap h4{font-size:1rem;margin:22px 0 8px;font-weight:bold}
-.article-wrap p{margin-bottom:18px}
-.article-wrap ul,.article-wrap ol{margin:0 0 18px 24px}
-.article-wrap li{margin-bottom:6px}
-.article-wrap img{max-width:100%;margin:24px auto;border-radius:2px}
-.article-wrap hr{border:none;border-top:1px solid var(--border);margin:32px 0}
-.article-wrap table{width:100%;border-collapse:collapse;margin-bottom:24px}
-.article-wrap td,.article-wrap th{border:1px solid var(--border);padding:10px 14px;text-align:left}
-.article-wrap th{background:var(--light);font-weight:bold}
-.video-embed{margin:28px 0;width:100%;aspect-ratio:16/9}
-.video-embed iframe{width:100%;height:100%;border:none}
-.article-meta{font-family:-apple-system,sans-serif;font-size:.78rem;color:var(--mid);margin-bottom:32px}
-
-/* HOME GUIDES */
-.guides-section{max-width:var(--max);margin:56px auto;padding:0 24px}
-.section-label{font-family:-apple-system,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
-.section-title{font-size:1.7rem;font-weight:normal;margin-bottom:32px}
-.guides-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.guide-card{display:block;border:1px solid var(--border);overflow:hidden;transition:transform .15s,box-shadow .15s}
-.guide-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.1)}
-.guide-card img{width:100%;height:260px;object-fit:cover}
-.guide-card-body{padding:20px 22px;background:var(--light)}
-.guide-card-body h3{font-size:1rem;font-weight:normal}
-.guide-card-body .arrow{font-family:-apple-system,sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--orange);display:block;margin-top:8px}
-.divider{border:none;border-top:1px solid var(--border);max-width:var(--max);margin:0 auto}
-.body-guides{max-width:var(--max);margin:48px auto;padding:0 24px}
-.body-guides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
-.body-link{display:block;padding:13px 16px;border:1px solid var(--border);font-family:-apple-system,sans-serif;font-size:.83rem;color:var(--dark);transition:background .12s,border-color .12s,color .12s}
-.body-link:hover{background:var(--light);border-color:var(--orange);color:var(--orange)}
-.body-link::before{content:'→ ';color:var(--orange)}
-
-/* BLOG INDEX */
-.blog-grid{max-width:var(--max);margin:52px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.blog-card{display:block;border:1px solid var(--border);overflow:hidden;transition:transform .15s,box-shadow .15s}
-.blog-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
-.blog-card-body{padding:18px 20px}
-.blog-card-body h2{font-size:1rem;font-weight:normal;line-height:1.4;margin-bottom:10px}
-.blog-card-body p{font-family:-apple-system,sans-serif;font-size:.82rem;color:var(--mid);line-height:1.5}
-.blog-card-body .read-more{font-family:-apple-system,sans-serif;font-size:.73rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);display:block;margin-top:10px}
-
-/* ABOUT STRIP */
-.about-strip{background:var(--teal);padding:56px 24px;text-align:center;margin-top:48px}
-.about-strip .logo-wrap{display:inline-block;background:var(--black);padding:8px 16px;margin-bottom:20px}
-.about-strip .logo-wrap img{height:36px}
-.about-strip p{max-width:540px;margin:0 auto;font-size:1rem;color:var(--black);line-height:1.8}
-
-
-/* MOBILE */
-@media(max-width:680px){
-  .guides-grid,.blog-grid{grid-template-columns:1fr}
-  .body-guides-grid{grid-template-columns:1fr 1fr}
-  .hero-panel{width:70%;padding:40px 60px 40px 28px}
-  .hero-text h1{font-size:2.8rem}
-}
-
-.article-wrap a.img-link,
-.article-wrap a[style*="display:block"] {
-  display:block;
-  overflow:hidden;
-  transition:transform .2s,box-shadow .2s;
-  border-radius:2px;
-}
-.article-wrap a.img-link:hover,
-.article-wrap a[style*="display:block"]:hover {
-  transform:translateY(-3px) scale(1.01);
-  box-shadow:0 8px 24px rgba(0,0,0,.12);
-}
-.article-wrap a.img-link img,
-.article-wrap a[style*="display:block"] img {
-  transition:transform .2s;
-  display:block;
-  width:100%;
-}
-
-
-/* ===== FLOAT IMAGES (alignright / alignleft) ===== */
-.article-wrap .alignright { float:right; margin:0 0 20px 28px; max-width:45%; }
-.article-wrap .alignleft  { float:left;  margin:0 28px 20px 0; max-width:45%; }
-.article-wrap .aligncenter{ display:block; margin:24px auto; }
-.article-wrap .wp-caption  { max-width:45%; }
-.article-wrap .wp-caption.alignright { float:right; margin:0 0 20px 28px; }
-.article-wrap .wp-caption.alignleft  { float:left;  margin:0 28px 20px 0; }
-.article-wrap .wp-caption img { width:100%; }
-.article-wrap .wp-caption-text { font-size:.78rem; color:var(--mid); margin-top:6px; font-style:italic; }
-.article-wrap::after { content:''; display:table; clear:both; }
-
-/* ===== ARTICLE CARD GRID (body guide pages) ===== */
-.card-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  margin:32px 0;
-}
-.card-grid a {
-  display:block;
-  overflow:hidden;
-  border:2px solid var(--black);
-  transition:transform .2s,box-shadow .2s;
-  opacity:0;
-  transform:translateY(24px);
-}
-.card-grid a.visible {
-  opacity:1;
-  transform:translateY(0);
-  transition:opacity .4s ease, transform .4s ease, box-shadow .2s;
-}
-.card-grid a:hover {
-  transform:translateY(-4px) scale(1.02);
-  box-shadow:0 10px 30px rgba(0,0,0,.15);
-}
-.card-grid img { width:100%; display:block; }
-
-@media(max-width:680px){
-  .card-grid { grid-template-columns:1fr 1fr; }
-  .article-wrap .alignright,.article-wrap .alignleft { float:none; max-width:100%; margin:0 0 20px; }
-  .article-wrap .wp-caption.alignright,.article-wrap .wp-caption.alignleft { float:none; max-width:100%; margin:0 0 20px; }
-}
-
-/* ===== LOAD ANIMATION JS ===== */
-
-
-
-</style>
-<!--ab:head-->
+<meta property="og:site_name" content="Ached Body">
+<meta property="og:title" content="Work with Nick: private calls · achedbody">
+<meta property="og:description" content="Book a 1-on-1 private call with Nick to work through your aches, or support the channel. For runners, cyclists and triathletes.">
+<meta property="og:url" content="https://achedbody.com/products-and-services/">
+<meta property="og:image" content="https://achedbody.com/assets/home/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="achedbody">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js'</script>
 <script>try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.abTrack=function(n,p){try{gtag('event',n,p)}catch(e){}};if(/(^|\.)achedbody\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-N31V4D8FBY';document.head.appendChild(g);gtag('js',new Date());gtag('config','G-N31V4D8FBY')}</script>
 <meta name="theme-color" content="#1F3A33">
@@ -173,13 +27,11 @@ img{max-width:100%;display:block}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/ab-site.css?v=d3fc48bc">
-<script>document.documentElement.className+=' js'</script>
-<!--/ab:head-->
+<link rel="stylesheet" href="/assets/css/ab-tools.css?v=f64445c5">
+<style>.pg{max-width:760px;margin:0 auto}.pg-eyebrow{font:500 14px/1.2 var(--body-f);letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:0 0 6px}.pg h2{margin-top:8px}.pg h3{font:700 22px/1.15 var(--head-f);color:var(--head);margin:0 0 4px}.pg p,.pg li{font-size:17px;line-height:1.7}.pg-hero{margin:8px 0 40px}.pg-sec{margin:0 0 40px}.pg-note{font-size:14px!important;color:var(--sub)}.pg-steps{list-style:none;margin:0;padding:0;counter-reset:s}.pg-steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}.pg-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--panel);color:var(--chalk);font:700 20px/36px var(--head-f);text-align:center}.pg-steps p{margin:0}.pg-how{list-style:none;margin:0 0 20px;padding:0}.pg-how li{padding:12px 0;border-bottom:1px solid var(--line)}.pg-step{display:block;font:700 15px/1.2 var(--head-f);letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:2px}.pg-offer{margin:24px 0 40px}.pg-offer h2{margin-top:0}.pg-support{padding-left:20px}.pg-close{margin:0 0 24px}.pg-close h2{color:var(--chalk)}.pg-close p{color:var(--chalk)}.pg-sign{font-style:italic}.pg details{border-bottom:1px solid var(--line);padding:14px 0}.pg summary{font:500 17px var(--body-f);color:var(--head);cursor:pointer}.pg details p{margin:10px 0 0}.pg .warn p,.pg p.warn{margin:20px 0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://achedbody.com/#org","name":"Ached Body","url":"https://achedbody.com/","logo":{"@type":"ImageObject","url":"https://achedbody.com/assets/brand/logo-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/channel/UCAaTIi283lS7VDLSYUd-a6g","https://www.instagram.com/theachedbody/","https://www.facebook.com/people/The-Ached-Body/61567178751418/"]},{"@type":"WebPage","@id":"https://achedbody.com/products-and-services/#page","name":"Work with Nick: private calls","url":"https://achedbody.com/products-and-services/","description":"Book a 1-on-1 private call with Nick to work through your aches, or support the channel. For runners, cyclists and triathletes.","publisher":{"@id":"https://achedbody.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://achedbody.com/"},{"@type":"ListItem","position":2,"name":"Work with me"}]}]}</script>
 </head>
 <body>
-
-<!--ab:header-->
 <a class="ab-skip" href="#main">Skip to content</a>
 <header class="ab-header ab-dark">
 <div class="ab-wrap">
@@ -196,29 +48,37 @@ img{max-width:100%;display:block}
 </nav>
 </div>
 </header>
-<div id="main" tabindex="-1"></div>
-<!--/ab:header-->
+<main id="main">
+  <nav class="ab-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Work with me</span></li></ol></nav>
+<div class="pg">
+  <h1>Work with me</h1>
+  <p class="lede">Everything on this site is free and it always will be.</p>
+  <p>If you want help with <em>your</em> body, here's how we can work together.</p>
 
+  <section class="card pg-offer" aria-labelledby="ws-call">
+    <h2 id="ws-call">Private call · $100</h2>
+    <p>1-on-1 time (1 hour on Google Meet) to work through your specific pain points.</p>
+    <p>Good if you want to figure out where an ache is really coming from, ask questions live, or get a second opinion on what you're already doing. I send a follow-up after the call. Reschedule up to 5 hours ahead; full refund if you cancel before that cutoff.</p>
+    <p><a class="cta" href="/private-call/">Book a private call</a></p>
+  </section>
 
-<div class="article-wrap">
-  <h1>Work With Me</h1>
-  <p>Ready to get serious about fixing your body? Here's how we can work together.</p>
+  <section class="pg-sec" id="support" aria-labelledby="ws-support">
+    <h2 id="ws-support">Support the channel</h2>
+    <p>Love what I do and just want to help keep it going?</p>
+    <ul class="pg-support">
+      <li><strong>One time · $5</strong>: a one-time thank you. <a href="https://buy.stripe.com/5kQ7sN0vw1lC5vy0UF4AU01">Chip in once</a></li>
+      <li><strong>Monthly · $5/month</strong>: helps cover the time that goes into the free guides and videos. <a href="https://buy.stripe.com/dRm6oJ7XYggw4ru5aV4AU00">Support monthly</a></li>
+    </ul>
+    <p>These are donations. They don't include a call.</p>
+  </section>
 
-  <h2>Support (Subscription)</h2>
-  <p>Ongoing access and support — the best way to stay accountable and get personalized guidance.</p>
-  <p><a href="https://buy.stripe.com/dRm6oJ7XYggw4ru5aV4AU00" target="_blank" rel="noopener" style="display:inline-block;background:#c4622d;color:#fff;font-family:sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:13px 28px;margin-bottom:24px;">Subscribe →</a></p>
-
-  <h2>Support (One Time)</h2>
-  <p>A one-time payment for a focused session or support package.</p>
-  <p><a href="https://buy.stripe.com/5kQ7sN0vw1lC5vy0UF4AU01" target="_blank" rel="noopener" style="display:inline-block;background:#c4622d;color:#fff;font-family:sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:13px 28px;margin-bottom:24px;">Get Started →</a></p>
-
-  <h2>Private Call</h2>
-  <p>Book a 1-on-1 call to get personal guidance on your specific pain points.</p>
-  <p><a href="https://book.stripe.com/bJedRba661lCf685aV4AU02" target="_blank" rel="noopener" style="display:inline-block;background:#c4622d;color:#fff;font-family:sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:13px 28px;margin-bottom:24px;">Book a Call →</a></p>
+  <section class="pg-sec" aria-labelledby="ws-start">
+    <h2 id="ws-start">Not sure yet?</h2>
+    <p>Start with the free stuff. Find your area in the <a href="/body-guides/">body guides</a> or learn the basics in the <a href="/ultimate-guide-to-trigger-point-therapy/">ultimate guide to trigger point therapy</a>.</p>
+    <p class="pg-note">achedbody content is for education, not medical advice. See a doctor for sudden, severe or worsening pain, numbness, swelling, or pain after a fall.</p>
+  </section>
 </div>
-
-
-<!--ab:footer-->
+</main>
 <footer class="ab-footer ab-dark">
 <div class="ab-wrap">
 <div class="ab-fcols">
@@ -258,20 +118,5 @@ img{max-width:100%;display:block}
   b.addEventListener('click', () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('ab-theme', r.dataset.theme); } catch (e) {} sync(); });
   sync(); }</script>
-<!--/ab:footer-->
-
-
-<script>
-// Animate card-grid items on load
-document.addEventListener('DOMContentLoaded', function() {
-  var cards = document.querySelectorAll('.card-grid a');
-  cards.forEach(function(card, i) {
-    setTimeout(function() {
-      card.classList.add('visible');
-    }, 80 * i);
-  });
-});
-</script>
-
 </body>
 </html>

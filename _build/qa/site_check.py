@@ -35,11 +35,11 @@ LC_PORT = 5001  # not 5000: macOS AirPlay Receiver holds it; passed to LibreCraw
 CACHE = os.path.join(BUILD, ".cache")
 BASELINE = os.path.join(HERE, "seo-baseline.json")
 REPORT = os.path.join(HERE, "reports", "site-check.md")
-RELEASE_ORDER = ["build_home.py", "build_guides.py", "build_tools.py", "build_sitemap.py", "apply_site_shell.py",
+RELEASE_ORDER = ["build_home.py", "build_guides.py", "build_tools.py", "build_pages.py", "build_sitemap.py", "apply_site_shell.py",
                  "apply_meta.py", "build_redirects.py"]
 TITLE_MAX, DESC_MIN, DESC_MAX = 60, 70, 160
-NOINDEX_OK = set()  # pages allowed to carry noindex
-NOT_IN_SITEMAP_OK = {"/home/"}  # page folders deliberately left out of sitemap.xml (/home/ is the old WordPress homepage)
+NOINDEX_OK = {"/private-call/booked/"}  # pages allowed to carry noindex (the post-booking page)
+NOT_IN_SITEMAP_OK = {"/home/", "/private-call/booked/"}  # page folders deliberately left out of sitemap.xml (/home/ is the old WordPress homepage; /private-call/booked/ is the noindex post-booking page)
 
 errors, warnings, notes = [], [], []
 

@@ -76,6 +76,9 @@ python3 _build/build_tools.py --images   # also re-render the share images in as
 - **Put a coming-soon tool live:** add its reference file, set `"live": true` in `tools.json` with `title`, `desc` and `ogLabel` under `page`, add its analytics hook to `TRACK_JS` in `build_tools.py`, run the build with `--images`, add its URL to `sitemap.xml`, add it to the homepage toolkit (`tools` and `toolkitOrder` in `home.json`), add its test cases to `qa/test-tools.js`, then run the site check.
 - **Analytics:** each tool sends `tool_use` (debounced, once a result is valid) and `tool_copy`; `/tools/` sends `tools_search` and `tools_filter`. See Analytics above.
 
+## Private call and Work with me pages
+`/private-call/`, `/private-call/booked/` (noindex, left out of `sitemap.xml`) and `/products-and-services/` are built by `build_pages.py` from the page bodies in `pages/`. Titles, descriptions, the Stripe booking link (`BOOK_URL`) and the intake Google Form link (`INTAKE_URL`) are at the top of `build_pages.py`. Until `INTAKE_URL` is set, the booked page has no intake button and the build prints a warning.
+
 ## Site-wide pages and fixes
 ```bash
 python3 _build/build_sitemap.py      # rebuild /sitemap/ (the page for people) from sitemap.xml
@@ -87,7 +90,7 @@ python3 _build/build_redirects.py    # rewrite _redirects (301s for trailing sla
 - **Dark mode switch:** the sun/moon switch sits left of the logo on every page (`TOGGLE`, `TOGGLE_JS` and `THEME_HEAD` in `ab_site.py`; styles in `ab-theme.css`). Dark colors: tools in their own CSS, homepage and guides in `ab-dark.css`, older articles in `apply_site_shell.py` (`ab-site.css`). A new page style needs dark colors before it ships.
 - **`sitemap.xml`** is the list search engines read (linked from `robots.txt`). Add new pages there; `/sitemap/` and `_redirects` are built from it and from the page folders.
 - **Renamed a page?** Add the old → new URL to `MOVED` in `build_redirects.py` and rebuild `_redirects`.
-- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_sitemap.py`, `apply_site_shell.py`, `apply_meta.py`, `build_redirects.py`. The site check below runs them all.
+- **Release order after edits:** `build_home.py`, `build_guides.py`, `build_tools.py`, `build_pages.py`, `build_sitemap.py`, `apply_site_shell.py`, `apply_meta.py`, `build_redirects.py`. The site check below runs them all.
 
 ## Deploys and previews
 

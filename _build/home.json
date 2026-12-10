@@ -50,9 +50,6 @@
   },
 
   "services": [
-    { "name": "Custom mobility plan", "desc": "A routine built around your sport, your race calendar and your weak links.", "price": "$99", "cta": "Get my plan", "url": "https://achedbody.com/products-and-services/", "lead": true },
-    { "name": "Private call", "desc": "A 1-on-1 call for personal guidance on your specific pain points.", "price": null, "cta": "Book a call", "url": "https://book.stripe.com/bJedRba661lCf685aV4AU02" },
-    { "name": "Support (one time)", "desc": "Love what I do and just want to support the channel? Consider a one time donation to keep me going!", "price": null, "cta": "Get started", "url": "https://buy.stripe.com/5kQ7sN0vw1lC5vy0UF4AU01" },
-    { "name": "Support (subscription)", "desc": "Really love the channel and the info I am making for free? Consider a monthly donation to the channel and website to support the team that makes it!", "price": null, "cta": "Subscribe", "url": "https://buy.stripe.com/dRm6oJ7XYggw4ru5aV4AU00" }
+    { "name": "Private call", "desc": "1-on-1 time (1 hour on Google Meet) to work through your specific pain points live. I send a follow-up after.", "price": "$100", "cta": "Book a private call", "url": "https://achedbody.com/private-call/", "lead": true }
   ]
 }
