@@ -19,7 +19,7 @@ BOOK_URL = "https://book.stripe.com/bJedRba661lCf685aV4AU02"
 
 # The Google Form for the call intake (replies go to Nick's email). Empty until Nick sends the link: the booked page
 # then leaves the button out, and this script prints a warning. Fill it in before /private-call/booked/ goes live.
-INTAKE_URL = ""
+INTAKE_URL = "https://forms.gle/16FLkGqt5TKfrLhf9"
 
 OG_IMAGE = B + "assets/home/og-home.jpg"
 
